@@ -1,0 +1,2714 @@
+{
+ "repo": "HUNT-001/ai-chip-design-platform",
+ "commits": [
+  {
+   "sha": "7488ff8ab402e268f0b6988c2057de2d8de5f453",
+   "date": "2026-12-02T19:49:17+05:30",
+   "subject": "Merge pull request #200 from HUNT-001/fix/spike-interrupt-not-dropped",
+   "refs": [
+    191,
+    200
+   ],
+   "merges_pr": 200
+  },
+  {
+   "sha": "b33836d2c778adcae28b3b8792abe8ca7285d052",
+   "date": "2026-12-02T19:06:34+11:00",
+   "subject": "Parse Spike interrupt lines; parse_spike_commit_log refuses what it cannot read (#191)",
+   "refs": [
+    191
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "3ff77a059027d280096ae37846d64db80484d40f",
+   "date": "2026-12-01T23:49:38+11:00",
+   "subject": "test: a Spike interrupt line is parsed, never dropped (#191)",
+   "refs": [
+    191
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "8b331e50267c689b092c1e84a39c162946b904df",
+   "date": "2026-12-01T17:54:50+05:30",
+   "subject": "Merge pull request #199 from HUNT-001/fix/x0-nonzero-is-a-finding",
+   "refs": [
+    196,
+    199
+   ],
+   "merges_pr": 199
+  },
+  {
+   "sha": "19ff3633eae0759834540466bf9173fdfc4d8037",
+   "date": "2026-12-01T23:09:20+11:00",
+   "subject": "test: run_iss keeps a non-zero x0 write from a real Spike log (#196)",
+   "refs": [
+    196,
+    198
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "da660a4fa71fdb9f278b91d32dfa303be36ccafb",
+   "date": "2026-12-01T22:56:59+11:00",
+   "subject": "x0 written non-zero is a finding in both comparators, in any position (#196)",
+   "refs": [
+    175,
+    196
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "b93a1c96dfff82b3093e8ccd5174bb5bea7b5283",
+   "date": "2026-12-01T22:56:34+11:00",
+   "subject": "test: x0 written non-zero is a finding in both comparators, in any position (#196)",
+   "refs": [
+    196
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "bbada8947914d4b9edb827d0fdc56d91dc3970b7",
+   "date": "2026-12-01T17:23:54+05:30",
+   "subject": "Merge pull request #198 from HUNT-001/fix/agent-c-spike-parser-delegates",
+   "refs": [
+    198
+   ],
+   "merges_pr": 198
+  },
+  {
+   "sha": "f1a647e2828c6c35ef2350ecdcefc6d2bef402e1",
+   "date": "2026-11-29T19:18:39+11:00",
+   "subject": "test: decode the repo-root run_iss child leniently (#197)",
+   "refs": [
+    197
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "346f1a33d57f8f48f43339b2e9a9f9081f4d06ff",
+   "date": "2026-11-29T18:45:56+11:00",
+   "subject": "run_iss writes its log through the reference Spike converter; delete spike_parser (#197)",
+   "refs": [
+    197
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "a415ae3555e8c93cb460f0423bb41a7beb4c5464",
+   "date": "2026-11-29T15:59:56+11:00",
+   "subject": "test: run_iss writes the records the reference Spike converter writes (#197)",
+   "refs": [
+    184,
+    189,
+    197
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "5edb89d4b97cefb37ee3af6442e9a61cfb7891c0",
+   "date": "2026-11-27T18:15:34+05:30",
+   "subject": "Merge pull request #195 from HUNT-001/fix/register-writes-compared-whole",
+   "refs": [
+    159,
+    195
+   ],
+   "merges_pr": 195
+  },
+  {
+   "sha": "a67861e0fc41938721c002c5967ff56c4b5c301f",
+   "date": "2026-11-27T05:48:28+11:00",
+   "subject": "Compare a record's register writes as a whole, in both comparators (#159)",
+   "refs": [
+    159,
+    164,
+    192
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "ffd23add7a4110f0fc7c5e5e6dc0ec6654f946cf",
+   "date": "2026-11-27T05:32:55+11:00",
+   "subject": "test: a record's register writes are compared as a whole, by both comparators (#159)",
+   "refs": [
+    159
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "295f86d61365932e033faea16778abd693ccdd34",
+   "date": "2026-11-26T23:05:40+05:30",
+   "subject": "Merge pull request #194 from HUNT-001/fix/null-under-header-is-reported-none",
+   "refs": [
+    192,
+    194
+   ],
+   "merges_pr": 194
+  },
+  {
+   "sha": "91c4b18a7ca1cc2a9ad962d9db5a00e30f6d7aa3",
+   "date": "2026-11-27T01:33:43+11:00",
+   "subject": "Under a fields_reported header, null on a listed field is reported, none (#192)",
+   "refs": [
+    159,
+    192
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "3a53495059fd8b35a3fa6809cea44b3489862620",
+   "date": "2026-11-27T01:20:30+11:00",
+   "subject": "test: under a fields_reported header, null on a listed field is reported, none (#192)",
+   "refs": [
+    192
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "9d96e4a13026be4dbc94eca6ae1d42bdb5da28ab",
+   "date": "2026-11-26T07:31:33+05:30",
+   "subject": "Merge pull request #193 from HUNT-001/fix/producers-write-fields-reported",
+   "refs": [
+    177,
+    193
+   ],
+   "merges_pr": 193
+  },
+  {
+   "sha": "d310be98fe0dd2c6e247538b452284152bd73139",
+   "date": "2026-11-26T04:23:48+11:00",
+   "subject": "The producers write a fields_reported header, and their records keep to it (#177)",
+   "refs": [
+    177,
+    188,
+    190,
+    191,
+    192
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "f599036667123f5b20e0db671f4434be68960e3a",
+   "date": "2026-11-25T19:32:48+11:00",
+   "subject": "test: the producers write a fields_reported header their records keep to (#177)",
+   "refs": [
+    177,
+    184
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "a9840be4202c8f1b4e66d547e5bb0caf85a16090",
+   "date": "2026-11-25T01:33:18+05:30",
+   "subject": "Merge pull request #189 from HUNT-001/fix/trap-tvec-converters",
+   "refs": [
+    184,
+    189
+   ],
+   "merges_pr": 189
+  },
+  {
+   "sha": "7d4a24d49669f97fd815e2dad98a58be53754827",
+   "date": "2026-11-25T05:27:15+11:00",
+   "subject": "Spike trap records carry tvec from the last logged mtvec, and no null priv (#184)",
+   "refs": [
+    184
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "c476c32d044c9df8f7a5e957169774cd5758de6b",
+   "date": "2026-11-25T04:51:34+11:00",
+   "subject": "test: converted Spike trap records carry tvec from the logged mtvec and no null priv (#184)",
+   "refs": [
+    184
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "f15766a6dbd3715fe9c225af699ad8bdbcb2e57a",
+   "date": "2026-11-24T23:03:59+05:30",
+   "subject": "Merge pull request #188 from HUNT-001/fix/orchestrator-fields-reported",
+   "refs": [
+    177,
+    188
+   ],
+   "merges_pr": 188
+  },
+  {
+   "sha": "bf5552e0415793ad743894c93ab615505b8321d9",
+   "date": "2026-11-25T03:38:15+11:00",
+   "subject": "The orchestrator and the other log readers honour fields_reported: the header is skipped, and a declared log is held to it (#177)",
+   "refs": [
+    159,
+    177,
+    181,
+    184
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "45343b9443b5b36605390f469ef49ff8dc925926",
+   "date": "2026-11-25T00:12:12+11:00",
+   "subject": "test: the orchestrator and the other log readers honour a log's fields_reported header (#177)",
+   "refs": [
+    177
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "1a27fe5cb0f8316c0140804614a9540c7646717b",
+   "date": "2026-11-24T18:16:59+05:30",
+   "subject": "Merge pull request #187 from HUNT-001/fix/agent-d-fields-reported",
+   "refs": [
+    177,
+    187
+   ],
+   "merges_pr": 187
+  },
+  {
+   "sha": "92a377510ef31fe5b9b83b4a209af7dc1d41810d",
+   "date": "2026-11-24T13:36:23+11:00",
+   "subject": "AGENT_D reads fields_reported: a declared log is held to its header, and trap becomes reportable (#177)",
+   "refs": [
+    177
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "46707584aa18e171b0d78fbe45630dbbd36da949",
+   "date": "2026-11-24T05:55:17+11:00",
+   "subject": "test: AGENT_D reads a log's fields_reported header and holds it to it; trap is reportable (#177)",
+   "refs": [
+    177
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "59d17254783b1429ca731087ebb4d31a49056718",
+   "date": "2026-11-24T00:14:10+05:30",
+   "subject": "Merge pull request #185 from HUNT-001/fix/commitlog-fields-reported",
+   "refs": [
+    177,
+    185
+   ],
+   "merges_pr": 185
+  },
+  {
+   "sha": "f30e40eb5f11c28d37976ecc91672f31298d381a",
+   "date": "2026-11-24T04:29:11+11:00",
+   "subject": "Validator CLI: print ASCII only, so a log's non-ASCII text cannot crash it under an ASCII console (#177)",
+   "refs": [
+    177
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "d2f01ecb31f1698ae75e67a4ef5354c6fc9eafd9",
+   "date": "2026-11-24T04:29:05+11:00",
+   "subject": "test: the validator CLI's verdict must not depend on the console encoding; account for it in the #147 invariant (#177)",
+   "refs": [
+    147,
+    177
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "aba4ee4ce642f2e064fc4c974766dddc7227615b",
+   "date": "2026-11-24T04:09:17+11:00",
+   "subject": "Commit-log schema 2.2.0: a log may declare fields_reported in a header record, and a validator holds it to that (#177)",
+   "refs": [
+    177
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "427be0373054cca0cf8ba313d8ff21b0fb7d8671",
+   "date": "2026-11-24T03:33:00+11:00",
+   "subject": "test: a commit log declares the fields it reports in a header record; the validator holds it to the declaration (#177)",
+   "refs": [
+    177,
+    184
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "9159b91bad7f868061f43fdc539499c68dc4b066",
+   "date": "2026-11-23T21:38:19+05:30",
+   "subject": "Merge pull request #183 from HUNT-001/fix/agent-d-program-end",
+   "refs": [
+    180,
+    183
+   ],
+   "merges_pr": 183
+  },
+  {
+   "sha": "c344dd403ed7e99934ad530f389bc1334ea45cbe",
+   "date": "2026-11-24T01:07:05+11:00",
+   "subject": "Accept an RTL log that ends before the terminal self-loop only if it declares a halt write the log bears out (#180)",
+   "refs": [
+    165,
+    178,
+    180
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "82e1ec5ada282690419710527a9fc865917946ee",
+   "date": "2026-11-24T00:32:01+11:00",
+   "subject": "test: AGENT_D must accept an RTL log that ends before the terminal self-loop only if it declares a halt write the log bears out (#180)",
+   "refs": [
+    180
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "19d5d25959c025ed8d463d3e5d42e6fb4a573236",
+   "date": "2026-11-23T18:32:15+05:30",
+   "subject": "Merge pull request #182 from HUNT-001/fix/csrs-absent-is-not-no-writes",
+   "refs": [
+    176,
+    182
+   ],
+   "merges_pr": 182
+  },
+  {
+   "sha": "97c695ab83b1ad4893ba9c4176638fd4398c5b1f",
+   "date": "2026-11-23T23:52:32+11:00",
+   "subject": "test: the raw Ibex divergence is only the program end; drop the CSR allowance (#176)",
+   "refs": [
+    176
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "f0cab517ed4857dbbe39a922cbcb08be2be9f835",
+   "date": "2026-11-23T05:34:05+11:00",
+   "subject": "Treat an absent csrs as not reported, not as no CSR writes (#176)",
+   "refs": [
+    164,
+    176
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "cb4c645454f7ef34d382530308951ac83aea4c46",
+   "date": "2026-11-23T05:03:56+11:00",
+   "subject": "test: AGENT_D must treat a csrs field one side does not report as not compared, not as no CSR writes (#176)",
+   "refs": [
+    164,
+    176
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "463729113dd0285f0b45e546664047875d2239af",
+   "date": "2026-11-22T22:37:50+05:30",
+   "subject": "Merge pull request #181 from HUNT-001/fix/program-end-before-terminal-loop",
+   "refs": [
+    178,
+    181
+   ],
+   "merges_pr": 181
+  },
+  {
+   "sha": "2b75c79f873c58c72b04b3138246631700099d5b",
+   "date": "2026-11-22T17:56:06+05:30",
+   "subject": "Accept an RTL log that ends before the terminal self-loop only if it declares a halt write the log bears out (#178)",
+   "refs": [
+    178,
+    180
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "019927897104ee16fa482dda6920439e7cc67458",
+   "date": "2026-11-22T17:36:42+05:30",
+   "subject": "test: an RTL log may end before the terminal self-loop only if it declares a halt write the log bears out (#178)",
+   "refs": [
+    178
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "3774f49af04d06c532abe6e99a04e9f48dba3fac",
+   "date": "2026-11-22T17:01:14+05:30",
+   "subject": "Merge pull request #179 from HUNT-001/test/ibex-text-trace-validation",
+   "refs": [
+    175,
+    179
+   ],
+   "merges_pr": 179
+  },
+  {
+   "sha": "c9135442877ac83077672c979bcabea46060539a",
+   "date": "2026-11-22T22:12:41+11:00",
+   "subject": "test: both comparators on the real Ibex run, against #175's pre-registered criteria",
+   "refs": [
+    159,
+    175,
+    176,
+    177,
+    178
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "b45ded008aaa98a0df567f20658aa754a47f2530",
+   "date": "2026-11-22T22:08:33+11:00",
+   "subject": "validation/ibex: record a real Ibex simple_system run and Spike on the same four ELFs (#175)",
+   "refs": [
+    175,
+    178
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "a7fe0b0d0ef2c40b1e1ab0f73e184dba94a286a1",
+   "date": "2026-11-22T21:40:05+11:00",
+   "subject": "validation/ibex: read auipc's capability-form write and refuse non-zero metadata (#175)",
+   "refs": [
+    175
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "722b5239a9abe15635c1897ef5b5607cb51bbabb",
+   "date": "2026-11-22T21:39:25+11:00",
+   "subject": "test: the Ibex tracer prints auipc in its CHERIoT capability form; refuse a non-zero capability half (#175)",
+   "refs": [
+    175
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "a9ca704607b2bcff9f4cdb623f058a06c53e3afe",
+   "date": "2026-11-22T21:17:42+11:00",
+   "subject": "validation/ibex: convert the Ibex tracer text log to commit-log JSONL (#175)",
+   "refs": [
+    175
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "03c014c9f6f97d17e3a1e64713ae1ed93ba857c6",
+   "date": "2026-11-22T21:16:41+11:00",
+   "subject": "test: Ibex trace-to-commit-log converter, written from the tracer's format strings and the schema (#175)",
+   "refs": [
+    175
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "a740a4f3f84cbb1eacac41d4a2f9cad5f2b8c5ad",
+   "date": "2026-11-20T01:27:57+05:30",
+   "subject": "Merge pull request #174 from HUNT-001/test/comparator-mutation-table",
+   "refs": [
+    159,
+    160,
+    174
+   ],
+   "merges_pr": 174
+  },
+  {
+   "sha": "ac8b34e5c550c54afd9fd187ad5a674963056702",
+   "date": "2026-11-20T00:35:10+05:30",
+   "subject": "test: add the CSR-name mutant; AGENT_D maps an unknown CSR name to address 0 (#173)",
+   "refs": [
+    173
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "6d0d126bb6a1ae9ae00d286fc473b3aa7536352c",
+   "date": "2026-11-20T00:33:43+05:30",
+   "subject": "test: single-field mutants of the real Spike logs through both comparators; undetected rows are strict xfails (#159, #160)",
+   "refs": [
+    159,
+    160
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "7b10ee3052e974b1616789fcaad9ccb2bff06d34",
+   "date": "2026-11-20T00:30:49+05:30",
+   "subject": "Merge pull request #172 from HUNT-001/fix/agent-d-one-sided-fields",
+   "refs": [
+    164,
+    172
+   ],
+   "merges_pr": 172
+  },
+  {
+   "sha": "230bc5715a9228bba151f78d1e1954560b4cf2b0",
+   "date": "2026-11-19T23:26:13+05:30",
+   "subject": "compare_commitlogs: a field only one side reports exits 3 (could not compare), not 0 (#164)",
+   "refs": [
+    164
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "ec930dbcde47b470cf54540365794a9b1f25d4ca",
+   "date": "2026-11-19T22:54:29+05:30",
+   "subject": "test: AGENT_D passes every field only one side reports; reported-empty and absent are the same (#164)",
+   "refs": [
+    164
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "fb4871ac0677a68a91b15a9d4a07d66c492169b7",
+   "date": "2026-11-19T22:44:27+05:30",
+   "subject": "Merge pull request #170 from HUNT-001/fix/one-sided-stores",
+   "refs": [
+    164,
+    170
+   ],
+   "merges_pr": 170
+  },
+  {
+   "sha": "967947bf8dd5acbcf20d4d25264abd5d3968c004",
+   "date": "2026-11-19T20:22:42+05:30",
+   "subject": "ava_patched: warn that compare() drops not_reported; keep production code on compare_with_report (#164)",
+   "refs": [
+    164
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "566c96ec8ce2c854b82c1cdce5294a3dd5dca416",
+   "date": "2026-11-19T17:59:27+05:30",
+   "subject": "ava_patched: a store reported by one side only makes the run incomplete, not clean (#164)",
+   "refs": [
+    164
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "0083512c66afd069543178e2a5de11f0c1fd70ac",
+   "date": "2026-11-19T17:42:12+05:30",
+   "subject": "test: a store reported by one side only passes; reported-empty and not-reported are the same (#164)",
+   "refs": [
+    164
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "5de37dc382de5fe12fcbdb1733df749555b2718f",
+   "date": "2026-11-19T17:29:21+05:30",
+   "subject": "Merge pull request #169 from HUNT-001/release/4.0.1",
+   "refs": [
+    169
+   ],
+   "merges_pr": 169
+  },
+  {
+   "sha": "cec58c66a7d3c674f7b73295e988a5846c766fbb",
+   "date": "2026-11-16T12:59:19+05:30",
+   "subject": "Merge pull request #168 from HUNT-001/fix/terminal-self-loop",
+   "refs": [
+    168
+   ],
+   "merges_pr": 168
+  },
+  {
+   "sha": "69f41107c8083c055a3600fc8b5fc298c18289ed",
+   "date": "2026-11-15T19:15:18+11:00",
+   "subject": "ava_patched: compare to the program's terminal self-loop, not the tohost spin (#165)",
+   "refs": [
+    158,
+    165
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "39b4390f3f140492d002bb90c848476f3318b388",
+   "date": "2026-11-15T16:00:17+11:00",
+   "subject": "test: the tohost spin fails a correct core; compare to the terminal self-loop (#165)",
+   "refs": [
+    165
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "2b8af79a30adf0f0e2555d7dae58494411d19ab2",
+   "date": "2026-11-15T10:25:03+05:30",
+   "subject": "Merge pull request #166 from HUNT-001/fix/spike-commit-parser",
+   "refs": [
+    166
+   ],
+   "merges_pr": 166
+  },
+  {
+   "sha": "fbeeedc736f03b0835718989e60927734817b0a2",
+   "date": "2026-11-15T07:34:01+11:00",
+   "subject": "coverage_pipeline: parse Spike commit lines, not the -l disassembly (#158)",
+   "refs": [
+    158
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "8cdf690ce9fe8f260c13346cc58e472f028a5e80",
+   "date": "2026-11-15T07:25:19+11:00",
+   "subject": "test: real Spike fixtures; the parser loses every commit-line field (#158)",
+   "refs": [
+    158
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "23ca793ef89befae1bf3be3dfe54ec528cf0867e",
+   "date": "2026-11-15T01:42:33+05:30",
+   "subject": "Merge pull request #163 from HUNT-001/fix/dut-nonzero-exit-not-completed",
+   "refs": [
+    163
+   ],
+   "merges_pr": 163
+  },
+  {
+   "sha": "c1f0c6e7f2574198598aa9d27fc8d3e8a9ee8da8",
+   "date": "2026-11-15T01:42:24+05:30",
+   "subject": "Merge pull request #162 from HUNT-001/fix/sim-timeout-incomplete",
+   "refs": [
+    162
+   ],
+   "merges_pr": 162
+  },
+  {
+   "sha": "c61e00c94e83eb04407299ea56c3bbf96aaaf9a1",
+   "date": "2026-11-15T06:16:52+11:00",
+   "subject": "ava_patched: an RTL simulation that exits non-zero makes the run incomplete (#157)",
+   "refs": [
+    138,
+    157
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "117ec3b072de10c6ac4f1becc2379fe6d87b8d8a",
+   "date": "2026-11-15T06:12:30+11:00",
+   "subject": "test: a DUT that exits non-zero after a matching log completes the run (#157)",
+   "refs": [
+    157
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "e5a54436e1a05aff69cf93c6e534d8d0e90cf2bc",
+   "date": "2026-11-15T06:08:55+11:00",
+   "subject": "ava_patched: kill and reap a timed-out simulator; an AVAError exits 3, not 1 (#156)",
+   "refs": [
+    156
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "fd162de06649a408ff6a641a0a67c9c46dd19d80",
+   "date": "2026-11-15T06:02:20+11:00",
+   "subject": "test: a timed-out run exits 1 and leaves the simulator running (#156)",
+   "refs": [
+    156
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "11abd59fda8d03f7f58cbad565bc99cb8f5919b6",
+   "date": "2026-11-13T06:38:57+05:30",
+   "subject": "Merge pull request #155 from HUNT-001/fix/economics-ledger-locking",
+   "refs": [
+    32,
+    155
+   ],
+   "merges_pr": 155
+  },
+  {
+   "sha": "62d27f8640e60ceb9efc5f839bdace97ddc6fa8b",
+   "date": "2026-11-09T22:40:42+05:30",
+   "subject": "economics_engine: lock the whole ledger load-modify-save and publish it with os.replace (#32)",
+   "refs": [
+    32
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "498fda997bd487b73dce1c87bb3d14c942214fb9",
+   "date": "2026-11-09T22:38:13+05:30",
+   "subject": "test: EconomicsEngine.save_ledger loses campaigns and races on .corrupt under concurrent processes (#32)",
+   "refs": [
+    32
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "dc754125871ad0d64ebabf74abe7319196472811",
+   "date": "2026-11-09T22:16:08+05:30",
+   "subject": "Merge pull request #154 from HUNT-001/docs/readme-run-path",
+   "refs": [
+    154
+   ],
+   "merges_pr": 154
+  },
+  {
+   "sha": "e317b378798321083a29d7a41c16160c5a8df8fe",
+   "date": "2026-11-09T13:57:22+05:30",
+   "subject": "Merge pull request #153 from HUNT-001/fix/acceptance-windows-env",
+   "refs": [
+    153
+   ],
+   "merges_pr": 153
+  },
+  {
+   "sha": "9e487e57ae4180eb0cc55517b8909b3f40afd01d",
+   "date": "2026-11-09T00:51:34+05:30",
+   "subject": "Merge pull request #152 from HUNT-001/test/unreached-static-guard",
+   "refs": [
+    147,
+    152
+   ],
+   "merges_pr": 152
+  },
+  {
+   "sha": "16450db6e01608dd24dfe3cf421d4813522fe457",
+   "date": "2026-11-09T00:50:55+05:30",
+   "subject": "Merge pull request #151 from HUNT-001/fix/cold-path-ranker-encoding",
+   "refs": [
+    147,
+    151
+   ],
+   "merges_pr": 151
+  },
+  {
+   "sha": "fcfdd227fabbc718cf17123a694c3d354ff28a37",
+   "date": "2026-11-09T05:18:30+11:00",
+   "subject": "test: hold the scripts the encoding invariant cannot drive to a static print-path guard (#147)",
+   "refs": [
+    147
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "7670c788155f1e8a6ce3774354e1d3aca9c01482",
+   "date": "2026-11-09T05:07:58+11:00",
+   "subject": "AGENT_F: make cold_path_ranker's console output encoding-safe so --constraints-only keeps its exit code (#147)",
+   "refs": [
+    147
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "1e1876e61544b7b182fa485920451ea168b0a45a",
+   "date": "2026-11-09T05:06:19+11:00",
+   "subject": "test: drive cold_path_ranker --constraints-only on a real coverage db under both consoles (#147)",
+   "refs": [
+    147
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "f01ff622a5fd57ad9d40621e11ceea147f1a2569",
+   "date": "2026-11-08T23:26:57+05:30",
+   "subject": "Merge pull request #150 from HUNT-001/fix/cli-encoding-class",
+   "refs": [
+    147,
+    150
+   ],
+   "merges_pr": 150
+  },
+  {
+   "sha": "baaa322ce22078246af11997542f6274af91c93d",
+   "date": "2026-11-09T01:20:45+11:00",
+   "subject": "ava_patched: write the log file as UTF-8 so a narrow locale cannot drop log lines (#147)",
+   "refs": [
+    147
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "af9757140b5866f3bfc3a32626973affd735f187",
+   "date": "2026-11-09T01:05:16+11:00",
+   "subject": "AGENT_*: make console output encoding-safe in the CLIs that print non-ASCII (#147)",
+   "refs": [
+    147
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "343ab0b43b116d232feda1da53e1b11b1b865036",
+   "date": "2026-11-09T01:03:47+11:00",
+   "subject": "test: every CLI's exit code must be the same under utf-8 and ascii consoles (#147)",
+   "refs": [
+    147
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "15e626f16b1667d57edd6d5752dbef7bd7939ab4",
+   "date": "2026-11-08T19:16:39+05:30",
+   "subject": "Merge pull request #148 from HUNT-001/fix/ava-main-encoding",
+   "refs": [
+    147,
+    148
+   ],
+   "merges_pr": 148
+  },
+  {
+   "sha": "e8f318e15cb0c2548d3e8def79ae2b6a39932f63",
+   "date": "2026-11-09T00:34:12+11:00",
+   "subject": "ava_patched: make console output encoding-safe so the exit code stays the verdict (#147)",
+   "refs": [
+    147
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "cf4a67a7e5fea586a4e194f119fc60bb110243b2",
+   "date": "2026-11-09T00:33:03+11:00",
+   "subject": "test: ava_patched's exit code must not depend on the console encoding (#147)",
+   "refs": [
+    147
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "69fdd812bb394e1f71770f28ec1573012ac92a90",
+   "date": "2026-11-08T18:18:24+05:30",
+   "subject": "Merge pull request #146 from HUNT-001/fix/agent-d-store-size",
+   "refs": [
+    142,
+    146
+   ],
+   "merges_pr": 146
+  },
+  {
+   "sha": "bfb7469a7472dd98794f2d24858ed5fac3f1574a",
+   "date": "2026-11-08T23:33:26+11:00",
+   "subject": "AGENT_D: compare store size so a width difference is a mismatch (#142)",
+   "refs": [
+    142
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "8d8c5c5aa075f61fd0ea525e02a5dca9f0b5b521",
+   "date": "2026-11-08T20:40:05+11:00",
+   "subject": "test: AGENT_D must report a store whose size differs (#142)",
+   "refs": [
+    142
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "63baf1a75e0177ef97b5ec50860a20cd2eff0e2d",
+   "date": "2026-11-08T15:06:57+05:30",
+   "subject": "Merge pull request #145 from HUNT-001/fix/agent-d-console-encoding",
+   "refs": [
+    145
+   ],
+   "merges_pr": 145
+  },
+  {
+   "sha": "65263a1feee6f0ff704ae44d4a2d73bccf4bf707",
+   "date": "2026-11-08T18:59:56+11:00",
+   "subject": "test: drop the UTF-8 pin from the differential test now that AGENT_D no longer needs it (#144)",
+   "refs": [
+    144
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "c359af1e18b4a5ca9b748fb93028c5d85b77f72f",
+   "date": "2026-11-08T18:59:51+11:00",
+   "subject": "AGENT_D: make console output encoding-safe so the exit code stays the verdict (#144)",
+   "refs": [
+    144
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "6ca8cc6e4f50eec1224babecc638d1834d689acb",
+   "date": "2026-11-08T18:51:14+11:00",
+   "subject": "test: AGENT_D's exit code must not depend on the console encoding (#144)",
+   "refs": [
+    144
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "8f597ab7a3178204b7656557dbf56112193770a1",
+   "date": "2026-11-08T13:18:51+05:30",
+   "subject": "Merge pull request #143 from HUNT-001/ci/windows-new-tests",
+   "refs": [
+    137,
+    138,
+    143
+   ],
+   "merges_pr": 143
+  },
+  {
+   "sha": "d827a8adbf8446e5dc41b4ec7f7a1c859aa49c42",
+   "date": "2026-11-08T16:24:41+11:00",
+   "subject": "ci: the AVA smoke test pins the run it actually performs: incomplete/3 with no simulators (#138)",
+   "refs": [
+    138
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "b7d249d2c77b6e069fe125e1749d0412adc56036",
+   "date": "2026-11-08T16:19:50+11:00",
+   "subject": "test: pin UTF-8 for AGENT_D's CLI so the differential test measures the comparison, not the console (#144)",
+   "refs": [
+    144
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "a0c1a407f8d7706b971332d7b028e262ae0bfd2a",
+   "date": "2026-11-08T16:13:45+11:00",
+   "subject": "scripts: drop the known-failing markers now that #137 and #138 are fixed",
+   "refs": [
+    137,
+    138
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "0d9cc74e9422b98d911e45084c113b2b5d199c5b",
+   "date": "2026-11-08T15:28:16+11:00",
+   "subject": "test: write logs with LF and show AGENT_D output when its exit code disagrees with its report (#137)",
+   "refs": [
+    137
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "3906762ab83dad19e2616f9c4a186d19c0973e68",
+   "date": "2026-11-08T15:28:12+11:00",
+   "subject": "test: keep SYSTEMROOT in the scrubbed environment so Python starts on Windows (#138)",
+   "refs": [
+    138
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "08adfb10e116698c072fb73c9c1db448047082b4",
+   "date": "2026-11-08T09:29:03+05:30",
+   "subject": "Merge pull request #141 from HUNT-001/fix/comparator-mem-writes",
+   "refs": [
+    141
+   ],
+   "merges_pr": 141
+  },
+  {
+   "sha": "183d41c19246c910b9334ff1bbc021f21edee268",
+   "date": "2026-11-08T09:28:55+05:30",
+   "subject": "Merge pull request #140 from HUNT-001/fix/missing-tools-incomplete",
+   "refs": [
+    140
+   ],
+   "merges_pr": 140
+  },
+  {
+   "sha": "94decd4b7b88c2a68568769fa02a65636cfba901",
+   "date": "2026-11-08T09:28:43+05:30",
+   "subject": "Merge pull request #139 from HUNT-001/test/e2e-acceptance",
+   "refs": [
+    139
+   ],
+   "merges_pr": 139
+  },
+  {
+   "sha": "027087dc8256a0a62f156d5a05feeb839d0e2a2e",
+   "date": "2026-11-08T14:53:26+11:00",
+   "subject": "test: the no-DUT smoke run is incomplete, not either (#138)",
+   "refs": [
+    138
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "05b45418fdcff740cefb952ec138638d3d49fba0",
+   "date": "2026-11-08T14:48:24+11:00",
+   "subject": "ava_patched: report one-sided and malformed stores; differential test against AGENT_D (#137)",
+   "refs": [
+    137
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "a3312eff71fcc1cba8dc0b36171b35171c42ac34",
+   "date": "2026-11-08T14:42:33+11:00",
+   "subject": "test: one-sided and malformed stores must be findings, not skips (#137)",
+   "refs": [
+    137
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "4527af2ec95f1550e7f973c9b168897629aac306",
+   "date": "2026-11-08T14:17:26+11:00",
+   "subject": "scripts: mark b and c as known-failing (#137, #138); exit code reflects unexpected rows only",
+   "refs": [
+    137,
+    138
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "3f13d796253ee213e3a0fd6e4b5c1f007962edce",
+   "date": "2026-11-08T14:10:24+11:00",
+   "subject": "ava_patched: compare mem_writes so a differing store is a comparator finding (#137)",
+   "refs": [
+    137
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "a165f52582a310dfe2378832a8a1b38aafcd631d",
+   "date": "2026-11-08T14:05:54+11:00",
+   "subject": "test: the comparator must report a store that differs between RTL and ISS (#137)",
+   "refs": [
+    137
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "012f50949a6188bd1c5cddb841a299151fce3f8e",
+   "date": "2026-11-08T07:42:14+11:00",
+   "subject": "ava_patched: a run whose simulators observed nothing is incomplete, not completed (#138)",
+   "refs": [
+    138
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "ee35db69c2ab6f871e5d3a8fb36273d21c002f5b",
+   "date": "2026-11-08T07:09:03+11:00",
+   "subject": "test: a run with no simulators must not report completed (#138)",
+   "refs": [
+    138
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "0f5051e4e3274e3d316ea964f98a6d2ac282a69d",
+   "date": "2026-11-07T23:54:02+05:30",
+   "subject": "Merge pull request #136 from HUNT-001/fix/spike-timeout-pipes",
+   "refs": [
+    136
+   ],
+   "merges_pr": 136
+  },
+  {
+   "sha": "fa13d2b8082670b2c963351d7562f873346b6364",
+   "date": "2026-11-07T23:14:01+05:30",
+   "subject": "Merge pull request #135 from HUNT-001/test/explicit-encoding-tests",
+   "refs": [
+    24,
+    135
+   ],
+   "merges_pr": 135
+  },
+  {
+   "sha": "23384ed5715ce7dcad969e1553bc66084960eff9",
+   "date": "2026-11-08T04:02:43+11:00",
+   "subject": "tests: name utf-8 for text-mode file I/O that had no encoding (#24)",
+   "refs": [
+    24
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "db289bca8222c2522afd419798efe5fc7a193c2c",
+   "date": "2026-11-07T22:27:05+05:30",
+   "subject": "Merge pull request #134 from HUNT-001/fix/explicit-encoding-production",
+   "refs": [
+    24,
+    134
+   ],
+   "merges_pr": 134
+  },
+  {
+   "sha": "46594c856013c64fdda4c8ffe15ab0972219653c",
+   "date": "2026-11-08T03:29:18+11:00",
+   "subject": "Name utf-8 for production text-mode file I/O that had no encoding (#24 tranche 2)",
+   "refs": [
+    24
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "0c8b5343fd055deb2c4a0cd74b72cf79a4a54c2d",
+   "date": "2026-11-07T21:42:45+05:30",
+   "subject": "Merge pull request #133 from HUNT-001/test/schema-examples-round-trip",
+   "refs": [
+    133
+   ],
+   "merges_pr": 133
+  },
+  {
+   "sha": "eb4977dcb0394795d353581cbb096797fb2b18b0",
+   "date": "2026-11-07T21:42:34+05:30",
+   "subject": "Merge pull request #132 from HUNT-001/fix/coverage-status-write-assertion",
+   "refs": [
+    132
+   ],
+   "merges_pr": 132
+  },
+  {
+   "sha": "9b881eceeb20d6f0a3b9fb6dc32129980168726b",
+   "date": "2026-11-07T21:42:26+05:30",
+   "subject": "Merge pull request #131 from HUNT-001/fix/compare-phase-status-on-raise",
+   "refs": [
+    131
+   ],
+   "merges_pr": 131
+  },
+  {
+   "sha": "3222eaec8da91429f5dcb8e55f8bf5970869fc41",
+   "date": "2026-11-07T21:42:18+05:30",
+   "subject": "Merge pull request #130 from HUNT-001/fix/compliance-empty-run-infra-error",
+   "refs": [
+    130
+   ],
+   "merges_pr": 130
+  },
+  {
+   "sha": "81ccdd3853d9233e35ace71985e64d6359d4dc70",
+   "date": "2026-11-07T20:02:02+05:30",
+   "subject": "Merge pull request #129 from HUNT-001/ci/windows-leg-blocking",
+   "refs": [
+    129
+   ],
+   "merges_pr": 129
+  },
+  {
+   "sha": "8033ae9808cc23450d1d52b9b98bda098695db9d",
+   "date": "2026-11-07T19:36:33+05:30",
+   "subject": "Merge pull request #128 from HUNT-001/test/manifest-concurrency-windows",
+   "refs": [
+    128
+   ],
+   "merges_pr": 128
+  },
+  {
+   "sha": "e87379dc77c8aa17de3b7cdce4814ec4b794e100",
+   "date": "2026-11-07T01:20:20+05:30",
+   "subject": "Merge pull request #125 from HUNT-001/fix/scan-corpus-relpath-windows",
+   "refs": [
+    125
+   ],
+   "merges_pr": 125
+  },
+  {
+   "sha": "35f8e01db322d6ce067d5d630a568e2b4b88364e",
+   "date": "2026-11-07T00:57:53+05:30",
+   "subject": "Merge pull request #124 from HUNT-001/fix/legacy-iss-nonzero-exit",
+   "refs": [
+    124
+   ],
+   "merges_pr": 124
+  },
+  {
+   "sha": "21bfbb9a5c7a115b2aee1701a2cce3631ff565a0",
+   "date": "2026-11-07T00:57:44+05:30",
+   "subject": "Merge pull request #123 from HUNT-001/fix/validate-manifest-phase-status",
+   "refs": [
+    123
+   ],
+   "merges_pr": 123
+  },
+  {
+   "sha": "0b83806b59208353bccd83c13c7df33530ef5bbf",
+   "date": "2026-11-07T00:57:31+05:30",
+   "subject": "Merge pull request #122 from HUNT-001/ci/windows-portability",
+   "refs": [
+    122
+   ],
+   "merges_pr": 122
+  },
+  {
+   "sha": "53329727c8a4aa85dbd0a7f19bf4391dac0c7600",
+   "date": "2026-11-06T22:47:32+05:30",
+   "subject": "Merge pull request #119 from HUNT-001/ci/windows-leg",
+   "refs": [
+    119
+   ],
+   "merges_pr": 119
+  },
+  {
+   "sha": "4b22e2bec5d960acaaec440e223a88ec407f23b3",
+   "date": "2026-11-06T22:47:22+05:30",
+   "subject": "Merge pull request #118 from HUNT-001/fix/iss-legacy-timeout",
+   "refs": [
+    118
+   ],
+   "merges_pr": 118
+  },
+  {
+   "sha": "5651fec4f492cdd714ae63649189de59399c071e",
+   "date": "2026-11-06T21:10:54+05:30",
+   "subject": "ci: make the Windows leg non-blocking and list skip reasons",
+   "refs": [
+    26
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "5aaf75bb4838c91e23a27865ec391cd0fcb771e3",
+   "date": "2026-11-06T20:48:01+05:30",
+   "subject": "ci: add a Windows leg to the lint-and-test matrix (Python 3.10)",
+   "refs": [
+    26
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "c3f7c0e1e53d7dcaddcf12510ee530d5168a6a47",
+   "date": "2026-11-06T20:02:41+05:30",
+   "subject": "fix: the legacy ISS path reports a Spike timeout",
+   "refs": [
+    105
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "d5891d02d4e852cad2026c1e19298f1b9b7e1cdb",
+   "date": "2026-11-06T20:01:52+05:30",
+   "subject": "test: the legacy ISS path must report a Spike timeout",
+   "refs": [
+    105
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "01dce5acf3b7dac7bb12ac85555b993285624eaa",
+   "date": "2026-11-06T20:00:42+05:30",
+   "subject": "Merge pull request #115 from HUNT-001/fix/agent-h-lifecycle-status",
+   "refs": [
+    115
+   ],
+   "merges_pr": 115
+  },
+  {
+   "sha": "f9259803a957e88d2b559436b4fe22c3ec6df96c",
+   "date": "2026-11-06T20:00:21+05:30",
+   "subject": "Merge pull request #117 from HUNT-001/ci/schema-uniqueness-step",
+   "refs": [
+    117
+   ],
+   "merges_pr": 117
+  },
+  {
+   "sha": "3c645773225c10c229de6a4fbf19164e1036faf4",
+   "date": "2026-11-06T20:00:12+05:30",
+   "subject": "Merge pull request #116 from HUNT-001/fix/iss-nonzero-spike-exit",
+   "refs": [
+    116
+   ],
+   "merges_pr": 116
+  },
+  {
+   "sha": "8ba990a4c88433f5ad35f849a57a02287c8866ae",
+   "date": "2026-11-06T19:45:03+05:30",
+   "subject": "ci: run the schema uniqueness check in the Validate JSON schemas step",
+   "refs": [
+    22
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "86154d954602ddcaca8506774e378d93bea1e6dd",
+   "date": "2026-11-06T19:43:35+05:30",
+   "subject": "test: the schema step must run the uniqueness check and say what it counted",
+   "refs": [
+    22
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "57e1f4a297c5d30b2b25b1a1732c55dae2f88bde",
+   "date": "2026-11-06T18:50:49+05:30",
+   "subject": "fix: a nonzero Spike exit is infra_error, not passed",
+   "refs": [
+    104
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "69816faf6cbc9963aa71ca20cfee4e362aaa345b",
+   "date": "2026-11-06T18:50:20+05:30",
+   "subject": "test: a nonzero Spike exit must not mark phases.iss as passed",
+   "refs": [
+    104
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "a891443e17db7506c8b258aab49e05c78f8aa8ad",
+   "date": "2026-11-06T18:39:17+05:30",
+   "subject": "fix: AGENT_H writes AGENT_A's lifecycle_status values to the manifest",
+   "refs": [
+    103
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "35417b0cf8e0c4bb7229ea668f2e5a74d1ab414d",
+   "date": "2026-11-06T18:38:20+05:30",
+   "subject": "test: AGENT_H verifiers must write AGENT_A's lifecycle_status values to the manifest",
+   "refs": [
+    103
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "968e7113a7e8ee8f3734b3858c4aecb36c31e53c",
+   "date": "2026-11-06T18:34:50+05:30",
+   "subject": "Merge pull request #113 from HUNT-001/fix/coverage-status-enum",
+   "refs": [
+    113
+   ],
+   "merges_pr": 113
+  },
+  {
+   "sha": "b5f11e2912473347b6640131dd7246bba10b11cd",
+   "date": "2026-11-06T18:30:39+05:30",
+   "subject": "Merge pull request #112 from HUNT-001/test/producer-status-vocabulary-coverage",
+   "refs": [
+    112
+   ],
+   "merges_pr": 112
+  },
+  {
+   "sha": "ee19586720f0cdb171b952ac92d1f8ad748b2db1",
+   "date": "2026-11-06T17:56:07+05:30",
+   "subject": "fix: validate phases.coverage.status against AGENT_A's lifecycle_status",
+   "refs": [
+    103
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "4f02f3b8f3537bb53510c3757a1277900027ee4e",
+   "date": "2026-11-06T17:37:51+05:30",
+   "subject": "test: the coverage phase status enum must be AGENT_A's lifecycle_status",
+   "refs": [
+    103
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "2575fb5cad11e9948281a2d6b8ad5654b3751e1c",
+   "date": "2026-11-06T12:58:31+05:30",
+   "subject": "test: guard the status vocabulary in the F-L producers and AGENT_H's commit_manifest writers",
+   "refs": [
+    103
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "06060f1d0a7fb2eaf73b0f3c9e0ccfbf5307b20a",
+   "date": "2026-11-06T12:18:21+05:30",
+   "subject": "Merge pull request #110 from HUNT-001/fix/agent-d-lifecycle-status",
+   "refs": [
+    110
+   ],
+   "merges_pr": 110
+  },
+  {
+   "sha": "7efe332cb51d8aa547f6c90835eb8164447054c8",
+   "date": "2026-11-06T11:57:22+05:30",
+   "subject": "Merge pull request #109 from HUNT-001/fix/agent-b-lifecycle-status",
+   "refs": [
+    109
+   ],
+   "merges_pr": 109
+  },
+  {
+   "sha": "cf6d716c29623ab747664492af2d3e26622b0d0d",
+   "date": "2026-11-06T09:40:18+05:30",
+   "subject": "Merge pull request #107 from HUNT-001/fix/agent-e-lifecycle-status",
+   "refs": [
+    107
+   ],
+   "merges_pr": 107
+  },
+  {
+   "sha": "23a06f2fa5c5b1b557e013eee72c2d70f26d906d",
+   "date": "2026-11-06T02:40:47+05:30",
+   "subject": "Merge pull request #106 from HUNT-001/fix/agent-c-lifecycle-status",
+   "refs": [
+    106
+   ],
+   "merges_pr": 106
+  },
+  {
+   "sha": "329fe5d4a872d40415070de8c662d71e30c3be4e",
+   "date": "2026-11-05T22:33:33+05:30",
+   "subject": "Merge pull request #102 from HUNT-001/refactor/archive-noncanonical-schemas",
+   "refs": [
+    20,
+    102
+   ],
+   "merges_pr": 102
+  },
+  {
+   "sha": "9ff53c86724d219ad529dc014e9dbe8965e96542",
+   "date": "2026-11-05T21:24:40+05:30",
+   "subject": "Move the AGENT_B/C/F schema copies to _legacy/schemas and point docs at AGENT_A (#20)",
+   "refs": [
+    20
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "450108c4923a135268e8730620213b6fdb866ac6",
+   "date": "2026-11-05T21:23:48+05:30",
+   "subject": "test: expect only AGENT_A's two schemas in the live tree (#20)",
+   "refs": [
+    20
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "65aecd01c5c9d2de21dd08074f3e3d1c29b19463",
+   "date": "2026-11-05T01:25:22+05:30",
+   "subject": "Merge pull request #101 from HUNT-001/fix/agent-d-shared-manifest-io",
+   "refs": [
+    101
+   ],
+   "merges_pr": 101
+  },
+  {
+   "sha": "336bc4c323c2f190da848463bde4bb71f750fbc4",
+   "date": "2026-11-05T06:22:40+11:00",
+   "subject": "fix: AGENT_D writes the manifest through ava_shared (#34)",
+   "refs": [
+    34
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "0e3aa574a1e6a97c8fe1e1122f8aa0e0e90c9a06",
+   "date": "2026-11-05T06:17:53+11:00",
+   "subject": "test: AGENT_D must refuse a dotted key through a scalar, and match AGENT_C on bad manifests (#34)",
+   "refs": [
+    34
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "ca73fc0c72371c8c40b419fd7991b11128104a97",
+   "date": "2026-11-05T00:45:44+05:30",
+   "subject": "Merge pull request #100 from HUNT-001/fix/agent-c-shared-manifest-io",
+   "refs": [
+    100
+   ],
+   "merges_pr": 100
+  },
+  {
+   "sha": "5add2cc845da4125794a950481e9925eace839bb",
+   "date": "2026-11-05T05:57:14+11:00",
+   "subject": "fix: AGENT_C writes the manifest through ava_shared (#34)",
+   "refs": [
+    34
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "564d4949c6557c3c358ec8284a350922b6fa56dd",
+   "date": "2026-11-05T05:53:25+11:00",
+   "subject": "test: AGENT_C must write the manifest through the shared implementation (#34)",
+   "refs": [
+    34
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "dd4ccac91aa6ae4e39d1110ff643e05a63dcc1d1",
+   "date": "2026-11-05T00:21:19+05:30",
+   "subject": "Merge pull request #98 from HUNT-001/test/schema-uniqueness-ratchet",
+   "refs": [
+    98
+   ],
+   "merges_pr": 98
+  },
+  {
+   "sha": "5300b57af0175668217e95523d96d3989d3a7a3a",
+   "date": "2026-11-05T00:21:08+05:30",
+   "subject": "Merge pull request #99 from HUNT-001/fix/shared-manifest-io",
+   "refs": [
+    99
+   ],
+   "merges_pr": 99
+  },
+  {
+   "sha": "1fbecdc8b2dbd56eae74280309e0a058a05d8fea",
+   "date": "2026-11-05T05:02:27+11:00",
+   "subject": "fix: keep the manifest file mode when publishing an update (#34)",
+   "refs": [
+    34
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "cefc558cdecc4e1212135f491b99a4fe16b0cc24",
+   "date": "2026-11-05T05:02:10+11:00",
+   "subject": "test: an update must not change the manifest file mode (#34)",
+   "refs": [
+    34
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "eb5f4b389cf414aad6ae05d748fdf56fe4e07fe8",
+   "date": "2026-11-05T04:18:37+11:00",
+   "subject": "fix: add ava_shared.manifest_io with one locked atomic_update_manifest (#34)",
+   "refs": [
+    34
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "c2f511a55a13c256044abc907ac322a7b9cb5b30",
+   "date": "2026-11-05T04:17:25+11:00",
+   "subject": "test: contract for a single shared atomic_update_manifest (#34)",
+   "refs": [
+    34
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "6421de321056b816448f74fc43497ab4e576b6a8",
+   "date": "2026-11-05T03:00:28+11:00",
+   "subject": "test: ratchet the number of distinct copies per schema filename; declare AGENT_A schemas canonical (#20)",
+   "refs": [
+    20
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "e5f7fb3a189334052dd834e8229bbb1ebbd06348",
+   "date": "2026-11-04T19:26:27+05:30",
+   "subject": "Merge pull request #97 from HUNT-001/fix/llm-semantic-narrow-handler",
+   "refs": [
+    97
+   ],
+   "merges_pr": 97
+  },
+  {
+   "sha": "0d657f88e740300a6038fed72a3d75904176c7ab",
+   "date": "2026-11-04T01:04:44+05:30",
+   "subject": "fix: LLM semantic analysis degrades only on environment errors (#86)",
+   "refs": [
+    86
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "e221ff6d3b1c257a21d1967ff11c6e896df8413a",
+   "date": "2026-11-04T01:00:01+05:30",
+   "subject": "test: the LLM semantic handler must not swallow programming or argument errors (#86)",
+   "refs": [
+    86
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "54872e26eb85bdd60c5d9c0f848ba480fc916211",
+   "date": "2026-11-03T21:33:28+05:30",
+   "subject": "Merge pull request #96 from HUNT-001/fix/text-io-encoding-prod",
+   "refs": [
+    96
+   ],
+   "merges_pr": 96
+  },
+  {
+   "sha": "99850faf6d19b9bc835fdd9251847f6de75a1c64",
+   "date": "2026-11-03T21:24:47+05:30",
+   "subject": "fix: name utf-8 for our own JSON/manifest/report file I/O; allowlist the rest for tranche 2 (#24)",
+   "refs": [
+    24
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "f7ac3375f8a12e083ebbbe64ca1237d87f865062",
+   "date": "2026-11-03T21:07:14+05:30",
+   "subject": "Merge pull request #95 from HUNT-001/fix/manifest-contract-rename",
+   "refs": [
+    95
+   ],
+   "merges_pr": 95
+  },
+  {
+   "sha": "baa1d939c4da5326f7a9228b48e598cc57be3ff1",
+   "date": "2026-11-03T20:59:00+05:30",
+   "subject": "test: production text-mode file I/O must name its encoding (#24)",
+   "refs": [
+    24
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "00453615b74794adf82051f5cde83d62aff621af",
+   "date": "2026-11-03T20:45:25+05:30",
+   "subject": "fix: rename manifest_lock to manifest_contract and correct its docstring (#33)",
+   "refs": [
+    33
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "ff9ad0b8531c356a78f8cf6d74e6be946df9e82d",
+   "date": "2026-11-03T20:37:04+05:30",
+   "subject": "test: manifest_lock.py is a contract validator and must be named and described as one (#33)",
+   "refs": [
+    33
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "e9f3c4ad1c85f4433c910b90490863992fd6d0f3",
+   "date": "2026-11-03T18:27:48+05:30",
+   "subject": "Merge pull request #94 from HUNT-001/fix/atomic-publish-replace",
+   "refs": [
+    94
+   ],
+   "merges_pr": 94
+  },
+  {
+   "sha": "210f7ab4d7dabf26425424725b8bde0110705083",
+   "date": "2026-11-03T18:27:36+05:30",
+   "subject": "Merge pull request #93 from HUNT-001/ci/validate-schemas-for-real",
+   "refs": [
+    93
+   ],
+   "merges_pr": 93
+  },
+  {
+   "sha": "21acc3fa5e6bcb691189cb7a573b493625d4da98",
+   "date": "2026-11-03T23:37:15+11:00",
+   "subject": "fix: temp-file publishes use os.replace, and atomic_write no longer unlinks the destination first (#25)",
+   "refs": [
+    25
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "ad0c783c7e7871e10c12ba81d301e6f4c2855aa4",
+   "date": "2026-11-03T23:34:23+11:00",
+   "subject": "test: temp-file publishes must use os.replace and atomic_write must not unlink the destination (#25)",
+   "refs": [
+    25
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "fadace6fcf7f165c29789d1f730ac26c03ea5651",
+   "date": "2026-11-03T22:19:28+11:00",
+   "subject": "ci: the schema step runs the real sweep (check_schema + examples) instead of json.loads (part of #22)",
+   "refs": [
+    22
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "354c9e93454b2aedc88bbd888125f5993dd098c6",
+   "date": "2026-11-03T22:12:21+11:00",
+   "subject": "test: sweep every first-party schema through check_schema and its own examples (part of #22)",
+   "refs": [
+    22
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "b2afb5839e46f7b5b21429f5763dc1fa5ec3a93d",
+   "date": "2026-11-03T03:07:17+05:30",
+   "subject": "Merge pull request #92 from HUNT-001/fix/agent-a-schema-examples",
+   "refs": [
+    92
+   ],
+   "merges_pr": 92
+  },
+  {
+   "sha": "c1d2caa5d1f79a33ede8cf4ad9a4e4044c4ed96f",
+   "date": "2026-11-03T03:05:54+05:30",
+   "subject": "Merge pull request #91 from HUNT-001/fix/phase-status-passed",
+   "refs": [
+    91
+   ],
+   "merges_pr": 91
+  },
+  {
+   "sha": "b8131fd988f4ad8df4cde8d0e8644c033663a082",
+   "date": "2026-11-03T03:05:41+05:30",
+   "subject": "Merge pull request #90 from HUNT-001/test/manifest-contract-no-raise",
+   "refs": [
+    90
+   ],
+   "merges_pr": 90
+  },
+  {
+   "sha": "9f882b19f641b40bf6bfd4d513aeadb8946ec697",
+   "date": "2026-11-03T08:25:49+11:00",
+   "subject": "fix: AGENT_A schema examples validate against their own schemas; CI installs jsonschema for the check (#21)",
+   "refs": [
+    21
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "e461ff2e1889c082659bfeb952c85e2b95d341b4",
+   "date": "2026-11-03T08:21:50+11:00",
+   "subject": "test: every AGENT_A schema must accept its own examples (#21)",
+   "refs": [
+    21
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "da8e691e1e1c8ef495da6231fc15efbc12728397",
+   "date": "2026-11-03T04:40:25+11:00",
+   "subject": "fix: generate_tests and coverage_pipeline write the schema's \"passed\" as the phase status, and manifest_lock expects it (part of #8)",
+   "refs": [
+    8
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "c0359438e37f79f6a20b4fcfe0504edb8934543a",
+   "date": "2026-11-03T04:35:51+11:00",
+   "subject": "test: phases.*.status written by generate_tests and coverage_pipeline must use the schema's \"passed\" (part of #8)",
+   "refs": [
+    8
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "b65834fa619a4c699c20ae839410b68d73450a46",
+   "date": "2026-11-03T03:59:28+11:00",
+   "subject": "test: manifest contract requires return 3 directly, a raise is no longer accepted (follow-up to #89)",
+   "refs": [
+    89
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "b63ae389c6f62edfde630e7984e9fcb0840af4a7",
+   "date": "2026-11-02T22:10:48+05:30",
+   "subject": "Merge pull request #89 from HUNT-001/fix/agent-h-manifest-read",
+   "refs": [
+    89
+   ],
+   "merges_pr": 89
+  },
+  {
+   "sha": "eb7555dfafd18dc84d8f789241b59316ba5cdbab",
+   "date": "2026-11-02T22:10:39+05:30",
+   "subject": "Merge pull request #88 from HUNT-001/fix/summary-none-severity",
+   "refs": [
+    88
+   ],
+   "merges_pr": 88
+  },
+  {
+   "sha": "baf53ce994e4e42dec05623a14beeea06bcf1fcf",
+   "date": "2026-11-03T03:12:31+11:00",
+   "subject": "fix: nine AGENT_H entry points return 3 on an unreadable manifest instead of raising (#39)",
+   "refs": [
+    39
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "9200c66964d5947fb8afda23143b806f7f6c663c",
+   "date": "2026-11-03T03:05:51+11:00",
+   "subject": "test: nine AGENT_H run_from_manifest entry points must return 3 on an unreadable manifest (#39)",
+   "refs": [
+    39
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "bf7c998b679fafadf7e6fe45de15e338c9239415",
+   "date": "2026-11-03T02:53:21+11:00",
+   "subject": "fix: _print_summary renders a None or non-string bug severity as ? instead of raising (#46)",
+   "refs": [
+    46
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "4731fa565cf9587c237a4e1bc916c0c0955ca8d7",
+   "date": "2026-11-03T02:46:40+11:00",
+   "subject": "test: _print_summary must not raise on a None or non-string severity (#46)",
+   "refs": [
+    46
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "960ae01ca80b2c8234f30996b6586a9a69ed915c",
+   "date": "2026-11-02T18:21:40+05:30",
+   "subject": "Merge pull request #87 from HUNT-001/fix/llm-fallback-visible",
+   "refs": [
+    77,
+    87
+   ],
+   "merges_pr": 87
+  },
+  {
+   "sha": "011b95afc944fbef3ce34e6e01e4d0c6aa659317",
+   "date": "2026-11-02T18:21:32+05:30",
+   "subject": "Merge pull request #85 from HUNT-001/fix/cold-lines-measured",
+   "refs": [
+    64,
+    85
+   ],
+   "merges_pr": 85
+  },
+  {
+   "sha": "10ec208d0d3839c6b89e91d46d0d7f91f5b83c14",
+   "date": "2026-11-02T04:48:45+11:00",
+   "subject": "fix: a rule-based fallback SemanticMap records that it is one (#77)",
+   "refs": [
+    77
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "91c7828a61d837202374bd2f44ed9d68e3f64896",
+   "date": "2026-11-02T04:46:45+11:00",
+   "subject": "test: a rule-based fallback SemanticMap must be marked as one (#77)",
+   "refs": [
+    77
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "8f2aaea02143f8f4bdb805feefb09485f2fdec88",
+   "date": "2026-11-02T04:41:09+11:00",
+   "subject": "fix: top_cold is the zero-hit points of the run own .dat, on every route (#64)",
+   "refs": [
+    64
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "9dc1a563b77ba419ba628448cb8f998a7e9e1832",
+   "date": "2026-11-02T04:38:03+11:00",
+   "subject": "test: top_cold must be the zero-hit points of the run own .dat on every route (#64)",
+   "refs": [
+    64
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "f848c36968b3900a0ca1d00a42f0dfcf2d55f686",
+   "date": "2026-11-01T22:57:38+05:30",
+   "subject": "Merge pull request #84 from HUNT-001/fix/sig-explicit-wins",
+   "refs": [
+    84
+   ],
+   "merges_pr": 84
+  },
+  {
+   "sha": "c4e5a8d11f59c32be047e6f226a4cf4e10ead4b4",
+   "date": "2026-11-01T22:57:29+05:30",
+   "subject": "Merge pull request #83 from HUNT-001/fix/probe-spike-works",
+   "refs": [
+    83
+   ],
+   "merges_pr": 83
+  },
+  {
+   "sha": "35f48b2e82c74478255c656a9f9d8860e1f85da5",
+   "date": "2026-11-01T22:57:19+05:30",
+   "subject": "Merge pull request #82 from HUNT-001/fix/scan-corpus-swallow",
+   "refs": [
+    82
+   ],
+   "merges_pr": 82
+  },
+  {
+   "sha": "c48248aa4d913e9d6ba08c6659e1727dda31b999",
+   "date": "2026-11-02T01:15:34+11:00",
+   "subject": "fix: only an \"auto\" signature side comes from nm; explicit addresses win (#81)",
+   "refs": [
+    75,
+    81
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "72b18b782a4ee519b3c3b0a8b1f9b56a0ebd51c0",
+   "date": "2026-11-02T01:11:01+11:00",
+   "subject": "test: an explicit --sig-begin/--sig-end must never be replaced by nm (#81)",
+   "refs": [
+    75,
+    81
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "e612c3eacc54f4c0497def2181068d7ec833f4c0",
+   "date": "2026-11-02T01:05:22+11:00",
+   "subject": "fix: probe_spike reports a Spike that cannot run as not found (#74)",
+   "refs": [
+    74
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "8040297cdba74f8d8470030697d80fc141b79aeb",
+   "date": "2026-11-02T00:59:57+11:00",
+   "subject": "test: probe_spike must report a Spike that cannot run as not found (#74)",
+   "refs": [
+    74
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "22a00e7b3b823debddd52e1021c6703bc7843055",
+   "date": "2026-11-02T00:49:18+11:00",
+   "subject": "fix: let a parse_module defect surface in scan_corpus instead of dropping the file (#72)",
+   "refs": [
+    72
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "6f63e0dcb1161135338a6156d9ee981a328145b1",
+   "date": "2026-11-02T00:42:42+11:00",
+   "subject": "test: a parser defect in scan_corpus.candidates must raise, not drop the file (#72)",
+   "refs": [
+    72
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "7209e829f16786bb70d0cb02c800cf5959662c3f",
+   "date": "2026-11-01T19:02:26+05:30",
+   "subject": "Merge pull request #80 from HUNT-001/fix/rtl-adapter-sig-addresses",
+   "refs": [
+    75,
+    80
+   ],
+   "merges_pr": 80
+  },
+  {
+   "sha": "9fec3274675f9e5bec69a6050977a072b99e8a84",
+   "date": "2026-11-01T23:45:52+11:00",
+   "subject": "fix: unresolved auto signature addresses fail instead of using guesses (#75)",
+   "refs": [
+    75
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "34632dae94a01eb60020d2b1d30f03310789155f",
+   "date": "2026-11-01T23:45:15+11:00",
+   "subject": "test: unresolved auto signature addresses must fail, not fall back to guesses (#75)",
+   "refs": [
+    75
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "1631a36e1e8d959e0f7cd02ee457c5a9989283e0",
+   "date": "2026-11-01T18:08:48+05:30",
+   "subject": "Merge pull request #79 from HUNT-001/fix/ledger-corrupt-backup",
+   "refs": [
+    76,
+    79
+   ],
+   "merges_pr": 79
+  },
+  {
+   "sha": "7be59685f538280ca1ea7e9958f0efbb973a48da",
+   "date": "2026-11-01T22:05:06+11:00",
+   "subject": "fix: an unreadable ledger is moved aside, not overwritten (#76)",
+   "refs": [
+    76
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "739c799c948a392f8d93363ce564f6aa336caf9f",
+   "date": "2026-11-01T22:01:09+11:00",
+   "subject": "test: an unreadable ledger must be preserved, not overwritten (#76)",
+   "refs": [
+    76
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "29cfa133836b3e9800e44c7090a308e6efc415f3",
+   "date": "2026-11-01T15:46:31+05:30",
+   "subject": "Merge pull request #78 from HUNT-001/fix/except-audit-leftovers",
+   "refs": [
+    10,
+    78
+   ],
+   "merges_pr": 78
+  },
+  {
+   "sha": "4ff194206d81b3178089ea360f4ff00768e1ecd9",
+   "date": "2026-11-01T15:25:05+05:30",
+   "subject": "fix: the leftover broad handlers record a failure instead of hiding it (#10)",
+   "refs": [
+    10
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "de4ae40ca1e213486c8918916e20dd30a4853259",
+   "date": "2026-11-01T15:20:54+05:30",
+   "subject": "test: the leftover broad handlers must not read a failure as a pass or a skip (#10)",
+   "refs": [
+    10
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "15636e4489ca1aa445b7cc0402ffe79d774ac9af",
+   "date": "2026-11-01T15:01:04+05:30",
+   "subject": "Merge pull request #73 from HUNT-001/fix/except-audit-final",
+   "refs": [
+    10,
+    73
+   ],
+   "merges_pr": 73
+  },
+  {
+   "sha": "be09ce6a2f37bde46410af82a6127da7b8da6e75",
+   "date": "2026-11-01T14:00:44+05:30",
+   "subject": "fix: the last pipeline handlers record a failure instead of hiding it (#10)",
+   "refs": [
+    10
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "51cd3cc6e5e92e256d9013c592d30c1716464743",
+   "date": "2026-11-01T13:53:46+05:30",
+   "subject": "test: the nested-try stages and the manifest update must not read a failure as a pass (#10)",
+   "refs": [
+    10
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "9ffb7a30aee45091fbf03f96e9793e86972e92e9",
+   "date": "2026-11-01T13:51:26+05:30",
+   "subject": "Merge pull request #71 from HUNT-001/fix/except-audit-ava-stages-4",
+   "refs": [
+    10,
+    71
+   ],
+   "merges_pr": 71
+  },
+  {
+   "sha": "3cabdd26e1aea16f4488f624e8e2f81ea2bf3f37",
+   "date": "2026-11-01T13:08:04+05:30",
+   "subject": "fix: the last thirteen same-shape pipeline stages record a failure instead of hiding it (#10)",
+   "refs": [
+    10
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "14983b5298ae9e79757f963b657b4b1dc3aa6944",
+   "date": "2026-11-01T13:01:54+05:30",
+   "subject": "test: the last thirteen same-shape pipeline stages must not read a failure as a pass (#10)",
+   "refs": [
+    10,
+    44
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "ec6ff5df5f2dd1268a26d30992dff74ecd36a712",
+   "date": "2026-11-01T12:55:18+05:30",
+   "subject": "Merge pull request #70 from HUNT-001/fix/except-audit-ava-stages-3",
+   "refs": [
+    10,
+    70
+   ],
+   "merges_pr": 70
+  },
+  {
+   "sha": "147133f7ebe8a1eb9d3463321d9290a5911d22ac",
+   "date": "2026-11-01T11:37:23+05:30",
+   "subject": "fix: fourteen more pipeline stages record a failure instead of hiding it (#10)",
+   "refs": [
+    10
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "fc95a39db5e129e18c48b49d5d86bfd5dc4ae8bf",
+   "date": "2026-11-01T11:33:11+05:30",
+   "subject": "test: fourteen more pipeline stages must not read a failure as a pass (#10)",
+   "refs": [
+    10
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "77d5d27d9574efd40833c9a574cd905b7beeee2b",
+   "date": "2026-11-01T11:28:44+05:30",
+   "subject": "Merge pull request #69 from HUNT-001/fix/except-audit-ava-stages-2",
+   "refs": [
+    10,
+    69
+   ],
+   "merges_pr": 69
+  },
+  {
+   "sha": "0e7506278940bfe723d2d032d987ad3b0cd765da",
+   "date": "2026-11-01T11:24:57+05:30",
+   "subject": "fix: fourteen more pipeline stages record a failure instead of hiding it (#10)",
+   "refs": [
+    10
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "a95633e0ed1baadf9a54534eca489321e77a7fe6",
+   "date": "2026-11-01T11:22:08+05:30",
+   "subject": "test: fourteen more pipeline stages must not read a failure as a pass (#10)",
+   "refs": [
+    10
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "1dee0bac4c8c4e652f61fda1ff95db3c466ca73b",
+   "date": "2026-11-01T11:12:57+05:30",
+   "subject": "Merge pull request #68 from HUNT-001/fix/except-audit-ava-stages-1",
+   "refs": [
+    10,
+    68
+   ],
+   "merges_pr": 68
+  },
+  {
+   "sha": "08a7dbda84a00718e1866cc8c494dc4ffe560258",
+   "date": "2026-11-01T10:36:22+05:30",
+   "subject": "fix: eight more pipeline stages record a failure instead of hiding it (#10)",
+   "refs": [
+    10
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "34ecac108f4b3299eca456be2375fbd3b922f53c",
+   "date": "2026-11-01T10:34:16+05:30",
+   "subject": "test: eight more pipeline stages must not read a failure as a pass (#10)",
+   "refs": [
+    10
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "6a30fc6f3e3104d06d9fcc57dcef8753293e9c94",
+   "date": "2026-11-01T10:29:37+05:30",
+   "subject": "Merge pull request #67 from HUNT-001/fix/except-audit-ava-stage-helper",
+   "refs": [
+    10,
+    67
+   ],
+   "merges_pr": 67
+  },
+  {
+   "sha": "51268bac9c4ae9a202f987d74090271f96e2401d",
+   "date": "2026-11-01T10:26:00+05:30",
+   "subject": "fix: a pipeline stage that cannot run makes the run incomplete (#10)",
+   "refs": [
+    10,
+    43
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "1027390aac1754c20ade454ea6f3c29d834785b3",
+   "date": "2026-11-01T10:23:46+05:30",
+   "subject": "test: a failed pipeline stage must not read as a pass (#10)",
+   "refs": [
+    10,
+    40,
+    43
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "9b8c54eee232c0e2a51f8c97f1e84a392d0afdcd",
+   "date": "2026-11-01T10:20:04+05:30",
+   "subject": "Merge pull request #66 from HUNT-001/fix/except-audit-voe-remainder",
+   "refs": [
+    10,
+    66
+   ],
+   "merges_pr": 66
+  },
+  {
+   "sha": "f2ce15716570ba1fa2cde9ddce3da9911ccf16a1",
+   "date": "2026-11-01T09:16:36+05:30",
+   "subject": "fix: the remaining voe and AGENT_B/C/D/J handlers no longer hide a failure (#10)",
+   "refs": [
+    10
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "a639fd898c706a260f0175c64023f7804f730ac6",
+   "date": "2026-11-01T09:14:38+05:30",
+   "subject": "test: the remaining voe and AGENT_B/C/D/J handlers must not hide a failure (#10)",
+   "refs": [
+    10
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "fb85bcefa85a81f06035f28417fc7f3983bc5c17",
+   "date": "2026-11-01T09:11:13+05:30",
+   "subject": "Merge pull request #65 from HUNT-001/fix/except-audit-import-fallbacks",
+   "refs": [
+    10,
+    65
+   ],
+   "merges_pr": 65
+  },
+  {
+   "sha": "97f8a26d8229afd13aa9473bb6e9539d63496d14",
+   "date": "2026-11-01T09:06:53+05:30",
+   "subject": "fix: import fallbacks no longer hide a broken module (#10)",
+   "refs": [
+    10,
+    41
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "7087de5dd9f410e2e80e280b2990ad24035a3646",
+   "date": "2026-11-01T09:05:20+05:30",
+   "subject": "test: import fallbacks must not hide a broken module (#10)",
+   "refs": [
+    10,
+    41
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "823ad51044e782ed7c619b4d2af9747821f64919",
+   "date": "2026-11-01T08:59:19+05:30",
+   "subject": "Merge pull request #63 from HUNT-001/fix/except-audit-agent-h-misc",
+   "refs": [
+    10,
+    63
+   ],
+   "merges_pr": 63
+  },
+  {
+   "sha": "55e3f6cf616c9200cdc86a3e91a3761ae6b24000",
+   "date": "2026-11-01T01:59:17+05:30",
+   "subject": "fix: AGENT_H handlers no longer turn a failed input into a pass (#10)",
+   "refs": [
+    10,
+    36
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "90de4c6741446ad7640279765523cf15c2245632",
+   "date": "2026-11-01T01:56:13+05:30",
+   "subject": "test: AGENT_H handlers must not turn a failed input into a pass (#10)",
+   "refs": [
+    10
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "267fbd956a6f2f7cb218b67a721ed4354fc3f841",
+   "date": "2026-11-01T01:49:13+05:30",
+   "subject": "Merge pull request #62 from HUNT-001/fix/except-audit-prescan-gap",
+   "refs": [
+    10,
+    62
+   ],
+   "merges_pr": 62
+  },
+  {
+   "sha": "14d5cac4af82e48428f3bcb8d7445c69cae200aa",
+   "date": "2026-11-01T01:40:22+05:30",
+   "subject": "fix: rv64 counts the mistyped records its mode scan skipped when no mode is found (#10)",
+   "refs": [
+    10
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "23f42ec3c521a93efe6bb7b9aa24755b08fae835",
+   "date": "2026-11-01T01:38:51+05:30",
+   "subject": "test: a mistyped record that is the only evidence must not read as a pass (#10)",
+   "refs": [
+    10
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "2a0402d238cfcfc50dad59bd4dadc05329132ad8",
+   "date": "2026-11-01T01:29:43+05:30",
+   "subject": "Merge pull request #61 from HUNT-001/fix/except-audit-agent-h-records-2",
+   "refs": [
+    10,
+    61
+   ],
+   "merges_pr": 61
+  },
+  {
+   "sha": "c4d769ebefe75e245324e61d34620b66824170a4",
+   "date": "2026-11-01T01:22:17+05:30",
+   "subject": "fix: finish the per-record handlers in AGENT_H and stop type-confused records from crashing (#10)",
+   "refs": [
+    10
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "5582b86338ff78842bc44389eed428a007ef0971",
+   "date": "2026-11-01T01:18:48+05:30",
+   "subject": "test: cover the remaining per-record handlers and type-confused records (#10)",
+   "refs": [
+    10
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "4e1e467f78c1eaf643e96911ee10959332855ae0",
+   "date": "2026-11-01T01:13:02+05:30",
+   "subject": "Merge pull request #60 from HUNT-001/fix/except-audit-agent-h-records",
+   "refs": [
+    10,
+    60
+   ],
+   "merges_pr": 60
+  },
+  {
+   "sha": "48712ccaafd7def9186b44e7592fb734886c5169",
+   "date": "2026-11-01T01:07:08+05:30",
+   "subject": "fix: per-record handlers in eight AGENT_H verifiers no longer hide defects (#10)",
+   "refs": [
+    10,
+    36
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "082896fb05b24357bff85b3dd455a5aa08d4d050",
+   "date": "2026-11-01T01:03:59+05:30",
+   "subject": "test: a per-record handler must not turn a checker defect into a pass (#10)",
+   "refs": [
+    10,
+    36
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "7bf64771699cd2a41805fa582307bcd68700e324",
+   "date": "2026-11-01T00:51:02+05:30",
+   "subject": "Merge pull request #59 from HUNT-001/fix/agent-h-manifest-lock",
+   "refs": [
+    32,
+    59
+   ],
+   "merges_pr": 59
+  },
+  {
+   "sha": "a4d48af9ec48b6df7d9801d54f23c3f1c0ab2089",
+   "date": "2026-11-01T00:40:02+05:30",
+   "subject": "fix: only refuse dotted manifest keys that are actually being written (#32)",
+   "refs": [
+    32
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "df87aa40f46bec5807f0048469bbedde1e64f2f4",
+   "date": "2026-11-01T00:38:41+05:30",
+   "subject": "test: an untouched dotted manifest key must not fail the write-back (#32)",
+   "refs": [
+    32
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "1f04a15f54683b5e5a4a61df3f09078a3ee633bd",
+   "date": "2026-11-01T00:36:30+05:30",
+   "subject": "test: committed floor for the incident record (#48) (#58)",
+   "refs": [
+    48,
+    58
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "b85627f4e867fd118183d0b7f6aee4b829895111",
+   "date": "2026-11-01T00:06:13+05:30",
+   "subject": "fix: AGENT_H verifiers merge their own manifest keys under the lock (#32)",
+   "refs": [
+    7,
+    31,
+    32
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "50b0080acd4c14794cf341b2c1ab9b80cd60dfa4",
+   "date": "2026-11-01T00:03:05+05:30",
+   "subject": "test: a verifier's write-back must not erase a concurrent manifest update (#32)",
+   "refs": [
+    32
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "400139cf44ead489298432566530ec1ef5aa19ca",
+   "date": "2026-10-30T01:24:50+05:30",
+   "subject": "docs: embed demo GIFs in README and fix render path (#57)",
+   "refs": [
+    57
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "d247b29c8399fa51828b184652b0b34c41d5d888",
+   "date": "2026-10-07T07:26:08+05:30",
+   "subject": "S2: pre-register and run the Stochastic Generalization Gate -- MET (#55)",
+   "refs": [
+    55
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "e54acab46e2663655cdaa6cd3542d49e386ed2eb",
+   "date": "2026-10-07T07:24:22+05:30",
+   "subject": "docs: reproducible demo tapes and asciinema/agg render drivers (#54)",
+   "refs": [
+    44,
+    54
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "bae207d13514643ad3582a406e0a5fe1275b80d4",
+   "date": "2026-10-05T22:48:56+05:30",
+   "subject": "chore: delete the vestigial v2.1 orchestrator (#51) (#53)",
+   "refs": [
+    7,
+    42,
+    51,
+    53
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "4744572311994461b85345d084bd91eaf34b4f41",
+   "date": "2026-10-02T20:27:58+05:30",
+   "subject": "fix: grade industrial on measured coverage, not a derived number (#50)",
+   "refs": [
+    34,
+    41,
+    42,
+    44,
+    50
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "3c1685041bc33cedb077a31d46f9a25bc7275571",
+   "date": "2026-10-02T20:06:26+05:30",
+   "subject": "fix: import the coverage backend by package path (#49)",
+   "refs": [
+    7,
+    41,
+    42,
+    49
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "5569596cd79662be97c8666f8b4a76e4b461f3a9",
+   "date": "2026-10-02T19:00:35+05:30",
+   "subject": "test: record INCIDENT 30 \u2014 a verdict aggregator wired to nothing (#47)",
+   "refs": [
+    36,
+    40,
+    44,
+    47
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "c4c1744ad94cbba8c3207d029a712a3c12253dd2",
+   "date": "2026-10-02T18:28:01+05:30",
+   "subject": "fix: a comparator mismatch fails the run (#45)",
+   "refs": [
+    35,
+    40,
+    42,
+    44,
+    45
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "c89bb3ec11ef14f085e830b2a4c557352667da18",
+   "date": "2026-10-02T16:58:43+05:30",
+   "subject": "fix: the run's status is its verifiers' verdict, not \"it finished\" (#43)",
+   "refs": [
+    36,
+    40,
+    42,
+    43
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "dd3bfea23ed4dba9a57e14da15ea62011633f1e3",
+   "date": "2026-10-02T11:13:22+05:30",
+   "subject": "fix: return 3, not 0, when a verifier cannot read the manifest (#38)",
+   "refs": [
+    10,
+    35,
+    36,
+    38
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "5e019f18f1e92d426b943ada17f4bb7d0ddd8f18",
+   "date": "2026-10-02T11:13:04+05:30",
+   "subject": "fix: probe Spike's --signature support, not just its presence (#37)",
+   "refs": [
+    35,
+    37
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "a40b07866a989f3348beb10229dbce09a2f7fe15",
+   "date": "2026-09-29T23:35:53+05:30",
+   "subject": "fix: serialise atomic_update_manifest with an OS file lock (#31)",
+   "refs": [
+    23,
+    31
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "2e1c5134b5fb3cadbf438371c377dd0342df0bb1",
+   "date": "2026-09-28T17:36:04+05:30",
+   "subject": "voe/dfifo board (#29)",
+   "refs": [
+    29
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "6afaefaf2b72cb995bbf427f0a581f9ddbc2dd07",
+   "date": "2026-09-28T17:31:50+05:30",
+   "subject": "docs: tidy CONTEXT.md header and changelog wording (#30)",
+   "refs": [
+    30
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "258ca968bf5d9e4deb96fd526e09c43fa55bbe87",
+   "date": "2026-09-21T14:32:58+05:30",
+   "subject": "voe: record the Stochastic Generalization Gate result (NOT MET) (#18)",
+   "refs": [
+    18
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "a8318e1fc0fb66e53953ae0ae8aefab34453097a",
+   "date": "2026-09-18T21:12:04+05:30",
+   "subject": "docs: require demonstrated-red tests when fixing bugs (#16)",
+   "refs": [
+    16
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "da7ade81562ee27a1246e25cb1bfb97c1d8a8789",
+   "date": "2026-09-18T21:05:20+05:30",
+   "subject": "docs: rewrite README; make run_tests.sh match CI (#17)",
+   "refs": [
+    1,
+    4,
+    17
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "cb255e61bef9d29ff6c58f6f991149f7cfe9b605",
+   "date": "2026-09-18T09:16:53+05:30",
+   "subject": "ci: run the whole test suite, and guard that it stays that way (#13)",
+   "refs": [
+    1,
+    4,
+    13
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "10b975af9bffa3f9379069de6fc806b5bcf44535",
+   "date": "2026-09-18T09:08:25+05:30",
+   "subject": "fix(coverage): correct record() call and stop swallowing TypeError (#12)",
+   "refs": [
+    3,
+    12
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "8bde88d5d07ef3879e80a1f655008e60fdb8b41f",
+   "date": "2026-09-18T08:59:24+05:30",
+   "subject": "fix(manifest): load lifecycle_status from the schema (#11)",
+   "refs": [
+    4,
+    11
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "199b25e29c3f51c5ac8541b7e2a6b7f80b315b94",
+   "date": "2026-09-18T03:30:32+05:30",
+   "subject": "fix(spike): derive mem.type from mem_order_tag in a post-pass (#6)",
+   "refs": [
+    2,
+    6
+   ],
+   "merges_pr": null
+  },
+  {
+   "sha": "5420bc4f725cd561bf4ebe9eba08c6086b483e66",
+   "date": "2026-09-18T03:12:21+05:30",
+   "subject": "fix(comparator): read canonical mem_writes/mem_reads and nested trap (#5)",
+   "refs": [
+    1,
+    5
+   ],
+   "merges_pr": null
+  }
+ ]
+}

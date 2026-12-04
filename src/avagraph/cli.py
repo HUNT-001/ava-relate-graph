@@ -1,8 +1,9 @@
 """avag: build and question a verification graph from AVA runs.
 
   avag ingest sim_runs/            load every run directory under a path
-  avag ask clusters                one of: clusters untracked untested hotspots regressions fixed
+  avag ask clusters                see `avag questions`
   avag show <signature-prefix>     every occurrence of one bug, with repro commands
+  avag github fixtures/github      load issues, PRs and the commits that name them
   avag link <signature> <ref>      tie a bug signature to an issue (e.g. HUNT-001/ai-chip-design-platform#191)
   avag cypher "MATCH (n) RETURN count(n) AS n"
 """
@@ -50,6 +51,9 @@ def main(argv=None) -> int:
     p.add_argument("path", type=Path)
     p.add_argument("--isa", default="rv32im", choices=sorted(store.isa.REFERENCE))
 
+    p = sub.add_parser("github", help="load an issue/PR snapshot (scripts/export_github.py)")
+    p.add_argument("path", type=Path)
+
     p = sub.add_parser("ask", help="run a named question")
     p.add_argument("name", choices=sorted(queries.QUERIES))
 
@@ -85,6 +89,14 @@ def main(argv=None) -> int:
             print(json.dumps(stats) if a.json else
                   "ingested {runs} runs, {reports} reports, {mismatches} mismatches, "
                   "{commitlogs} commit logs into {s}".format(s=a.store, **stats))
+        elif a.cmd == "github":
+            if not (a.path / "items.json").exists():
+                print(f"avag: {a.path} has no items.json", file=sys.stderr)
+                return 2
+            stats = store.ingest_github(conn, a.path)
+            print(json.dumps(stats) if a.json else
+                  "loaded {issues} issues, {prs} PRs, {commits} commits, {closes} closes, "
+                  "{signature_links} signature links".format(**stats))
         elif a.cmd == "ask":
             print(f"# {queries.QUERIES[a.name][0]}", file=sys.stderr)
             _print(queries.run(conn, a.name), a.json)

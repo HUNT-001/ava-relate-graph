@@ -8,6 +8,7 @@ from avagraph.model import load_report, signature
 ROOT = Path(__file__).resolve().parents[1]
 FIX = ROOT / "fixtures" / "reports"
 IBEX = ROOT / "fixtures" / "ibex"
+GH = ROOT / "fixtures" / "github"
 
 
 @pytest.fixture()
@@ -109,3 +110,29 @@ def test_blindspots_and_ibex_ingest_idempotent(both):
     store.ingest(both, IBEX)
     assert list(both.execute("MATCH (n) RETURN count(n) AS n"))[0]["n"] == before
     assert queries.run(both, "regressions") == []   # real runs do not move the synthetic timeline
+
+
+def test_github_snapshot_loads_idempotently_with_closes(conn):
+    import json
+    items = json.loads((GH / "items.json").read_text(encoding="utf-8"))["items"]
+    s1 = store.ingest_github(conn, GH)
+    n = list(conn.execute("MATCH (n) RETURN count(n) AS n"))[0]["n"]
+    store.ingest_github(conn, GH)
+    assert list(conn.execute("MATCH (n) RETURN count(n) AS n"))[0]["n"] == n
+    assert s1["issues"] == sum(i["kind"] == "issue" for i in items) and s1["closes"] > 0
+    top = queries.run(conn, "issues")[0]
+    assert top["commits"] >= 1 and top["issue"].startswith("HUNT-001/ai-chip-design-platform#")
+
+
+def test_issue_naming_a_signature_is_tracked_and_flagged_if_closed_but_seen(conn, tmp_path):
+    import json, shutil
+    sig = signature("REGMISMATCH", "rd_val", "mul")
+    shutil.copy(GH / "commits.json", tmp_path / "commits.json")
+    (tmp_path / "items.json").write_text(json.dumps({"repo": "o/r", "items": [
+        {"number": 1, "kind": "issue", "title": f"mul writeback {sig}", "state": "closed",
+         "url": "u", "created_at": "c", "closed_at": "2026-12-02", "hex12": [sig]},
+        {"number": 2, "kind": "pr", "title": "fix mul", "state": "closed", "url": "u",
+         "created_at": "c", "closed_at": "d", "merged_at": "d", "closes": [1], "hex12": []}]}))
+    assert store.ingest_github(conn, tmp_path)["signature_links"] == 1
+    [row] = queries.run(conn, "unverified")
+    assert (row["issue"], row["signature"], row["closed_by"]) == ("o/r#1", sig, ["o/r#2"])

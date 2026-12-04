@@ -1,0 +1,2532 @@
+{
+ "repo": "HUNT-001/ai-chip-design-platform",
+ "items": [
+  {
+   "number": 1,
+   "kind": "issue",
+   "title": "[Bug] AGENT_D's comparator silently never checks memory writes or trap causes",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/1",
+   "created_at": "2026-08-07T02:32:18Z",
+   "closed_at": "2026-09-17T21:42:23Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 2,
+   "kind": "issue",
+   "title": "[Bug] Spike log parser mislabels every memory store as a load",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/2",
+   "created_at": "2026-08-07T16:10:29Z",
+   "closed_at": "2026-09-17T22:00:33Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 3,
+   "kind": "issue",
+   "title": "[Bug] `CoverageDatabase.record()` called with a nonexistent `run_id` kwarg; failure silently swallowed",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/3",
+   "created_at": "2026-08-07T16:20:45Z",
+   "closed_at": "2026-09-18T03:38:27Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 4,
+   "kind": "issue",
+   "title": "[Bug] AGENT_A's own manifest validator contradicts AGENT_A's own canonical schema",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/4",
+   "created_at": "2026-08-07T16:27:22Z",
+   "closed_at": "2026-09-18T03:29:25Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 5,
+   "kind": "pr",
+   "title": "fix(comparator): read canonical mem_writes/mem_reads and nested trap",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/5",
+   "created_at": "2026-09-17T20:34:38Z",
+   "closed_at": "2026-09-17T21:42:22Z",
+   "merged_at": "2026-09-17T21:42:22Z",
+   "closes": [
+    1
+   ],
+   "hex12": []
+  },
+  {
+   "number": 6,
+   "kind": "pr",
+   "title": "fix(spike): derive mem.type from mem_order_tag in a post-pass",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/6",
+   "created_at": "2026-09-17T20:43:30Z",
+   "closed_at": "2026-09-17T22:00:32Z",
+   "merged_at": "2026-09-17T22:00:32Z",
+   "closes": [
+    2
+   ],
+   "hex12": []
+  },
+  {
+   "number": 7,
+   "kind": "issue",
+   "title": "Module-name collisions shadow each other on sys.path",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/7",
+   "created_at": "2026-09-17T20:57:20Z",
+   "closed_at": "2026-10-05T17:18:59Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 8,
+   "kind": "issue",
+   "title": "Producers emit drifted status vocabulary at phase level",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/8",
+   "created_at": "2026-09-17T20:57:22Z",
+   "closed_at": "2026-11-02T21:35:56Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 9,
+   "kind": "issue",
+   "title": "Test fixtures are built from implementations, not schemas",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/9",
+   "created_at": "2026-09-17T20:57:24Z",
+   "closed_at": "2026-11-07T16:12:46Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 10,
+   "kind": "issue",
+   "title": "Audit except Exception handlers that hide programming errors",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/10",
+   "created_at": "2026-09-17T20:57:26Z",
+   "closed_at": "2026-11-01T10:16:41Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 11,
+   "kind": "pr",
+   "title": "fix(manifest): load lifecycle_status from the schema",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/11",
+   "created_at": "2026-09-17T22:10:24Z",
+   "closed_at": "2026-09-18T03:29:24Z",
+   "merged_at": "2026-09-18T03:29:24Z",
+   "closes": [
+    4
+   ],
+   "hex12": []
+  },
+  {
+   "number": 12,
+   "kind": "pr",
+   "title": "fix(coverage): correct record() call and stop swallowing TypeError",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/12",
+   "created_at": "2026-09-17T22:12:21Z",
+   "closed_at": "2026-09-18T03:38:26Z",
+   "merged_at": "2026-09-18T03:38:26Z",
+   "closes": [
+    3
+   ],
+   "hex12": []
+  },
+  {
+   "number": 13,
+   "kind": "pr",
+   "title": "ci: run the whole test suite, and guard that it stays that way",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/13",
+   "created_at": "2026-09-17T22:14:14Z",
+   "closed_at": "2026-09-18T03:46:53Z",
+   "merged_at": "2026-09-18T03:46:53Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 14,
+   "kind": "issue",
+   "title": "CI passed PRs without running any of their new tests",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/14",
+   "created_at": "2026-09-18T04:07:16Z",
+   "closed_at": "2026-11-03T19:27:12Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 15,
+   "kind": "issue",
+   "title": "CONTRIBUTING.md should require a test that fails before the fix",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/15",
+   "created_at": "2026-09-18T04:08:32Z",
+   "closed_at": "2026-09-18T15:42:06Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 17,
+   "kind": "pr",
+   "title": "docs: rewrite README; make run_tests.sh match CI",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/17",
+   "created_at": "2026-09-18T15:34:08Z",
+   "closed_at": "2026-09-18T15:35:20Z",
+   "merged_at": "2026-09-18T15:35:20Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 18,
+   "kind": "pr",
+   "title": "voe: record the Stochastic Generalization Gate result (NOT MET)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/18",
+   "created_at": "2026-09-18T17:05:30Z",
+   "closed_at": "2026-09-21T09:02:58Z",
+   "merged_at": "2026-09-21T09:02:58Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 19,
+   "kind": "pr",
+   "title": "fix(atomic-io): publish temp files with replace(), not rename() \u2014 37 call sites",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/19",
+   "created_at": "2026-09-21T19:00:16Z",
+   "closed_at": "2026-11-08T19:23:24Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 20,
+   "kind": "issue",
+   "title": "[Bug] Four mutually incompatible run_manifest.schema.json files.",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/20",
+   "created_at": "2026-09-21T19:19:15Z",
+   "closed_at": "2026-11-06T19:27:47Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 21,
+   "kind": "issue",
+   "title": "[Bug] The canonical schemas fail validation against themselves.",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/21",
+   "created_at": "2026-09-21T19:19:54Z",
+   "closed_at": "2026-11-02T21:37:19Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 22,
+   "kind": "issue",
+   "title": "[Bug] CI's \"Validate JSON schemas\" step cannot fail for any real reason.",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/22",
+   "created_at": "2026-09-21T19:20:38Z",
+   "closed_at": "2026-11-06T14:30:23Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 23,
+   "kind": "issue",
+   "title": "[Bug] atomic_update_manifest silently loses concurrent updates on POSIX.",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/23",
+   "created_at": "2026-09-21T19:21:36Z",
+   "closed_at": "2026-09-29T18:05:55Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 24,
+   "kind": "issue",
+   "title": "[Bug] 212 production file reads/writes with no encoding=. Locale-dependent.",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/24",
+   "created_at": "2026-09-21T19:22:35Z",
+   "closed_at": "2026-11-07T17:44:03Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 25,
+   "kind": "issue",
+   "title": "[Bug] 37 temp-file publishes use rename(), which fails on Windows",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/25",
+   "created_at": "2026-09-21T19:23:26Z",
+   "closed_at": "2026-11-03T12:57:50Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 26,
+   "kind": "issue",
+   "title": "[Bug] Windows was never in the CI test matrix",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/26",
+   "created_at": "2026-09-21T19:24:18Z",
+   "closed_at": "2026-11-07T14:32:03Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 27,
+   "kind": "pr",
+   "title": "chore/claude code setup",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/27",
+   "created_at": "2026-09-28T06:51:41Z",
+   "closed_at": "2026-09-28T08:22:17Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 28,
+   "kind": "pr",
+   "title": "voe: record the Stochastic Generalization Gate result (NOT MET)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/28",
+   "created_at": "2026-09-28T09:04:41Z",
+   "closed_at": "2026-09-28T11:08:39Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 29,
+   "kind": "pr",
+   "title": "voe/dfifo board",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/29",
+   "created_at": "2026-09-28T11:13:39Z",
+   "closed_at": "2026-09-28T12:06:04Z",
+   "merged_at": "2026-09-28T12:06:04Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 30,
+   "kind": "pr",
+   "title": "docs: tidy CONTEXT.md header and changelog wording",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/30",
+   "created_at": "2026-09-28T11:24:18Z",
+   "closed_at": "2026-09-28T12:01:50Z",
+   "merged_at": "2026-09-28T12:01:50Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 31,
+   "kind": "pr",
+   "title": "fix: serialise atomic_update_manifest with an OS file lock",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/31",
+   "created_at": "2026-09-29T03:41:10Z",
+   "closed_at": "2026-09-29T18:05:54Z",
+   "merged_at": "2026-09-29T18:05:54Z",
+   "closes": [
+    23
+   ],
+   "hex12": []
+  },
+  {
+   "number": 32,
+   "kind": "issue",
+   "title": "[Bug] 26 run_from_manifest functions in AGENT_H do an unlocked read-modify-write across a whole verifier run",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/32",
+   "created_at": "2026-09-29T03:46:14Z",
+   "closed_at": "2026-10-31T19:21:04Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 33,
+   "kind": "issue",
+   "title": "[Bug] AGENT_F/manifest_lock.py is not a lock: its docstring claims ava_patched.py imports it, but nothing does",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/33",
+   "created_at": "2026-09-29T03:46:20Z",
+   "closed_at": "2026-11-03T15:37:17Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 34,
+   "kind": "issue",
+   "title": "[Bug] Two copies of atomic_update_manifest (AGENT_C, AGENT_D) behave differently and should be consolidated",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/34",
+   "created_at": "2026-09-29T03:46:49Z",
+   "closed_at": "2026-11-04T19:55:24Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 35,
+   "kind": "issue",
+   "title": "[Bug] AGENT_E probe_spike checks that spike exists, not that it supports --signature, and the runner reports EXIT_CRASH instead of EXIT_TOOL",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/35",
+   "created_at": "2026-09-29T17:54:07Z",
+   "closed_at": "2026-10-02T05:43:06Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 36,
+   "kind": "issue",
+   "title": "[Bug] AGENT_H verifiers exit 0 (pass) when the manifest is missing or corrupt",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/36",
+   "created_at": "2026-09-29T18:00:10Z",
+   "closed_at": "2026-10-02T05:43:23Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 37,
+   "kind": "pr",
+   "title": "fix: probe Spike's --signature support, not just its presence",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/37",
+   "created_at": "2026-10-02T02:22:49Z",
+   "closed_at": "2026-10-02T05:43:05Z",
+   "merged_at": "2026-10-02T05:43:05Z",
+   "closes": [
+    35
+   ],
+   "hex12": []
+  },
+  {
+   "number": 38,
+   "kind": "pr",
+   "title": "fix: return 3, not 0, when a verifier cannot read the manifest",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/38",
+   "created_at": "2026-10-02T03:34:32Z",
+   "closed_at": "2026-10-02T05:43:22Z",
+   "merged_at": "2026-10-02T05:43:22Z",
+   "closes": [
+    36
+   ],
+   "hex12": []
+  },
+  {
+   "number": 39,
+   "kind": "issue",
+   "title": "[Bug] Nine AGENT_H run_from_manifest entry points crash on an unreadable manifest instead of returning the documented exit code",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/39",
+   "created_at": "2026-10-02T04:01:51Z",
+   "closed_at": "2026-11-02T16:40:50Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 40,
+   "kind": "issue",
+   "title": "[Bug] A failing AGENT_H verifier does not fail the pipeline: every verifier's exit code is discarded",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/40",
+   "created_at": "2026-10-02T04:04:18Z",
+   "closed_at": "2026-10-02T11:28:44Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 41,
+   "kind": "issue",
+   "title": "[Bug] ava_patched.py imports coverage_pipeline from the repo root, where it does not exist: the Verilator coverage backend is never live",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/41",
+   "created_at": "2026-10-02T05:10:21Z",
+   "closed_at": "2026-10-02T14:36:28Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 42,
+   "kind": "issue",
+   "title": "[Bug] functional coverage is synthesised as (line + branch) / 2 on the fallback path, and industrial_grade reaches YES on it",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/42",
+   "created_at": "2026-10-02T05:36:02Z",
+   "closed_at": "2026-10-02T14:57:59Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 43,
+   "kind": "pr",
+   "title": "fix: the run's status is its verifiers' verdict, not \"it finished\"",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/43",
+   "created_at": "2026-10-02T11:00:38Z",
+   "closed_at": "2026-10-02T11:28:43Z",
+   "merged_at": "2026-10-02T11:28:43Z",
+   "closes": [
+    40
+   ],
+   "hex12": []
+  },
+  {
+   "number": 44,
+   "kind": "issue",
+   "title": "[Bug] A critical PC mismatch does not fail the run: results.bugs gates only further analysis, never the verdict",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/44",
+   "created_at": "2026-10-02T11:13:02Z",
+   "closed_at": "2026-10-02T12:58:03Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 45,
+   "kind": "pr",
+   "title": "fix: a comparator mismatch fails the run",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/45",
+   "created_at": "2026-10-02T12:20:50Z",
+   "closed_at": "2026-10-02T12:58:02Z",
+   "merged_at": "2026-10-02T12:58:02Z",
+   "closes": [
+    44
+   ],
+   "hex12": []
+  },
+  {
+   "number": 46,
+   "kind": "issue",
+   "title": "[Bug] A bug with severity None crashes the run in _print_summary, reported as a coverage_adaptation failure",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/46",
+   "created_at": "2026-10-02T12:21:20Z",
+   "closed_at": "2026-11-02T16:40:41Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 47,
+   "kind": "pr",
+   "title": "test: regression controls for the verdict-wired-to-nothing class (INCIDENT 30)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/47",
+   "created_at": "2026-10-02T13:14:52Z",
+   "closed_at": "2026-10-02T13:30:35Z",
+   "merged_at": "2026-10-02T13:30:35Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 48,
+   "kind": "issue",
+   "title": "[Bug] test_incident_numbering_has_no_gaps cannot notice a deleted endpoint incident, and greps one of three recording conventions",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/48",
+   "created_at": "2026-10-02T13:37:20Z",
+   "closed_at": "2026-10-31T19:06:31Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 49,
+   "kind": "pr",
+   "title": "fix: import the coverage backend by package path",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/49",
+   "created_at": "2026-10-02T14:30:13Z",
+   "closed_at": "2026-10-02T14:36:27Z",
+   "merged_at": "2026-10-02T14:36:27Z",
+   "closes": [
+    41
+   ],
+   "hex12": []
+  },
+  {
+   "number": 50,
+   "kind": "pr",
+   "title": "fix: grade industrial on measured coverage, not a derived number",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/50",
+   "created_at": "2026-10-02T14:52:27Z",
+   "closed_at": "2026-10-02T14:57:58Z",
+   "merged_at": "2026-10-02T14:57:58Z",
+   "closes": [
+    42
+   ],
+   "hex12": []
+  },
+  {
+   "number": 51,
+   "kind": "issue",
+   "title": "[Bug] root ava.py and AGENT_C/ava.py are a superseded v2.1 orchestrator, still tracked and still documented as current \u2014 remove them",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/51",
+   "created_at": "2026-10-02T18:04:36Z",
+   "closed_at": "2026-10-05T17:18:58Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 52,
+   "kind": "issue",
+   "title": "Proposal: source-rights evidence gate before content-related agent/tool actions",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/52",
+   "created_at": "2026-10-05T09:52:21Z",
+   "closed_at": "2026-11-03T19:21:43Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 53,
+   "kind": "pr",
+   "title": "chore: delete the vestigial v2.1 orchestrator",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/53",
+   "created_at": "2026-10-05T16:10:18Z",
+   "closed_at": "2026-10-05T17:18:57Z",
+   "merged_at": "2026-10-05T17:18:57Z",
+   "closes": [
+    7,
+    51
+   ],
+   "hex12": []
+  },
+  {
+   "number": 54,
+   "kind": "pr",
+   "title": "docs: reproducible demo tapes and asciinema/agg render drivers",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/54",
+   "created_at": "2026-10-06T19:41:13Z",
+   "closed_at": "2026-10-07T01:54:23Z",
+   "merged_at": "2026-10-07T01:54:23Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 55,
+   "kind": "pr",
+   "title": "S2: pre-register and run the Stochastic Generalization Gate -- MET",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/55",
+   "created_at": "2026-10-07T01:45:06Z",
+   "closed_at": "2026-10-07T01:56:08Z",
+   "merged_at": "2026-10-07T01:56:08Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 57,
+   "kind": "pr",
+   "title": "docs: embed demo GIFs in README",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/57",
+   "created_at": "2026-10-29T19:47:32Z",
+   "closed_at": "2026-10-29T19:54:51Z",
+   "merged_at": "2026-10-29T19:54:50Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 58,
+   "kind": "pr",
+   "title": "test: committed floor for the incident record (#48)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/58",
+   "created_at": "2026-10-31T18:21:17Z",
+   "closed_at": "2026-10-31T19:06:30Z",
+   "merged_at": "2026-10-31T19:06:30Z",
+   "closes": [
+    48
+   ],
+   "hex12": []
+  },
+  {
+   "number": 59,
+   "kind": "pr",
+   "title": "fix: AGENT_H verifiers merge their own manifest keys under the lock (#32)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/59",
+   "created_at": "2026-10-31T18:36:29Z",
+   "closed_at": "2026-10-31T19:21:03Z",
+   "merged_at": "2026-10-31T19:21:02Z",
+   "closes": [
+    32
+   ],
+   "hex12": []
+  },
+  {
+   "number": 60,
+   "kind": "pr",
+   "title": "fix: AGENT_H per-record handlers stop hiding checker defects (part of #10)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/60",
+   "created_at": "2026-10-31T19:37:24Z",
+   "closed_at": "2026-10-31T19:43:03Z",
+   "merged_at": "2026-10-31T19:43:03Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 61,
+   "kind": "pr",
+   "title": "fix: finish AGENT_H per-record handlers and count type-confused records (part of #10)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/61",
+   "created_at": "2026-10-31T19:52:32Z",
+   "closed_at": "2026-10-31T19:59:44Z",
+   "merged_at": "2026-10-31T19:59:44Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 62,
+   "kind": "pr",
+   "title": "fix: rv64 counts mistyped records its mode scan skipped (part of #10)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/62",
+   "created_at": "2026-10-31T20:10:27Z",
+   "closed_at": "2026-10-31T20:19:13Z",
+   "merged_at": "2026-10-31T20:19:13Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 63,
+   "kind": "pr",
+   "title": "fix: AGENT_H handlers stop turning a failed input into a pass (part of #10)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/63",
+   "created_at": "2026-10-31T20:29:33Z",
+   "closed_at": "2026-11-01T03:29:20Z",
+   "merged_at": "2026-11-01T03:29:20Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 64,
+   "kind": "issue",
+   "title": "[Bug] coverage_pipeline.py:1525 imports coverage_database by bare name: top_cold is [] under pytest and the inline lines from the repo root",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/64",
+   "created_at": "2026-11-01T03:37:11Z",
+   "closed_at": "2026-11-02T12:51:34Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 65,
+   "kind": "pr",
+   "title": "fix: import fallbacks no longer hide a broken module (#10)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/65",
+   "created_at": "2026-11-01T03:37:20Z",
+   "closed_at": "2026-11-01T03:41:13Z",
+   "merged_at": "2026-11-01T03:41:13Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 66,
+   "kind": "pr",
+   "title": "fix: the remaining voe and AGENT_B/C/D/J handlers no longer hide a failure (#10)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/66",
+   "created_at": "2026-11-01T03:47:47Z",
+   "closed_at": "2026-11-01T04:50:04Z",
+   "merged_at": "2026-11-01T04:50:04Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 67,
+   "kind": "pr",
+   "title": "fix: a pipeline stage that cannot run makes the run incomplete (#10)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/67",
+   "created_at": "2026-11-01T04:56:11Z",
+   "closed_at": "2026-11-01T04:59:38Z",
+   "merged_at": "2026-11-01T04:59:38Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 68,
+   "kind": "pr",
+   "title": "fix: eight more pipeline stages record a failure instead of hiding it (#10)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/68",
+   "created_at": "2026-11-01T05:06:33Z",
+   "closed_at": "2026-11-01T05:42:57Z",
+   "merged_at": "2026-11-01T05:42:57Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 69,
+   "kind": "pr",
+   "title": "fix: fourteen more pipeline stages record a failure instead of hiding it (#10)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/69",
+   "created_at": "2026-11-01T05:55:07Z",
+   "closed_at": "2026-11-01T05:58:45Z",
+   "merged_at": "2026-11-01T05:58:45Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 70,
+   "kind": "pr",
+   "title": "fix: fourteen more pipeline stages record a failure instead of hiding it (#10)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/70",
+   "created_at": "2026-11-01T06:07:36Z",
+   "closed_at": "2026-11-01T07:25:18Z",
+   "merged_at": "2026-11-01T07:25:18Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 71,
+   "kind": "pr",
+   "title": "fix: the last thirteen same-shape pipeline stages record a failure instead of hiding it (#10)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/71",
+   "created_at": "2026-11-01T07:38:20Z",
+   "closed_at": "2026-11-01T09:21:27Z",
+   "merged_at": "2026-11-01T09:21:27Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 72,
+   "kind": "issue",
+   "title": "[Bug] voe/scan_corpus.py:50 drops a corpus file on any parse_module exception, with no trace",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/72",
+   "created_at": "2026-11-01T09:33:26Z",
+   "closed_at": "2026-11-01T17:27:20Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 73,
+   "kind": "pr",
+   "title": "fix: the last pipeline handlers record a failure instead of hiding it (#10)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/73",
+   "created_at": "2026-11-01T09:33:40Z",
+   "closed_at": "2026-11-01T09:31:04Z",
+   "merged_at": "2026-11-01T09:31:04Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 74,
+   "kind": "issue",
+   "title": "[Bug] AGENT_E/run_compliance.py:926 an unrunnable Spike probes as found (True, \"unknown\")",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/74",
+   "created_at": "2026-11-01T09:55:54Z",
+   "closed_at": "2026-11-01T17:27:31Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 75,
+   "kind": "issue",
+   "title": "[Bug] AGENT_E/run_rtl_adapter.py:365 unresolved signature addresses fall back to guessed ones",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/75",
+   "created_at": "2026-11-01T09:55:56Z",
+   "closed_at": "2026-11-01T13:32:28Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 76,
+   "kind": "issue",
+   "title": "[Bug] AGENT_H/economics_engine.py:215 an unreadable ledger is overwritten with one campaign",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/76",
+   "created_at": "2026-11-01T09:55:58Z",
+   "closed_at": "2026-11-01T12:38:50Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 77,
+   "kind": "issue",
+   "title": "[Bug] ava_patched.py:1952 any LLM-path failure silently becomes the rule-based map",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/77",
+   "created_at": "2026-11-01T09:56:00Z",
+   "closed_at": "2026-11-02T12:51:41Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 78,
+   "kind": "pr",
+   "title": "fix: the leftover broad handlers record a failure instead of hiding it (#10)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/78",
+   "created_at": "2026-11-01T09:56:15Z",
+   "closed_at": "2026-11-01T10:16:32Z",
+   "merged_at": "2026-11-01T10:16:32Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 79,
+   "kind": "pr",
+   "title": "fix: an unreadable ledger is moved aside, not overwritten (#76)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/79",
+   "created_at": "2026-11-01T11:07:51Z",
+   "closed_at": "2026-11-01T12:38:48Z",
+   "merged_at": "2026-11-01T12:38:48Z",
+   "closes": [
+    76
+   ],
+   "hex12": []
+  },
+  {
+   "number": 80,
+   "kind": "pr",
+   "title": "fix: unresolved auto signature addresses fail instead of using guesses (#75)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/80",
+   "created_at": "2026-11-01T12:53:08Z",
+   "closed_at": "2026-11-01T13:32:26Z",
+   "merged_at": "2026-11-01T13:32:26Z",
+   "closes": [
+    75
+   ],
+   "hex12": []
+  },
+  {
+   "number": 81,
+   "kind": "issue",
+   "title": "[Bug] AGENT_E/run_rtl_adapter.py: --sig-begin/--sig-end with only one side auto: nm overwrites the explicit side",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/81",
+   "created_at": "2026-11-01T13:34:36Z",
+   "closed_at": "2026-11-01T17:27:40Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 82,
+   "kind": "pr",
+   "title": "Let a parse_module defect surface in scan_corpus instead of dropping the file",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/82",
+   "created_at": "2026-11-01T13:54:29Z",
+   "closed_at": "2026-11-01T17:27:19Z",
+   "merged_at": "2026-11-01T17:27:19Z",
+   "closes": [
+    72
+   ],
+   "hex12": []
+  },
+  {
+   "number": 83,
+   "kind": "pr",
+   "title": "probe_spike: report a Spike that cannot run as not found",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/83",
+   "created_at": "2026-11-01T14:07:56Z",
+   "closed_at": "2026-11-01T17:27:30Z",
+   "merged_at": "2026-11-01T17:27:30Z",
+   "closes": [
+    74
+   ],
+   "hex12": []
+  },
+  {
+   "number": 84,
+   "kind": "pr",
+   "title": "run_rtl_adapter: only an auto signature side comes from nm; explicit addresses win",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/84",
+   "created_at": "2026-11-01T14:17:27Z",
+   "closed_at": "2026-11-01T17:27:39Z",
+   "merged_at": "2026-11-01T17:27:39Z",
+   "closes": [
+    81
+   ],
+   "hex12": []
+  },
+  {
+   "number": 85,
+   "kind": "pr",
+   "title": "fix: top_cold is the zero-hit points of the run own .dat, on every route (#64)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/85",
+   "created_at": "2026-11-01T17:42:39Z",
+   "closed_at": "2026-11-02T12:51:33Z",
+   "merged_at": "2026-11-02T12:51:33Z",
+   "closes": [
+    64
+   ],
+   "hex12": []
+  },
+  {
+   "number": 86,
+   "kind": "issue",
+   "title": "ava_patched.py _llm_semantic_analysis: degrade only past environment errors (LLM client exception set)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/86",
+   "created_at": "2026-11-01T17:49:14Z",
+   "closed_at": "2026-11-04T13:56:29Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 87,
+   "kind": "pr",
+   "title": "fix: a rule-based fallback SemanticMap records that it is one (#77)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/87",
+   "created_at": "2026-11-01T17:52:08Z",
+   "closed_at": "2026-11-02T12:51:40Z",
+   "merged_at": "2026-11-02T12:51:40Z",
+   "closes": [
+    77
+   ],
+   "hex12": []
+  },
+  {
+   "number": 88,
+   "kind": "pr",
+   "title": "fix: _print_summary no longer raises on a None or non-string bug severity",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/88",
+   "created_at": "2026-11-02T15:58:49Z",
+   "closed_at": "2026-11-02T16:40:39Z",
+   "merged_at": "2026-11-02T16:40:39Z",
+   "closes": [
+    46
+   ],
+   "hex12": []
+  },
+  {
+   "number": 89,
+   "kind": "pr",
+   "title": "fix: nine AGENT_H run_from_manifest entry points return 3 on an unreadable manifest",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/89",
+   "created_at": "2026-11-02T16:12:41Z",
+   "closed_at": "2026-11-02T16:40:48Z",
+   "merged_at": "2026-11-02T16:40:48Z",
+   "closes": [
+    39
+   ],
+   "hex12": []
+  },
+  {
+   "number": 90,
+   "kind": "pr",
+   "title": "test: manifest contract requires return 3 directly, a raise is no longer accepted",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/90",
+   "created_at": "2026-11-02T16:59:47Z",
+   "closed_at": "2026-11-02T21:35:41Z",
+   "merged_at": "2026-11-02T21:35:41Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 91,
+   "kind": "pr",
+   "title": "fix: generate_tests and coverage_pipeline write the schema's passed as the phase status",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/91",
+   "created_at": "2026-11-02T17:40:47Z",
+   "closed_at": "2026-11-02T21:35:54Z",
+   "merged_at": "2026-11-02T21:35:54Z",
+   "closes": [
+    8
+   ],
+   "hex12": []
+  },
+  {
+   "number": 92,
+   "kind": "pr",
+   "title": "fix: AGENT_A schema examples validate against their own schemas",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/92",
+   "created_at": "2026-11-02T21:26:22Z",
+   "closed_at": "2026-11-02T21:37:18Z",
+   "merged_at": "2026-11-02T21:37:18Z",
+   "closes": [
+    21
+   ],
+   "hex12": []
+  },
+  {
+   "number": 93,
+   "kind": "pr",
+   "title": "ci: validate schemas and their examples for real instead of parsing JSON",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/93",
+   "created_at": "2026-11-03T11:19:51Z",
+   "closed_at": "2026-11-03T12:57:37Z",
+   "merged_at": "2026-11-03T12:57:37Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 94,
+   "kind": "pr",
+   "title": "fix: publish temp files with os.replace and stop unlinking the destination in atomic_write",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/94",
+   "created_at": "2026-11-03T12:37:43Z",
+   "closed_at": "2026-11-03T12:57:49Z",
+   "merged_at": "2026-11-03T12:57:48Z",
+   "closes": [
+    25
+   ],
+   "hex12": []
+  },
+  {
+   "number": 95,
+   "kind": "pr",
+   "title": "Rename manifest_lock to manifest_contract and fix its docstring",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/95",
+   "created_at": "2026-11-03T15:15:39Z",
+   "closed_at": "2026-11-03T15:37:15Z",
+   "merged_at": "2026-11-03T15:37:15Z",
+   "closes": [
+    33
+   ],
+   "hex12": []
+  },
+  {
+   "number": 96,
+   "kind": "pr",
+   "title": "Name utf-8 for production JSON/manifest/report file I/O (tranche 1)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/96",
+   "created_at": "2026-11-03T15:55:06Z",
+   "closed_at": "2026-11-03T16:03:28Z",
+   "merged_at": "2026-11-03T16:03:28Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 97,
+   "kind": "pr",
+   "title": "Narrow the LLM semantic analysis handler to environment errors",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/97",
+   "created_at": "2026-11-03T19:34:50Z",
+   "closed_at": "2026-11-04T13:56:27Z",
+   "merged_at": "2026-11-04T13:56:27Z",
+   "closes": [
+    86
+   ],
+   "hex12": []
+  },
+  {
+   "number": 98,
+   "kind": "pr",
+   "title": "test: ratchet duplicate schema divergence; declare AGENT_A schemas canonical",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/98",
+   "created_at": "2026-11-04T16:05:28Z",
+   "closed_at": "2026-11-04T18:51:19Z",
+   "merged_at": "2026-11-04T18:51:19Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 99,
+   "kind": "pr",
+   "title": "fix: add one shared locked atomic_update_manifest",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/99",
+   "created_at": "2026-11-04T17:33:26Z",
+   "closed_at": "2026-11-04T18:51:08Z",
+   "merged_at": "2026-11-04T18:51:08Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 100,
+   "kind": "pr",
+   "title": "fix: AGENT_C uses the shared manifest writer",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/100",
+   "created_at": "2026-11-04T18:58:45Z",
+   "closed_at": "2026-11-04T19:15:45Z",
+   "merged_at": "2026-11-04T19:15:45Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 101,
+   "kind": "pr",
+   "title": "fix: AGENT_D uses the shared manifest writer",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/101",
+   "created_at": "2026-11-04T19:24:02Z",
+   "closed_at": "2026-11-04T19:55:22Z",
+   "merged_at": "2026-11-04T19:55:22Z",
+   "closes": [
+    34
+   ],
+   "hex12": []
+  },
+  {
+   "number": 102,
+   "kind": "pr",
+   "title": "Archive the AGENT_B/C/F schema copies under _legacy/schemas (part of #20)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/102",
+   "created_at": "2026-11-05T16:16:37Z",
+   "closed_at": "2026-11-05T17:03:34Z",
+   "merged_at": "2026-11-05T17:03:34Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 103,
+   "kind": "issue",
+   "title": "Producers write status values outside AGENT_A's lifecycle_status",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/103",
+   "created_at": "2026-11-05T21:03:11Z",
+   "closed_at": "2026-11-06T19:27:46Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 104,
+   "kind": "issue",
+   "title": "AGENT_C manifest path marks the ISS phase done without checking Spike's exit code",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/104",
+   "created_at": "2026-11-05T21:03:14Z",
+   "closed_at": "2026-11-06T14:30:14Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 105,
+   "kind": "issue",
+   "title": "AGENT_C legacy CLI path never tests for a Spike timeout",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/105",
+   "created_at": "2026-11-05T21:03:21Z",
+   "closed_at": "2026-11-06T17:17:24Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 106,
+   "kind": "pr",
+   "title": "AGENT_C writes AGENT_A's lifecycle_status values to the manifest",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/106",
+   "created_at": "2026-11-05T21:04:47Z",
+   "closed_at": "2026-11-05T21:10:47Z",
+   "merged_at": "2026-11-05T21:10:47Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 107,
+   "kind": "pr",
+   "title": "AGENT_E writes AGENT_A's lifecycle_status values to the manifest",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/107",
+   "created_at": "2026-11-05T21:32:12Z",
+   "closed_at": "2026-11-06T04:10:18Z",
+   "merged_at": "2026-11-06T04:10:18Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 108,
+   "kind": "issue",
+   "title": "AGENT_E reports a run that executed nothing as failed in the manifest but as an infrastructure crash in the exit code",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/108",
+   "created_at": "2026-11-06T04:10:25Z",
+   "closed_at": "2026-11-07T16:12:19Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 109,
+   "kind": "pr",
+   "title": "AGENT_B writes AGENT_A's lifecycle_status values to the manifest",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/109",
+   "created_at": "2026-11-06T04:21:09Z",
+   "closed_at": "2026-11-06T06:27:23Z",
+   "merged_at": "2026-11-06T06:27:23Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 110,
+   "kind": "pr",
+   "title": "fix: AGENT_D writes lifecycle_status values to the manifest",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/110",
+   "created_at": "2026-11-06T06:42:01Z",
+   "closed_at": "2026-11-06T06:48:22Z",
+   "merged_at": "2026-11-06T06:48:22Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 111,
+   "kind": "issue",
+   "title": "AGENT_D leaves the compare phase status stale when compare() raises",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/111",
+   "created_at": "2026-11-06T06:48:40Z",
+   "closed_at": "2026-11-07T16:12:27Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 112,
+   "kind": "pr",
+   "title": "test: guard the status vocabulary in the F-L producers and AGENT_H writers",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/112",
+   "created_at": "2026-11-06T11:52:36Z",
+   "closed_at": "2026-11-06T13:00:40Z",
+   "merged_at": "2026-11-06T13:00:40Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 113,
+   "kind": "pr",
+   "title": "fix: validate phases.coverage.status against AGENT_A's lifecycle_status",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/113",
+   "created_at": "2026-11-06T12:29:18Z",
+   "closed_at": "2026-11-06T13:04:50Z",
+   "merged_at": "2026-11-06T13:04:50Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 114,
+   "kind": "issue",
+   "title": "manifest_contract write validation skips the coverage status enum",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/114",
+   "created_at": "2026-11-06T13:05:12Z",
+   "closed_at": "2026-11-07T16:12:36Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 115,
+   "kind": "pr",
+   "title": "fix: AGENT_H writes AGENT_A's lifecycle_status values to the manifest",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/115",
+   "created_at": "2026-11-06T13:14:27Z",
+   "closed_at": "2026-11-06T14:30:43Z",
+   "merged_at": "2026-11-06T14:30:43Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 116,
+   "kind": "pr",
+   "title": "fix: a nonzero Spike exit is infra_error, not passed",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/116",
+   "created_at": "2026-11-06T13:26:28Z",
+   "closed_at": "2026-11-06T14:30:13Z",
+   "merged_at": "2026-11-06T14:30:13Z",
+   "closes": [
+    104
+   ],
+   "hex12": []
+  },
+  {
+   "number": 117,
+   "kind": "pr",
+   "title": "ci: run the schema uniqueness check in the Validate JSON schemas step",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/117",
+   "created_at": "2026-11-06T14:19:58Z",
+   "closed_at": "2026-11-06T14:30:22Z",
+   "merged_at": "2026-11-06T14:30:21Z",
+   "closes": [
+    22
+   ],
+   "hex12": []
+  },
+  {
+   "number": 118,
+   "kind": "pr",
+   "title": "fix: the legacy ISS path reports a Spike timeout",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/118",
+   "created_at": "2026-11-06T14:37:36Z",
+   "closed_at": "2026-11-06T17:17:22Z",
+   "merged_at": "2026-11-06T17:17:22Z",
+   "closes": [
+    105
+   ],
+   "hex12": []
+  },
+  {
+   "number": 119,
+   "kind": "pr",
+   "title": "ci: add a Windows leg (Python 3.10)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/119",
+   "created_at": "2026-11-06T15:19:35Z",
+   "closed_at": "2026-11-06T17:17:32Z",
+   "merged_at": "2026-11-06T17:17:32Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 120,
+   "kind": "issue",
+   "title": "run_spike_process does not enforce its timeout while Spike holds its output pipes open",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/120",
+   "created_at": "2026-11-06T15:39:37Z",
+   "closed_at": "2026-11-07T18:24:03Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 121,
+   "kind": "issue",
+   "title": "AGENT_C legacy CLI path marks a nonzero Spike exit as passed",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/121",
+   "created_at": "2026-11-06T15:39:44Z",
+   "closed_at": "2026-11-06T19:27:55Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 122,
+   "kind": "pr",
+   "title": "Windows portability: ASCII console output, UTF-8 test reads, POSIX-only skips",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/122",
+   "created_at": "2026-11-06T18:09:41Z",
+   "closed_at": "2026-11-06T19:27:31Z",
+   "merged_at": "2026-11-06T19:27:31Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 123,
+   "kind": "pr",
+   "title": "validate_manifest: check each phase's status against the lifecycle enum",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/123",
+   "created_at": "2026-11-06T18:41:10Z",
+   "closed_at": "2026-11-06T19:27:45Z",
+   "merged_at": "2026-11-06T19:27:45Z",
+   "closes": [
+    20,
+    103
+   ],
+   "hex12": []
+  },
+  {
+   "number": 124,
+   "kind": "pr",
+   "title": "run_iss legacy CLI: a nonzero Spike exit is infra_error",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/124",
+   "created_at": "2026-11-06T19:08:26Z",
+   "closed_at": "2026-11-06T19:27:54Z",
+   "merged_at": "2026-11-06T19:27:54Z",
+   "closes": [
+    121
+   ],
+   "hex12": []
+  },
+  {
+   "number": 125,
+   "kind": "pr",
+   "title": "scan_corpus: do not crash when relpath crosses drives",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/125",
+   "created_at": "2026-11-06T19:29:57Z",
+   "closed_at": "2026-11-06T19:50:20Z",
+   "merged_at": "2026-11-06T19:50:20Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 126,
+   "kind": "pr",
+   "title": "tmp: Windows writeback diagnostic (do not merge)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/126",
+   "created_at": "2026-11-06T19:30:10Z",
+   "closed_at": "2026-11-06T19:37:38Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 127,
+   "kind": "pr",
+   "title": "manifest_io: retry os.replace on transient PermissionError",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/127",
+   "created_at": "2026-11-06T20:06:17Z",
+   "closed_at": "2026-11-07T13:13:17Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 128,
+   "kind": "pr",
+   "title": "tests: skip the same-thread concurrent-writer case on Windows",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/128",
+   "created_at": "2026-11-07T13:33:28Z",
+   "closed_at": "2026-11-07T14:06:33Z",
+   "merged_at": "2026-11-07T14:06:33Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 129,
+   "kind": "pr",
+   "title": "ci: make the Windows pytest leg blocking",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/129",
+   "created_at": "2026-11-07T14:12:39Z",
+   "closed_at": "2026-11-07T14:32:02Z",
+   "merged_at": "2026-11-07T14:32:02Z",
+   "closes": [
+    26
+   ],
+   "hex12": []
+  },
+  {
+   "number": 130,
+   "kind": "pr",
+   "title": "run_compliance: write infra_error when the run executed nothing",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/130",
+   "created_at": "2026-11-07T14:45:09Z",
+   "closed_at": "2026-11-07T16:12:18Z",
+   "merged_at": "2026-11-07T16:12:18Z",
+   "closes": [
+    108
+   ],
+   "hex12": []
+  },
+  {
+   "number": 131,
+   "kind": "pr",
+   "title": "compare_commitlogs: write infra_error when compare() raises",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/131",
+   "created_at": "2026-11-07T14:53:52Z",
+   "closed_at": "2026-11-07T16:12:26Z",
+   "merged_at": "2026-11-07T16:12:26Z",
+   "closes": [
+    111
+   ],
+   "hex12": []
+  },
+  {
+   "number": 132,
+   "kind": "pr",
+   "title": "manifest_contract: stop a no-op entry shadowing the coverage status enum",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/132",
+   "created_at": "2026-11-07T15:00:01Z",
+   "closed_at": "2026-11-07T16:12:35Z",
+   "merged_at": "2026-11-07T16:12:35Z",
+   "closes": [
+    114
+   ],
+   "hex12": []
+  },
+  {
+   "number": 133,
+   "kind": "pr",
+   "title": "tests: run AGENT_A's schema examples through the real consumers",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/133",
+   "created_at": "2026-11-07T15:05:46Z",
+   "closed_at": "2026-11-07T16:12:45Z",
+   "merged_at": "2026-11-07T16:12:45Z",
+   "closes": [
+    9
+   ],
+   "hex12": []
+  },
+  {
+   "number": 134,
+   "kind": "pr",
+   "title": "Name utf-8 for production text-mode file I/O that had no encoding (#24 tranche 2)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/134",
+   "created_at": "2026-11-07T16:38:24Z",
+   "closed_at": "2026-11-07T16:57:06Z",
+   "merged_at": "2026-11-07T16:57:06Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 135,
+   "kind": "pr",
+   "title": "tests: name utf-8 for text-mode file I/O and scan tests for it (#24)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/135",
+   "created_at": "2026-11-07T17:10:01Z",
+   "closed_at": "2026-11-07T17:44:01Z",
+   "merged_at": "2026-11-07T17:44:01Z",
+   "closes": [
+    24
+   ],
+   "hex12": []
+  },
+  {
+   "number": 136,
+   "kind": "pr",
+   "title": "run_iss: enforce the Spike timeout even when a child holds the output pipe",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/136",
+   "created_at": "2026-11-07T18:08:41Z",
+   "closed_at": "2026-11-07T18:24:02Z",
+   "merged_at": "2026-11-07T18:24:02Z",
+   "closes": [
+    120
+   ],
+   "hex12": []
+  },
+  {
+   "number": 137,
+   "kind": "issue",
+   "title": "[Bug] ava_patched comparator ignores mem_writes: a corrupted store reports completed/0",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/137",
+   "created_at": "2026-11-07T19:01:38Z",
+   "closed_at": "2026-11-08T03:59:05Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 138,
+   "kind": "issue",
+   "title": "[Bug] a run with every verification tool missing reports completed/0 instead of incomplete/3",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/138",
+   "created_at": "2026-11-07T19:01:42Z",
+   "closed_at": "2026-11-08T03:58:56Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 139,
+   "kind": "pr",
+   "title": "scripts: end-to-end acceptance for the verdict and exit code",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/139",
+   "created_at": "2026-11-07T19:06:15Z",
+   "closed_at": "2026-11-08T03:58:44Z",
+   "merged_at": "2026-11-08T03:58:44Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 140,
+   "kind": "pr",
+   "title": "ava_patched: a run whose simulators observed nothing is incomplete",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/140",
+   "created_at": "2026-11-08T03:04:37Z",
+   "closed_at": "2026-11-08T03:58:55Z",
+   "merged_at": "2026-11-08T03:58:55Z",
+   "closes": [
+    138
+   ],
+   "hex12": []
+  },
+  {
+   "number": 141,
+   "kind": "pr",
+   "title": "ava_patched: compare mem_writes so a differing store is a finding",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/141",
+   "created_at": "2026-11-08T03:16:34Z",
+   "closed_at": "2026-11-08T03:59:04Z",
+   "merged_at": "2026-11-08T03:59:04Z",
+   "closes": [
+    137
+   ],
+   "hex12": []
+  },
+  {
+   "number": 142,
+   "kind": "issue",
+   "title": "[Bug] AGENT_D does not compare store size: a width-only difference passes",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/142",
+   "created_at": "2026-11-08T03:43:15Z",
+   "closed_at": "2026-11-08T12:48:26Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 143,
+   "kind": "pr",
+   "title": "tests: make the #137 and #138 tests pass on the Windows leg",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/143",
+   "created_at": "2026-11-08T05:15:03Z",
+   "closed_at": "2026-11-08T07:48:51Z",
+   "merged_at": "2026-11-08T07:48:51Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 144,
+   "kind": "issue",
+   "title": "[Bug] AGENT_D exits 1 on a clean comparison when the console cannot encode the summary",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/144",
+   "created_at": "2026-11-08T05:19:12Z",
+   "closed_at": "2026-11-08T09:36:59Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 145,
+   "kind": "pr",
+   "title": "AGENT_D: console encoding must not change the exit code",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/145",
+   "created_at": "2026-11-08T08:03:56Z",
+   "closed_at": "2026-11-08T09:36:57Z",
+   "merged_at": "2026-11-08T09:36:57Z",
+   "closes": [
+    144
+   ],
+   "hex12": []
+  },
+  {
+   "number": 146,
+   "kind": "pr",
+   "title": "AGENT_D: compare store size (#142)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/146",
+   "created_at": "2026-11-08T12:37:07Z",
+   "closed_at": "2026-11-08T12:48:24Z",
+   "merged_at": "2026-11-08T12:48:24Z",
+   "closes": [
+    142
+   ],
+   "hex12": []
+  },
+  {
+   "number": 147,
+   "kind": "issue",
+   "title": "[Bug] exit code changes with the console encoding in ava_patched.py main() and other CLIs",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/147",
+   "created_at": "2026-11-08T13:31:36Z",
+   "closed_at": "2026-11-08T17:56:59Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 148,
+   "kind": "pr",
+   "title": "ava_patched: keep the exit code the verdict on a narrow console (#147)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/148",
+   "created_at": "2026-11-08T13:38:31Z",
+   "closed_at": "2026-11-08T13:46:39Z",
+   "merged_at": "2026-11-08T13:46:39Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 149,
+   "kind": "issue",
+   "title": "[Bug] exit code changes with the console encoding in 25 research-track scripts (VOE on hold)",
+   "state": "open",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/149",
+   "created_at": "2026-11-08T14:01:38Z",
+   "closed_at": null,
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 150,
+   "kind": "pr",
+   "title": "AGENT_*: keep the exit code the verdict on a narrow console (#147)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/150",
+   "created_at": "2026-11-08T14:15:22Z",
+   "closed_at": "2026-11-08T17:56:58Z",
+   "merged_at": "2026-11-08T17:56:58Z",
+   "closes": [
+    147
+   ],
+   "hex12": []
+  },
+  {
+   "number": 151,
+   "kind": "pr",
+   "title": "AGENT_F: cold_path_ranker --constraints-only keeps its exit code on a narrow console (#147)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/151",
+   "created_at": "2026-11-08T18:15:53Z",
+   "closed_at": "2026-11-08T19:20:55Z",
+   "merged_at": "2026-11-08T19:20:55Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 152,
+   "kind": "pr",
+   "title": "test: static print-path guard for the scripts the encoding invariant cannot drive (#147)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/152",
+   "created_at": "2026-11-08T18:22:12Z",
+   "closed_at": "2026-11-08T19:21:34Z",
+   "merged_at": "2026-11-08T19:21:34Z",
+   "closes": [
+    147
+   ],
+   "hex12": []
+  },
+  {
+   "number": 153,
+   "kind": "pr",
+   "title": "Keep SYSTEMROOT in the acceptance script's scrubbed env",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/153",
+   "created_at": "2026-11-09T07:22:13Z",
+   "closed_at": "2026-11-09T08:27:23Z",
+   "merged_at": "2026-11-09T08:27:23Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 154,
+   "kind": "pr",
+   "title": "README: run-path diagram, verdict contract, real counts; one version constant",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/154",
+   "created_at": "2026-11-09T16:34:50Z",
+   "closed_at": "2026-11-09T16:46:08Z",
+   "merged_at": "2026-11-09T16:46:08Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 155,
+   "kind": "pr",
+   "title": "fix: lock the EconomicsEngine ledger load-modify-save (#32)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/155",
+   "created_at": "2026-11-09T17:10:58Z",
+   "closed_at": "2026-11-13T01:08:58Z",
+   "merged_at": "2026-11-13T01:08:58Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 156,
+   "kind": "issue",
+   "title": "[Bug] A simulator timeout exits 1 (violation) and leaves the simulator process running",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/156",
+   "created_at": "2026-11-14T04:52:13Z",
+   "closed_at": "2026-11-14T20:12:26Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 157,
+   "kind": "issue",
+   "title": "[Bug] A DUT that exits non-zero after a matching commit log is completed/0",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/157",
+   "created_at": "2026-11-14T04:52:36Z",
+   "closed_at": "2026-11-14T20:12:35Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 158,
+   "kind": "issue",
+   "title": "[Bug] With real Spike, parse_spike_commit_log matches the -l disassembly lines, never the commit lines: no register value reaches the comparator",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/158",
+   "created_at": "2026-11-14T04:52:53Z",
+   "closed_at": "2026-11-15T04:55:05Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 159,
+   "kind": "issue",
+   "title": "[Bug] CommitLogComparator passes 13 of 15 single-field divergences; compare_commitlogs.py misses 3 of them too",
+   "state": "open",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/159",
+   "created_at": "2026-11-14T04:53:24Z",
+   "closed_at": null,
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 160,
+   "kind": "issue",
+   "title": "[Bug] test_comparator_differential.py varies only mem_writes, a field no parser emits",
+   "state": "open",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/160",
+   "created_at": "2026-11-14T04:53:41Z",
+   "closed_at": null,
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 161,
+   "kind": "issue",
+   "title": "[Bug] A run is completed with zero AGENT_H verifiers having observed anything: commit logs are never handed over, skipped reports count as clean",
+   "state": "open",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/161",
+   "created_at": "2026-11-14T04:53:52Z",
+   "closed_at": null,
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 162,
+   "kind": "pr",
+   "title": "Kill and reap a timed-out simulator; a run that stopped before a verdict exits 3, not 1",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/162",
+   "created_at": "2026-11-14T19:11:05Z",
+   "closed_at": "2026-11-14T20:12:24Z",
+   "merged_at": "2026-11-14T20:12:24Z",
+   "closes": [
+    156
+   ],
+   "hex12": []
+  },
+  {
+   "number": 163,
+   "kind": "pr",
+   "title": "A DUT that exits non-zero makes the run incomplete, not completed",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/163",
+   "created_at": "2026-11-14T19:18:30Z",
+   "closed_at": "2026-11-14T20:12:34Z",
+   "merged_at": "2026-11-14T20:12:34Z",
+   "closes": [
+    157
+   ],
+   "hex12": []
+  },
+  {
+   "number": 164,
+   "kind": "issue",
+   "title": "[Bug] A field present on only one side is skipped, not reported: AGENT_D passes 8 of 8 one-sided absences",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/164",
+   "created_at": "2026-11-14T19:53:35Z",
+   "closed_at": "2026-11-19T19:00:51Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 165,
+   "kind": "issue",
+   "title": "[Bug] Spike tohost spin pads the ISS log with thousands of j . commits: a correct core fails the length check",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/165",
+   "created_at": "2026-11-15T01:42:26Z",
+   "closed_at": "2026-11-16T07:29:21Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 166,
+   "kind": "pr",
+   "title": "Parse Spike commit lines against recorded fixtures; align on the ELF entry",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/166",
+   "created_at": "2026-11-15T01:44:15Z",
+   "closed_at": "2026-11-15T04:55:04Z",
+   "merged_at": "2026-11-15T04:55:04Z",
+   "closes": [
+    158
+   ],
+   "hex12": []
+  },
+  {
+   "number": 167,
+   "kind": "issue",
+   "title": "[Bug] Without AGENT_F/coverage_pipeline.py the ISS log is parsed by a stale fallback: PC-only verdict, no incomplete reason",
+   "state": "open",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/167",
+   "created_at": "2026-11-15T08:16:24Z",
+   "closed_at": null,
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 168,
+   "kind": "pr",
+   "title": "Compare to the terminal self-loop; count and drop the tohost spin",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/168",
+   "created_at": "2026-11-15T08:19:27Z",
+   "closed_at": "2026-11-16T07:29:19Z",
+   "merged_at": "2026-11-16T07:29:19Z",
+   "closes": [
+    165,
+    167
+   ],
+   "hex12": []
+  },
+  {
+   "number": 169,
+   "kind": "pr",
+   "title": "release: 4.0.1",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/169",
+   "created_at": "2026-11-16T08:47:16Z",
+   "closed_at": "2026-11-19T11:59:22Z",
+   "merged_at": "2026-11-19T11:59:22Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 170,
+   "kind": "pr",
+   "title": "A store reported by one side only makes the run incomplete (#164)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/170",
+   "created_at": "2026-11-19T12:29:57Z",
+   "closed_at": "2026-11-19T17:14:28Z",
+   "merged_at": "2026-11-19T17:14:28Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 171,
+   "kind": "issue",
+   "title": "[Bug] The run manifest schema has no `incomplete` status: a phase that could not verify is recorded as infra_error",
+   "state": "open",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/171",
+   "created_at": "2026-11-19T17:27:20Z",
+   "closed_at": null,
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 172,
+   "kind": "pr",
+   "title": "AGENT_D: a field only one side reports exits 3, not 0 (#164)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/172",
+   "created_at": "2026-11-19T17:56:38Z",
+   "closed_at": "2026-11-19T19:00:50Z",
+   "merged_at": "2026-11-19T19:00:50Z",
+   "closes": [
+    164
+   ],
+   "hex12": []
+  },
+  {
+   "number": 173,
+   "kind": "issue",
+   "title": "[Bug] AGENT_D maps every CSR name it does not know to address 0: two different CSRs compare equal",
+   "state": "open",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/173",
+   "created_at": "2026-11-19T19:04:12Z",
+   "closed_at": null,
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 174,
+   "kind": "pr",
+   "title": "test: mutation table of the real Spike logs through both comparators (#159, #160)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/174",
+   "created_at": "2026-11-19T19:05:19Z",
+   "closed_at": "2026-11-19T19:57:58Z",
+   "merged_at": "2026-11-19T19:57:58Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 175,
+   "kind": "issue",
+   "title": "Validate the comparators on a real Ibex run (text-trace channel)",
+   "state": "open",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/175",
+   "created_at": "2026-11-22T09:56:37Z",
+   "closed_at": null,
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 176,
+   "kind": "issue",
+   "title": "[Bug] AGENT_D reads an absent csrs as 'no CSR writes': a log that never reports CSRs passes as verified",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/176",
+   "created_at": "2026-11-22T10:47:50Z",
+   "closed_at": "2026-11-23T13:02:17Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 177,
+   "kind": "issue",
+   "title": "[Bug] The schema cannot say a trap was not reported: absent and null both mean 'no trap'",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/177",
+   "created_at": "2026-11-22T10:47:53Z",
+   "closed_at": "2026-11-26T02:01:36Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 178,
+   "kind": "issue",
+   "title": "[Bug] align_program_end fails every run of a testbench that halts on the tohost store",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/178",
+   "created_at": "2026-11-22T10:47:55Z",
+   "closed_at": "2026-11-22T17:07:52Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 179,
+   "kind": "pr",
+   "title": "test: validate both comparators on a real Ibex run, text-trace channel (#175)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/179",
+   "created_at": "2026-11-22T11:20:20Z",
+   "closed_at": "2026-11-22T11:31:14Z",
+   "merged_at": "2026-11-22T11:31:14Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 180,
+   "kind": "issue",
+   "title": "[Bug] AGENT_D reports LENGTHMISMATCH on every correct run whose ISS log ends in Spike's tohost spin",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/180",
+   "created_at": "2026-11-22T11:59:59Z",
+   "closed_at": "2026-11-23T16:08:21Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 181,
+   "kind": "pr",
+   "title": "Accept an RTL log that ends before the terminal self-loop only if it declares a halt write (#178)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/181",
+   "created_at": "2026-11-22T14:31:36Z",
+   "closed_at": "2026-11-22T17:07:51Z",
+   "merged_at": "2026-11-22T17:07:51Z",
+   "closes": [
+    178
+   ],
+   "hex12": []
+  },
+  {
+   "number": 182,
+   "kind": "pr",
+   "title": "Treat an absent csrs as not reported, not as no CSR writes (#176)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/182",
+   "created_at": "2026-11-22T18:50:24Z",
+   "closed_at": "2026-11-23T13:02:16Z",
+   "merged_at": "2026-11-23T13:02:15Z",
+   "closes": [
+    176
+   ],
+   "hex12": []
+  },
+  {
+   "number": 183,
+   "kind": "pr",
+   "title": "AGENT_D: accept an RTL log that ends before the terminal self-loop only on a declared halt write (#180)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/183",
+   "created_at": "2026-11-23T14:13:12Z",
+   "closed_at": "2026-11-23T16:08:19Z",
+   "merged_at": "2026-11-23T16:08:19Z",
+   "closes": [
+    180
+   ],
+   "hex12": []
+  },
+  {
+   "number": 184,
+   "kind": "issue",
+   "title": "[Bug] The Spike-to-commit-log converters write trap records without tvec, which the schema requires",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/184",
+   "created_at": "2026-11-23T16:30:58Z",
+   "closed_at": "2026-11-24T20:03:20Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 185,
+   "kind": "pr",
+   "title": "Commit-log schema 2.2.0: declare fields_reported in a header record, and validate it (#177, 1 of 4)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/185",
+   "created_at": "2026-11-23T17:21:03Z",
+   "closed_at": "2026-11-23T18:44:11Z",
+   "merged_at": "2026-11-23T18:44:11Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 186,
+   "kind": "issue",
+   "title": "[Bug] AGENT_D --batch exits 1 (mismatch) on an unreadable or malformed log instead of 2",
+   "state": "open",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/186",
+   "created_at": "2026-11-24T02:46:04Z",
+   "closed_at": null,
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 187,
+   "kind": "pr",
+   "title": "AGENT_D reads fields_reported: a declared log is held to its header, trap becomes reportable (#177, 2 of 4)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/187",
+   "created_at": "2026-11-24T06:20:27Z",
+   "closed_at": "2026-11-24T12:46:59Z",
+   "merged_at": "2026-11-24T12:46:59Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 188,
+   "kind": "pr",
+   "title": "The orchestrator and the other log readers honour fields_reported (#177, 3 of 4)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/188",
+   "created_at": "2026-11-24T16:40:31Z",
+   "closed_at": "2026-11-24T17:34:00Z",
+   "merged_at": "2026-11-24T17:34:00Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 189,
+   "kind": "pr",
+   "title": "Spike trap records carry tvec from the last logged mtvec, and no null priv (#184)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/189",
+   "created_at": "2026-11-24T18:32:19Z",
+   "closed_at": "2026-11-24T20:03:18Z",
+   "merged_at": "2026-11-24T20:03:18Z",
+   "closes": [
+    184
+   ],
+   "hex12": []
+  },
+  {
+   "number": 190,
+   "kind": "issue",
+   "title": "Define trap-entry CSR semantics for the comparators",
+   "state": "open",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/190",
+   "created_at": "2026-11-25T08:31:30Z",
+   "closed_at": null,
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 191,
+   "kind": "issue",
+   "title": "[Bug] Spike interrupt lines are dropped silently by parse_spike_commit_log",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/191",
+   "created_at": "2026-11-25T08:31:33Z",
+   "closed_at": "2026-12-02T14:19:20Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 192,
+   "kind": "issue",
+   "title": "[Bug] Under a fields_reported header, mem_writes: null is read as not reported, so a spurious store is exit 3, not a finding",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/192",
+   "created_at": "2026-11-25T08:31:37Z",
+   "closed_at": "2026-11-26T17:35:43Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 193,
+   "kind": "pr",
+   "title": "The producers write a fields_reported header, and their records keep to it (#177)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/193",
+   "created_at": "2026-11-25T17:49:13Z",
+   "closed_at": "2026-11-26T02:01:34Z",
+   "merged_at": "2026-11-26T02:01:34Z",
+   "closes": [
+    177
+   ],
+   "hex12": []
+  },
+  {
+   "number": 194,
+   "kind": "pr",
+   "title": "Under a fields_reported header, null on a listed field is reported, none (#192)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/194",
+   "created_at": "2026-11-26T14:40:04Z",
+   "closed_at": "2026-11-26T17:35:41Z",
+   "merged_at": "2026-11-26T17:35:41Z",
+   "closes": [
+    192
+   ],
+   "hex12": []
+  },
+  {
+   "number": 195,
+   "kind": "pr",
+   "title": "Compare a record's register writes as a whole, in both comparators (#159)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/195",
+   "created_at": "2026-11-26T18:50:01Z",
+   "closed_at": "2026-11-27T12:45:34Z",
+   "merged_at": "2026-11-27T12:45:34Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 196,
+   "kind": "issue",
+   "title": "[Bug] x0 written non-zero must be a finding in both comparators, in any position",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/196",
+   "created_at": "2026-11-27T12:46:46Z",
+   "closed_at": "2026-12-01T12:24:52Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 197,
+   "kind": "issue",
+   "title": "AGENT_C/spike_parser.py: a third Spike parser that writes schema-invalid records and misplaces traps",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/issues/197",
+   "created_at": "2026-11-29T04:28:03Z",
+   "closed_at": "2026-12-01T11:53:56Z",
+   "merged_at": null,
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 198,
+   "kind": "pr",
+   "title": "AGENT_C: write the ISS log through the reference Spike converter, delete spike_parser",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/198",
+   "created_at": "2026-11-29T07:47:33Z",
+   "closed_at": "2026-12-01T11:53:54Z",
+   "merged_at": "2026-12-01T11:53:54Z",
+   "closes": [
+    197
+   ],
+   "hex12": []
+  },
+  {
+   "number": 199,
+   "kind": "pr",
+   "title": "x0 written non-zero is a finding in both comparators, in any position (#196)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/199",
+   "created_at": "2026-11-29T17:02:49Z",
+   "closed_at": "2026-12-01T12:24:50Z",
+   "merged_at": "2026-12-01T12:24:50Z",
+   "closes": [
+    196
+   ],
+   "hex12": []
+  },
+  {
+   "number": 200,
+   "kind": "pr",
+   "title": "Spike interrupt lines are parsed, and parse_spike_commit_log refuses what it cannot read (#191)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/200",
+   "created_at": "2026-12-02T08:12:38Z",
+   "closed_at": "2026-12-02T14:19:18Z",
+   "merged_at": "2026-12-02T14:19:18Z",
+   "closes": [
+    191
+   ],
+   "hex12": []
+  },
+  {
+   "number": 201,
+   "kind": "pr",
+   "title": "The orchestrator compares the instruction word (#159)",
+   "state": "closed",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/201",
+   "created_at": "2026-12-02T18:19:43Z",
+   "closed_at": "2026-12-04T01:10:30Z",
+   "merged_at": "2026-12-04T01:10:30Z",
+   "closes": [],
+   "hex12": []
+  },
+  {
+   "number": 202,
+   "kind": "pr",
+   "title": "Compare CSR writes by address and value; an unknown CSR name is never CSR 0 (#159, #173)",
+   "state": "open",
+   "url": "https://github.com/HUNT-001/ai-chip-design-platform/pull/202",
+   "created_at": "2026-12-03T17:47:44Z",
+   "closed_at": null,
+   "merged_at": null,
+   "closes": [
+    173
+   ],
+   "hex12": []
+  }
+ ]
+}

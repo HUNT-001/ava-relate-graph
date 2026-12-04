@@ -11,6 +11,9 @@ Graph model
   (:Run)-[:EXECUTED {count}]->(:Instruction)              from the ISS commit log
   (:Signature)-[:TRACKED_BY]->(:Issue {ref, title, url})   added with `avag link`
   (:Report)-[:NOT_COMPARED {side}]->(:Field {name})       a field one side never reported
+  (:Commit {sha})-[:REFERENCES]->(:Issue|:PR {ref})        from `avag github` (#NNN in messages)
+  (:Commit)-[:MERGES]->(:PR)-[:CLOSES]->(:Issue)
+  (:Run)-[:AT_COMMIT]->(:Commit)                           the AVA commit a real run was recorded at
 
 Run.source comes from run_manifest.json ("ibex-vs-spike", "synthetic", ...).
 
@@ -39,6 +42,8 @@ SCHEMA = [
     "CREATE CONSTRAINT pc_addr IF NOT EXISTS FOR (n:PC) REQUIRE n.addr IS UNIQUE",
     "CREATE CONSTRAINT log_sha IF NOT EXISTS FOR (n:Log) REQUIRE n.sha256 IS UNIQUE",
     "CREATE CONSTRAINT field_name IF NOT EXISTS FOR (n:Field) REQUIRE n.name IS UNIQUE",
+    "CREATE CONSTRAINT pr_ref IF NOT EXISTS FOR (n:PR) REQUIRE n.ref IS UNIQUE",
+    "CREATE CONSTRAINT commit_sha IF NOT EXISTS FOR (n:Commit) REQUIRE n.sha IS UNIQUE",
     "CREATE CONSTRAINT issue_ref IF NOT EXISTS FOR (n:Issue) REQUIRE n.ref IS UNIQUE",
 ]
 
@@ -129,6 +134,10 @@ def ingest(conn, root: Path, base: Optional[Path] = None) -> dict:
         run_dir = Path(reports[0]).parent
         conn.execute("MERGE (r:Run {id: $id}) SET r.sort_key = $k, r.source = $src",
                      {"id": run_id, "k": _sort_key(run_dir, run_id), "src": _manifest(run_dir).get("source")})
+        commit = _manifest(run_dir).get("ava_commit")
+        if commit:
+            conn.execute("""MATCH (r:Run {id: $id}) MERGE (c:Commit {sha: $sha})
+                            MERGE (r)-[:AT_COMMIT]->(c)""", {"id": run_id, "sha": commit})
         for rp in reports:
             rep = load_report(Path(rp), run_id)
             rep.path = _rel(rp, base)
@@ -173,3 +182,53 @@ def _rel(p: Path, base: Path) -> str:
         return p.relative_to(base).as_posix()
     except ValueError:
         return p.as_posix()
+
+
+def ingest_github(conn, root: Path) -> dict:
+    """Load a scripts/export_github.py snapshot: issues, PRs, the commits that
+    name them, and which PR closes which issue. An issue whose text holds an
+    existing signature id is linked to it with TRACKED_BY; nothing is guessed."""
+    root = Path(root)
+    items_doc = json.loads((root / "items.json").read_text(encoding="utf-8"))
+    commits_doc = json.loads((root / "commits.json").read_text(encoding="utf-8"))
+    repo = items_doc["repo"]
+    ref = lambda n: f"{repo}#{n}"
+    items = items_doc["items"]
+    kind = {it["number"]: it["kind"] for it in items}
+    for label, k in (("Issue", "issue"), ("PR", "pr")):
+        rows = [{"ref": ref(it["number"]), "n": it["number"], "title": it["title"],
+                 "state": it["state"], "url": it["url"], "created": it["created_at"],
+                 "closed": it["closed_at"], "merged": it.get("merged_at")}
+                for it in items if it["kind"] == k]
+        conn.execute(f"""UNWIND $rows AS row MERGE (i:{label} {{ref: row.ref}})
+                         SET i.number = row.n, i.title = row.title, i.state = row.state,
+                             i.url = row.url, i.created_at = row.created,
+                             i.closed_at = row.closed, i.merged_at = row.merged""", {"rows": rows})
+    closes = [{"pr": ref(it["number"]), "is": ref(n)} for it in items
+              for n in it.get("closes", []) if kind.get(n) == "issue"]
+    conn.execute("""UNWIND $rows AS row MATCH (p:PR {ref: row.pr}), (i:Issue {ref: row.is})
+                    MERGE (p)-[:CLOSES]->(i)""", {"rows": closes})
+    crow, refs, merges = [], [], []
+    for c in commits_doc["commits"]:
+        crow.append({"sha": c["sha"], "date": c["date"], "subject": c["subject"]})
+        for n in c["refs"]:
+            if n in kind:
+                refs.append({"sha": c["sha"], "ref": ref(n), "pr": kind[n] == "pr"})
+        if c.get("merges_pr") in kind:
+            merges.append({"sha": c["sha"], "ref": ref(c["merges_pr"])})
+    conn.execute("""UNWIND $rows AS row MERGE (c:Commit {sha: row.sha})
+                    SET c.date = row.date, c.subject = row.subject""", {"rows": crow})
+    conn.execute("""UNWIND $rows AS row MATCH (c:Commit {sha: row.sha}) WITH c, row WHERE NOT row.pr
+                    MATCH (i:Issue {ref: row.ref}) MERGE (c)-[:REFERENCES]->(i)""", {"rows": refs})
+    conn.execute("""UNWIND $rows AS row MATCH (c:Commit {sha: row.sha}) WITH c, row WHERE row.pr
+                    MATCH (p:PR {ref: row.ref}) MERGE (c)-[:REFERENCES]->(p)""", {"rows": refs})
+    conn.execute("""UNWIND $rows AS row MATCH (c:Commit {sha: row.sha}), (p:PR {ref: row.ref})
+                    MERGE (c)-[:MERGES]->(p)""", {"rows": merges})
+    tracked = [{"ref": ref(it["number"]), "sig": h} for it in items if it["kind"] == "issue"
+               for h in it.get("hex12", [])]
+    linked = list(conn.execute("""UNWIND $rows AS row MATCH (s:Signature {id: row.sig}), (i:Issue {ref: row.ref})
+                                  MERGE (s)-[:TRACKED_BY]->(i) RETURN count(*) AS n""", {"rows": tracked}))
+    return {"issues": sum(it["kind"] == "issue" for it in items),
+            "prs": sum(it["kind"] == "pr" for it in items), "commits": len(crow),
+            "closes": len(closes), "references": len(refs),
+            "signature_links": linked[0]["n"] if linked else 0}

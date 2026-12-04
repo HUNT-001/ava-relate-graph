@@ -34,6 +34,25 @@ QUERIES = {
                   collect(DISTINCT r.id) AS run_ids, collect(DISTINCT r.source) AS sources
            ORDER BY runs DESC, field""",
     ),
+    "unverified": (
+        "Which issues are closed while their bug still shows up in the latest run?",
+        """MATCH (r:Run) WHERE r.source IS NULL OR r.source <> 'ibex-vs-spike'
+           WITH max(r.sort_key) AS latest
+           MATCH (i:Issue {state: 'closed'})<-[:TRACKED_BY]-(s:Signature)
+                 <-[:INSTANCE_OF]-(:Mismatch)<-[:FOUND]-(:Report)<-[:HAS_REPORT]-(r:Run {sort_key: latest})
+           OPTIONAL MATCH (p:PR)-[:CLOSES]->(i)
+           RETURN DISTINCT i.ref AS issue, i.title AS title, i.closed_at AS closed,
+                  s.id AS signature, s.mnemonic AS instr, r.id AS still_in,
+                  collect(DISTINCT p.ref) AS closed_by""",
+    ),
+    "issues": (
+        "Which issues drew the most commits, and which PRs closed them?",
+        """MATCH (i:Issue)<-[:REFERENCES]-(c:Commit)
+           OPTIONAL MATCH (p:PR)-[:CLOSES]->(i)
+           RETURN i.ref AS issue, i.state AS state, i.title AS title,
+                  count(DISTINCT c) AS commits, collect(DISTINCT p.number) AS closed_by
+           ORDER BY commits DESC, issue LIMIT 15""",
+    ),
     "hotspots": (
         "Which instructions break most, relative to how often they run?",
         """MATCH (i:Instruction)
