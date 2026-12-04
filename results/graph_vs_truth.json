@@ -1,0 +1,66 @@
+{
+ "questions": {
+  "regressions": {
+   "expected": 1,
+   "answered": 1,
+   "correct": 1,
+   "precision": 1.0,
+   "recall": 1.0,
+   "missed": [],
+   "extra": []
+  },
+  "fixed": {
+   "expected": 4,
+   "answered": 4,
+   "correct": 4,
+   "precision": 1.0,
+   "recall": 1.0,
+   "missed": [],
+   "extra": []
+  },
+  "untracked": {
+   "expected": 4,
+   "answered": 4,
+   "correct": 4,
+   "precision": 1.0,
+   "recall": 1.0,
+   "missed": [],
+   "extra": []
+  },
+  "unverified": {
+   "expected": 2,
+   "answered": 2,
+   "correct": 2,
+   "precision": 1.0,
+   "recall": 1.0,
+   "missed": [],
+   "extra": []
+  },
+  "returned": {
+   "expected": 1,
+   "answered": 3,
+   "correct": 1,
+   "precision": 0.333,
+   "recall": 1.0,
+   "missed": [],
+   "extra": [
+    "23fe01bec0d6",
+    "79b5b23b1372"
+   ]
+  }
+ },
+ "clustering": {
+  "mismatches": 312,
+  "faults": 11,
+  "signatures": 10,
+  "pair_precision": 0.868,
+  "pair_recall": 1.0,
+  "merged": [
+   "F01",
+   "F10"
+  ],
+  "blamed_on_wrong_instruction": [
+   "F07: injected on bne, reported on add"
+  ]
+ }
+}

@@ -1,0 +1,8255 @@
+{
+ "seed": 20261204,
+ "nights": 12,
+ "configs": 8,
+ "programs": [
+  "arith_branch",
+  "csr",
+  "loadstore",
+  "muldiv"
+ ],
+ "repo": "ava-campaign/core",
+ "faults": [
+  {
+   "id": "F01",
+   "program": "muldiv",
+   "injected_on": "mul",
+   "occurrence": 0,
+   "kind": "rd_val",
+   "probability": 0.9,
+   "nights": [
+    [
+     1,
+     12
+    ]
+   ],
+   "reported_as": [
+    "REGMISMATCH",
+    "rd_val",
+    "mul"
+   ],
+   "signature": "d31618c58a41",
+   "runs": [
+    "n01-muldiv-c0",
+    "n01-muldiv-c1",
+    "n01-muldiv-c2",
+    "n01-muldiv-c3",
+    "n01-muldiv-c4",
+    "n01-muldiv-c5",
+    "n01-muldiv-c6",
+    "n01-muldiv-c7",
+    "n02-muldiv-c0",
+    "n02-muldiv-c1",
+    "n02-muldiv-c2",
+    "n02-muldiv-c3",
+    "n02-muldiv-c4",
+    "n02-muldiv-c5",
+    "n02-muldiv-c6",
+    "n02-muldiv-c7",
+    "n03-muldiv-c0",
+    "n03-muldiv-c1",
+    "n03-muldiv-c2",
+    "n03-muldiv-c3",
+    "n03-muldiv-c6",
+    "n03-muldiv-c7",
+    "n04-muldiv-c0",
+    "n04-muldiv-c1",
+    "n04-muldiv-c2",
+    "n04-muldiv-c3",
+    "n04-muldiv-c4",
+    "n04-muldiv-c5",
+    "n04-muldiv-c6",
+    "n04-muldiv-c7",
+    "n05-muldiv-c0",
+    "n05-muldiv-c1",
+    "n05-muldiv-c2",
+    "n05-muldiv-c3",
+    "n05-muldiv-c4",
+    "n05-muldiv-c5",
+    "n05-muldiv-c6",
+    "n05-muldiv-c7",
+    "n06-muldiv-c0",
+    "n06-muldiv-c1",
+    "n06-muldiv-c2",
+    "n06-muldiv-c3",
+    "n06-muldiv-c5",
+    "n06-muldiv-c6",
+    "n06-muldiv-c7",
+    "n07-muldiv-c0",
+    "n07-muldiv-c1",
+    "n07-muldiv-c2",
+    "n07-muldiv-c3",
+    "n07-muldiv-c4",
+    "n07-muldiv-c5",
+    "n07-muldiv-c6",
+    "n07-muldiv-c7",
+    "n08-muldiv-c0",
+    "n08-muldiv-c1",
+    "n08-muldiv-c2",
+    "n08-muldiv-c3",
+    "n08-muldiv-c4",
+    "n08-muldiv-c5",
+    "n08-muldiv-c6",
+    "n08-muldiv-c7",
+    "n09-muldiv-c0",
+    "n09-muldiv-c1",
+    "n09-muldiv-c2",
+    "n09-muldiv-c3",
+    "n09-muldiv-c4",
+    "n09-muldiv-c5",
+    "n09-muldiv-c6",
+    "n09-muldiv-c7",
+    "n10-muldiv-c0",
+    "n10-muldiv-c1",
+    "n10-muldiv-c2",
+    "n10-muldiv-c3",
+    "n10-muldiv-c4",
+    "n10-muldiv-c5",
+    "n10-muldiv-c6",
+    "n10-muldiv-c7",
+    "n11-muldiv-c0",
+    "n11-muldiv-c2",
+    "n11-muldiv-c3",
+    "n11-muldiv-c4",
+    "n11-muldiv-c5",
+    "n11-muldiv-c6",
+    "n11-muldiv-c7",
+    "n12-muldiv-c0",
+    "n12-muldiv-c1",
+    "n12-muldiv-c2",
+    "n12-muldiv-c3",
+    "n12-muldiv-c4",
+    "n12-muldiv-c5",
+    "n12-muldiv-c6",
+    "n12-muldiv-c7"
+   ]
+  },
+  {
+   "id": "F02",
+   "program": "muldiv",
+   "injected_on": "mulh",
+   "occurrence": 0,
+   "kind": "rd_val",
+   "probability": 0.6,
+   "nights": [
+    [
+     2,
+     4
+    ],
+    [
+     10,
+     12
+    ]
+   ],
+   "reported_as": [
+    "REGMISMATCH",
+    "rd_val",
+    "mulh"
+   ],
+   "signature": "144eab4d956a",
+   "runs": [
+    "n02-muldiv-c1",
+    "n02-muldiv-c2",
+    "n02-muldiv-c5",
+    "n02-muldiv-c6",
+    "n02-muldiv-c7",
+    "n03-muldiv-c1",
+    "n03-muldiv-c3",
+    "n03-muldiv-c5",
+    "n03-muldiv-c6",
+    "n03-muldiv-c7",
+    "n04-muldiv-c0",
+    "n04-muldiv-c1",
+    "n04-muldiv-c2",
+    "n04-muldiv-c3",
+    "n04-muldiv-c4",
+    "n04-muldiv-c5",
+    "n04-muldiv-c7",
+    "n10-muldiv-c0",
+    "n10-muldiv-c3",
+    "n10-muldiv-c4",
+    "n10-muldiv-c5",
+    "n10-muldiv-c6",
+    "n11-muldiv-c0",
+    "n11-muldiv-c1",
+    "n11-muldiv-c2",
+    "n11-muldiv-c3",
+    "n11-muldiv-c5",
+    "n11-muldiv-c6",
+    "n11-muldiv-c7",
+    "n12-muldiv-c0",
+    "n12-muldiv-c1",
+    "n12-muldiv-c2",
+    "n12-muldiv-c6"
+   ]
+  },
+  {
+   "id": "F03",
+   "program": "muldiv",
+   "injected_on": "divu",
+   "occurrence": 0,
+   "kind": "rd_idx",
+   "probability": 0.5,
+   "nights": [
+    [
+     3,
+     7
+    ]
+   ],
+   "reported_as": [
+    "REGMISMATCH",
+    "rd",
+    "divu"
+   ],
+   "signature": "79b5b23b1372",
+   "runs": [
+    "n03-muldiv-c0",
+    "n03-muldiv-c1",
+    "n03-muldiv-c2",
+    "n03-muldiv-c4",
+    "n03-muldiv-c5",
+    "n03-muldiv-c6",
+    "n04-muldiv-c1",
+    "n04-muldiv-c4",
+    "n04-muldiv-c7",
+    "n06-muldiv-c0",
+    "n06-muldiv-c3",
+    "n06-muldiv-c5",
+    "n07-muldiv-c0",
+    "n07-muldiv-c3",
+    "n07-muldiv-c4"
+   ]
+  },
+  {
+   "id": "F04",
+   "program": "loadstore",
+   "injected_on": "lw",
+   "occurrence": 0,
+   "kind": "rd_val",
+   "probability": 0.7,
+   "nights": [
+    [
+     1,
+     8
+    ]
+   ],
+   "reported_as": [
+    "REGMISMATCH",
+    "rd_val",
+    "lw"
+   ],
+   "signature": "63f4f74da3be",
+   "runs": [
+    "n01-loadstore-c0",
+    "n01-loadstore-c1",
+    "n01-loadstore-c3",
+    "n01-loadstore-c5",
+    "n02-loadstore-c2",
+    "n02-loadstore-c4",
+    "n02-loadstore-c5",
+    "n02-loadstore-c6",
+    "n02-loadstore-c7",
+    "n03-loadstore-c0",
+    "n03-loadstore-c1",
+    "n03-loadstore-c2",
+    "n03-loadstore-c4",
+    "n03-loadstore-c5",
+    "n03-loadstore-c6",
+    "n03-loadstore-c7",
+    "n04-loadstore-c0",
+    "n04-loadstore-c1",
+    "n04-loadstore-c2",
+    "n04-loadstore-c3",
+    "n04-loadstore-c4",
+    "n04-loadstore-c5",
+    "n04-loadstore-c7",
+    "n05-loadstore-c0",
+    "n05-loadstore-c1",
+    "n05-loadstore-c2",
+    "n05-loadstore-c4",
+    "n05-loadstore-c6",
+    "n06-loadstore-c0",
+    "n06-loadstore-c1",
+    "n06-loadstore-c2",
+    "n06-loadstore-c5",
+    "n06-loadstore-c6",
+    "n06-loadstore-c7",
+    "n07-loadstore-c1",
+    "n07-loadstore-c2",
+    "n07-loadstore-c3",
+    "n07-loadstore-c4",
+    "n08-loadstore-c1",
+    "n08-loadstore-c2",
+    "n08-loadstore-c5"
+   ]
+  },
+  {
+   "id": "F05",
+   "program": "loadstore",
+   "injected_on": "sb",
+   "occurrence": 0,
+   "kind": "mem_val",
+   "probability": 0.4,
+   "nights": [
+    [
+     4,
+     12
+    ]
+   ],
+   "reported_as": [
+    "MEMMISMATCH",
+    "mem_val",
+    "sb"
+   ],
+   "signature": "5884e9f2a763",
+   "runs": [
+    "n04-loadstore-c1",
+    "n04-loadstore-c3",
+    "n04-loadstore-c7",
+    "n05-loadstore-c0",
+    "n05-loadstore-c1",
+    "n06-loadstore-c0",
+    "n06-loadstore-c4",
+    "n06-loadstore-c7",
+    "n07-loadstore-c1",
+    "n07-loadstore-c5",
+    "n07-loadstore-c7",
+    "n08-loadstore-c0",
+    "n08-loadstore-c2",
+    "n08-loadstore-c7",
+    "n09-loadstore-c0",
+    "n09-loadstore-c3",
+    "n09-loadstore-c5",
+    "n10-loadstore-c2",
+    "n10-loadstore-c3",
+    "n11-loadstore-c0",
+    "n11-loadstore-c1",
+    "n11-loadstore-c6",
+    "n11-loadstore-c7",
+    "n12-loadstore-c0",
+    "n12-loadstore-c5"
+   ]
+  },
+  {
+   "id": "F06",
+   "program": "loadstore",
+   "injected_on": "sh",
+   "occurrence": 0,
+   "kind": "mem_addr",
+   "probability": 0.3,
+   "nights": [
+    [
+     6,
+     9
+    ]
+   ],
+   "reported_as": [
+    "MEMMISMATCH",
+    "mem_addr",
+    "sh"
+   ],
+   "signature": "525cfaedec9a",
+   "runs": [
+    "n06-loadstore-c2",
+    "n06-loadstore-c6",
+    "n07-loadstore-c1",
+    "n07-loadstore-c3",
+    "n07-loadstore-c6",
+    "n08-loadstore-c2",
+    "n09-loadstore-c4"
+   ]
+  },
+  {
+   "id": "F07",
+   "program": "arith_branch",
+   "injected_on": "bne",
+   "occurrence": 0,
+   "kind": "pc_after",
+   "probability": 0.5,
+   "nights": [
+    [
+     2,
+     12
+    ]
+   ],
+   "reported_as": [
+    "PCMISMATCH",
+    "pc",
+    "add"
+   ],
+   "signature": "e9baf8d22d71",
+   "runs": [
+    "n02-arith_branch-c2",
+    "n02-arith_branch-c4",
+    "n02-arith_branch-c5",
+    "n02-arith_branch-c6",
+    "n03-arith_branch-c1",
+    "n03-arith_branch-c7",
+    "n04-arith_branch-c0",
+    "n04-arith_branch-c1",
+    "n04-arith_branch-c2",
+    "n04-arith_branch-c4",
+    "n04-arith_branch-c6",
+    "n05-arith_branch-c0",
+    "n05-arith_branch-c1",
+    "n05-arith_branch-c6",
+    "n06-arith_branch-c1",
+    "n06-arith_branch-c3",
+    "n07-arith_branch-c6",
+    "n07-arith_branch-c7",
+    "n08-arith_branch-c4",
+    "n08-arith_branch-c6",
+    "n08-arith_branch-c7",
+    "n09-arith_branch-c3",
+    "n09-arith_branch-c5",
+    "n09-arith_branch-c7",
+    "n10-arith_branch-c1",
+    "n10-arith_branch-c3",
+    "n10-arith_branch-c5",
+    "n10-arith_branch-c7",
+    "n11-arith_branch-c0",
+    "n11-arith_branch-c2",
+    "n11-arith_branch-c3",
+    "n11-arith_branch-c4",
+    "n11-arith_branch-c6",
+    "n11-arith_branch-c7",
+    "n12-arith_branch-c2",
+    "n12-arith_branch-c3",
+    "n12-arith_branch-c6"
+   ]
+  },
+  {
+   "id": "F08",
+   "program": "arith_branch",
+   "injected_on": "sra",
+   "occurrence": 0,
+   "kind": "rd_val",
+   "probability": 0.8,
+   "nights": [
+    [
+     12,
+     12
+    ]
+   ],
+   "reported_as": [
+    "REGMISMATCH",
+    "rd_val",
+    "sra"
+   ],
+   "signature": "865851cdf3b3",
+   "runs": [
+    "n12-arith_branch-c1",
+    "n12-arith_branch-c2",
+    "n12-arith_branch-c4",
+    "n12-arith_branch-c5",
+    "n12-arith_branch-c6"
+   ]
+  },
+  {
+   "id": "F09",
+   "program": "csr",
+   "injected_on": "csrrs",
+   "occurrence": 0,
+   "kind": "rd_val",
+   "probability": 0.5,
+   "nights": [
+    [
+     5,
+     11
+    ]
+   ],
+   "reported_as": [
+    "REGMISMATCH",
+    "rd_val",
+    "csrrs"
+   ],
+   "signature": "272387e9591b",
+   "runs": [
+    "n05-csr-c3",
+    "n05-csr-c7",
+    "n06-csr-c1",
+    "n06-csr-c2",
+    "n06-csr-c7",
+    "n07-csr-c0",
+    "n07-csr-c3",
+    "n07-csr-c7",
+    "n08-csr-c2",
+    "n08-csr-c4",
+    "n08-csr-c5",
+    "n08-csr-c7",
+    "n09-csr-c2",
+    "n09-csr-c4",
+    "n09-csr-c6",
+    "n10-csr-c2",
+    "n10-csr-c4",
+    "n10-csr-c6",
+    "n10-csr-c7",
+    "n11-csr-c2",
+    "n11-csr-c3",
+    "n11-csr-c6"
+   ]
+  },
+  {
+   "id": "F10",
+   "program": "muldiv",
+   "injected_on": "mul",
+   "occurrence": 1,
+   "kind": "rd_val",
+   "probability": 0.3,
+   "nights": [
+    [
+     7,
+     12
+    ]
+   ],
+   "reported_as": [
+    "REGMISMATCH",
+    "rd_val",
+    "mul"
+   ],
+   "signature": "d31618c58a41",
+   "runs": [
+    "n07-muldiv-c1",
+    "n08-muldiv-c1",
+    "n08-muldiv-c7",
+    "n09-muldiv-c2",
+    "n09-muldiv-c6",
+    "n10-muldiv-c0",
+    "n10-muldiv-c3",
+    "n10-muldiv-c5",
+    "n10-muldiv-c7",
+    "n11-muldiv-c0",
+    "n12-muldiv-c0",
+    "n12-muldiv-c1"
+   ]
+  },
+  {
+   "id": "F11",
+   "program": "arith_branch",
+   "injected_on": "addi",
+   "occurrence": 3,
+   "kind": "rd_val",
+   "probability": 0.05,
+   "nights": [
+    [
+     1,
+     12
+    ]
+   ],
+   "reported_as": [
+    "REGMISMATCH",
+    "rd_val",
+    "addi"
+   ],
+   "signature": "23fe01bec0d6",
+   "runs": [
+    "n01-arith_branch-c4",
+    "n02-arith_branch-c6",
+    "n03-arith_branch-c5",
+    "n03-arith_branch-c7",
+    "n04-arith_branch-c5",
+    "n04-arith_branch-c6",
+    "n10-arith_branch-c4",
+    "n12-arith_branch-c1"
+   ]
+  }
+ ],
+ "issues": [
+  {
+   "ref": "ava-campaign/core#1",
+   "fault": "F01",
+   "signature": "d31618c58a41",
+   "state": "open",
+   "closed_night": null
+  },
+  {
+   "ref": "ava-campaign/core#2",
+   "fault": "F03",
+   "signature": "79b5b23b1372",
+   "state": "closed",
+   "closed_night": 8
+  },
+  {
+   "ref": "ava-campaign/core#3",
+   "fault": "F04",
+   "signature": "63f4f74da3be",
+   "state": "closed",
+   "closed_night": 9
+  },
+  {
+   "ref": "ava-campaign/core#4",
+   "fault": "F05",
+   "signature": "5884e9f2a763",
+   "state": "closed",
+   "closed_night": 8
+  },
+  {
+   "ref": "ava-campaign/core#5",
+   "fault": "F07",
+   "signature": "e9baf8d22d71",
+   "state": "open",
+   "closed_night": null
+  },
+  {
+   "ref": "ava-campaign/core#6",
+   "fault": "F02",
+   "signature": "144eab4d956a",
+   "state": "closed",
+   "closed_night": 5
+  }
+ ],
+ "runs": [
+  {
+   "run": "n01-arith_branch-c0",
+   "dir": "runs/night-01/arith_branch-c0",
+   "night": 1,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n01-arith_branch-c1",
+   "dir": "runs/night-01/arith_branch-c1",
+   "night": 1,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n01-arith_branch-c2",
+   "dir": "runs/night-01/arith_branch-c2",
+   "night": 1,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n01-arith_branch-c3",
+   "dir": "runs/night-01/arith_branch-c3",
+   "night": 1,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n01-arith_branch-c4",
+   "dir": "runs/night-01/arith_branch-c4",
+   "night": 1,
+   "program": "arith_branch",
+   "fired": [
+    {
+     "fault": "F11",
+     "seq": 21
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "addi",
+     "step": 21,
+     "fault": "F11"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n01-arith_branch-c5",
+   "dir": "runs/night-01/arith_branch-c5",
+   "night": 1,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n01-arith_branch-c6",
+   "dir": "runs/night-01/arith_branch-c6",
+   "night": 1,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n01-arith_branch-c7",
+   "dir": "runs/night-01/arith_branch-c7",
+   "night": 1,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n01-csr-c0",
+   "dir": "runs/night-01/csr-c0",
+   "night": 1,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n01-csr-c1",
+   "dir": "runs/night-01/csr-c1",
+   "night": 1,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n01-csr-c2",
+   "dir": "runs/night-01/csr-c2",
+   "night": 1,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n01-csr-c3",
+   "dir": "runs/night-01/csr-c3",
+   "night": 1,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n01-csr-c4",
+   "dir": "runs/night-01/csr-c4",
+   "night": 1,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n01-csr-c5",
+   "dir": "runs/night-01/csr-c5",
+   "night": 1,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n01-csr-c6",
+   "dir": "runs/night-01/csr-c6",
+   "night": 1,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n01-csr-c7",
+   "dir": "runs/night-01/csr-c7",
+   "night": 1,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n01-loadstore-c0",
+   "dir": "runs/night-01/loadstore-c0",
+   "night": 1,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F04",
+     "seq": 17
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "lw",
+     "step": 17,
+     "fault": "F04"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n01-loadstore-c1",
+   "dir": "runs/night-01/loadstore-c1",
+   "night": 1,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F04",
+     "seq": 17
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "lw",
+     "step": 17,
+     "fault": "F04"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n01-loadstore-c2",
+   "dir": "runs/night-01/loadstore-c2",
+   "night": 1,
+   "program": "loadstore",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n01-loadstore-c3",
+   "dir": "runs/night-01/loadstore-c3",
+   "night": 1,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F04",
+     "seq": 17
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "lw",
+     "step": 17,
+     "fault": "F04"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n01-loadstore-c4",
+   "dir": "runs/night-01/loadstore-c4",
+   "night": 1,
+   "program": "loadstore",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n01-loadstore-c5",
+   "dir": "runs/night-01/loadstore-c5",
+   "night": 1,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F04",
+     "seq": 17
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "lw",
+     "step": 17,
+     "fault": "F04"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n01-loadstore-c6",
+   "dir": "runs/night-01/loadstore-c6",
+   "night": 1,
+   "program": "loadstore",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n01-loadstore-c7",
+   "dir": "runs/night-01/loadstore-c7",
+   "night": 1,
+   "program": "loadstore",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n01-muldiv-c0",
+   "dir": "runs/night-01/muldiv-c0",
+   "night": 1,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n01-muldiv-c1",
+   "dir": "runs/night-01/muldiv-c1",
+   "night": 1,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n01-muldiv-c2",
+   "dir": "runs/night-01/muldiv-c2",
+   "night": 1,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n01-muldiv-c3",
+   "dir": "runs/night-01/muldiv-c3",
+   "night": 1,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n01-muldiv-c4",
+   "dir": "runs/night-01/muldiv-c4",
+   "night": 1,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n01-muldiv-c5",
+   "dir": "runs/night-01/muldiv-c5",
+   "night": 1,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n01-muldiv-c6",
+   "dir": "runs/night-01/muldiv-c6",
+   "night": 1,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n01-muldiv-c7",
+   "dir": "runs/night-01/muldiv-c7",
+   "night": 1,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n02-arith_branch-c0",
+   "dir": "runs/night-02/arith_branch-c0",
+   "night": 2,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n02-arith_branch-c1",
+   "dir": "runs/night-02/arith_branch-c1",
+   "night": 2,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n02-arith_branch-c2",
+   "dir": "runs/night-02/arith_branch-c2",
+   "night": 2,
+   "program": "arith_branch",
+   "fired": [
+    {
+     "fault": "F07",
+     "seq": 25
+    }
+   ],
+   "reported": [
+    {
+     "type": "PCMISMATCH",
+     "field": "pc",
+     "mnemonic": "add",
+     "step": 25,
+     "fault": "F07"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n02-arith_branch-c3",
+   "dir": "runs/night-02/arith_branch-c3",
+   "night": 2,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n02-arith_branch-c4",
+   "dir": "runs/night-02/arith_branch-c4",
+   "night": 2,
+   "program": "arith_branch",
+   "fired": [
+    {
+     "fault": "F07",
+     "seq": 25
+    }
+   ],
+   "reported": [
+    {
+     "type": "PCMISMATCH",
+     "field": "pc",
+     "mnemonic": "add",
+     "step": 25,
+     "fault": "F07"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n02-arith_branch-c5",
+   "dir": "runs/night-02/arith_branch-c5",
+   "night": 2,
+   "program": "arith_branch",
+   "fired": [
+    {
+     "fault": "F07",
+     "seq": 25
+    }
+   ],
+   "reported": [
+    {
+     "type": "PCMISMATCH",
+     "field": "pc",
+     "mnemonic": "add",
+     "step": 25,
+     "fault": "F07"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n02-arith_branch-c6",
+   "dir": "runs/night-02/arith_branch-c6",
+   "night": 2,
+   "program": "arith_branch",
+   "fired": [
+    {
+     "fault": "F07",
+     "seq": 25
+    },
+    {
+     "fault": "F11",
+     "seq": 21
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "addi",
+     "step": 21,
+     "fault": "F11"
+    },
+    {
+     "type": "PCMISMATCH",
+     "field": "pc",
+     "mnemonic": "add",
+     "step": 25,
+     "fault": "F07"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n02-arith_branch-c7",
+   "dir": "runs/night-02/arith_branch-c7",
+   "night": 2,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n02-csr-c0",
+   "dir": "runs/night-02/csr-c0",
+   "night": 2,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n02-csr-c1",
+   "dir": "runs/night-02/csr-c1",
+   "night": 2,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n02-csr-c2",
+   "dir": "runs/night-02/csr-c2",
+   "night": 2,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n02-csr-c3",
+   "dir": "runs/night-02/csr-c3",
+   "night": 2,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n02-csr-c4",
+   "dir": "runs/night-02/csr-c4",
+   "night": 2,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n02-csr-c5",
+   "dir": "runs/night-02/csr-c5",
+   "night": 2,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n02-csr-c6",
+   "dir": "runs/night-02/csr-c6",
+   "night": 2,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n02-csr-c7",
+   "dir": "runs/night-02/csr-c7",
+   "night": 2,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n02-loadstore-c0",
+   "dir": "runs/night-02/loadstore-c0",
+   "night": 2,
+   "program": "loadstore",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n02-loadstore-c1",
+   "dir": "runs/night-02/loadstore-c1",
+   "night": 2,
+   "program": "loadstore",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n02-loadstore-c2",
+   "dir": "runs/night-02/loadstore-c2",
+   "night": 2,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F04",
+     "seq": 17
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "lw",
+     "step": 17,
+     "fault": "F04"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n02-loadstore-c3",
+   "dir": "runs/night-02/loadstore-c3",
+   "night": 2,
+   "program": "loadstore",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n02-loadstore-c4",
+   "dir": "runs/night-02/loadstore-c4",
+   "night": 2,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F04",
+     "seq": 17
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "lw",
+     "step": 17,
+     "fault": "F04"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n02-loadstore-c5",
+   "dir": "runs/night-02/loadstore-c5",
+   "night": 2,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F04",
+     "seq": 17
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "lw",
+     "step": 17,
+     "fault": "F04"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n02-loadstore-c6",
+   "dir": "runs/night-02/loadstore-c6",
+   "night": 2,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F04",
+     "seq": 17
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "lw",
+     "step": 17,
+     "fault": "F04"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n02-loadstore-c7",
+   "dir": "runs/night-02/loadstore-c7",
+   "night": 2,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F04",
+     "seq": 17
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "lw",
+     "step": 17,
+     "fault": "F04"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n02-muldiv-c0",
+   "dir": "runs/night-02/muldiv-c0",
+   "night": 2,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n02-muldiv-c1",
+   "dir": "runs/night-02/muldiv-c1",
+   "night": 2,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    },
+    {
+     "fault": "F02",
+     "seq": 6
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mulh",
+     "step": 6,
+     "fault": "F02"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n02-muldiv-c2",
+   "dir": "runs/night-02/muldiv-c2",
+   "night": 2,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    },
+    {
+     "fault": "F02",
+     "seq": 6
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mulh",
+     "step": 6,
+     "fault": "F02"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n02-muldiv-c3",
+   "dir": "runs/night-02/muldiv-c3",
+   "night": 2,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n02-muldiv-c4",
+   "dir": "runs/night-02/muldiv-c4",
+   "night": 2,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n02-muldiv-c5",
+   "dir": "runs/night-02/muldiv-c5",
+   "night": 2,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    },
+    {
+     "fault": "F02",
+     "seq": 6
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mulh",
+     "step": 6,
+     "fault": "F02"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n02-muldiv-c6",
+   "dir": "runs/night-02/muldiv-c6",
+   "night": 2,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    },
+    {
+     "fault": "F02",
+     "seq": 6
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mulh",
+     "step": 6,
+     "fault": "F02"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n02-muldiv-c7",
+   "dir": "runs/night-02/muldiv-c7",
+   "night": 2,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    },
+    {
+     "fault": "F02",
+     "seq": 6
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mulh",
+     "step": 6,
+     "fault": "F02"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n03-arith_branch-c0",
+   "dir": "runs/night-03/arith_branch-c0",
+   "night": 3,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n03-arith_branch-c1",
+   "dir": "runs/night-03/arith_branch-c1",
+   "night": 3,
+   "program": "arith_branch",
+   "fired": [
+    {
+     "fault": "F07",
+     "seq": 25
+    }
+   ],
+   "reported": [
+    {
+     "type": "PCMISMATCH",
+     "field": "pc",
+     "mnemonic": "add",
+     "step": 25,
+     "fault": "F07"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n03-arith_branch-c2",
+   "dir": "runs/night-03/arith_branch-c2",
+   "night": 3,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n03-arith_branch-c3",
+   "dir": "runs/night-03/arith_branch-c3",
+   "night": 3,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n03-arith_branch-c4",
+   "dir": "runs/night-03/arith_branch-c4",
+   "night": 3,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n03-arith_branch-c5",
+   "dir": "runs/night-03/arith_branch-c5",
+   "night": 3,
+   "program": "arith_branch",
+   "fired": [
+    {
+     "fault": "F11",
+     "seq": 21
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "addi",
+     "step": 21,
+     "fault": "F11"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n03-arith_branch-c6",
+   "dir": "runs/night-03/arith_branch-c6",
+   "night": 3,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n03-arith_branch-c7",
+   "dir": "runs/night-03/arith_branch-c7",
+   "night": 3,
+   "program": "arith_branch",
+   "fired": [
+    {
+     "fault": "F07",
+     "seq": 25
+    },
+    {
+     "fault": "F11",
+     "seq": 21
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "addi",
+     "step": 21,
+     "fault": "F11"
+    },
+    {
+     "type": "PCMISMATCH",
+     "field": "pc",
+     "mnemonic": "add",
+     "step": 25,
+     "fault": "F07"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n03-csr-c0",
+   "dir": "runs/night-03/csr-c0",
+   "night": 3,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n03-csr-c1",
+   "dir": "runs/night-03/csr-c1",
+   "night": 3,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n03-csr-c2",
+   "dir": "runs/night-03/csr-c2",
+   "night": 3,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n03-csr-c3",
+   "dir": "runs/night-03/csr-c3",
+   "night": 3,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n03-csr-c4",
+   "dir": "runs/night-03/csr-c4",
+   "night": 3,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n03-csr-c5",
+   "dir": "runs/night-03/csr-c5",
+   "night": 3,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n03-csr-c6",
+   "dir": "runs/night-03/csr-c6",
+   "night": 3,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n03-csr-c7",
+   "dir": "runs/night-03/csr-c7",
+   "night": 3,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n03-loadstore-c0",
+   "dir": "runs/night-03/loadstore-c0",
+   "night": 3,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F04",
+     "seq": 17
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "lw",
+     "step": 17,
+     "fault": "F04"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n03-loadstore-c1",
+   "dir": "runs/night-03/loadstore-c1",
+   "night": 3,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F04",
+     "seq": 17
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "lw",
+     "step": 17,
+     "fault": "F04"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n03-loadstore-c2",
+   "dir": "runs/night-03/loadstore-c2",
+   "night": 3,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F04",
+     "seq": 17
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "lw",
+     "step": 17,
+     "fault": "F04"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n03-loadstore-c3",
+   "dir": "runs/night-03/loadstore-c3",
+   "night": 3,
+   "program": "loadstore",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n03-loadstore-c4",
+   "dir": "runs/night-03/loadstore-c4",
+   "night": 3,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F04",
+     "seq": 17
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "lw",
+     "step": 17,
+     "fault": "F04"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n03-loadstore-c5",
+   "dir": "runs/night-03/loadstore-c5",
+   "night": 3,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F04",
+     "seq": 17
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "lw",
+     "step": 17,
+     "fault": "F04"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n03-loadstore-c6",
+   "dir": "runs/night-03/loadstore-c6",
+   "night": 3,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F04",
+     "seq": 17
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "lw",
+     "step": 17,
+     "fault": "F04"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n03-loadstore-c7",
+   "dir": "runs/night-03/loadstore-c7",
+   "night": 3,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F04",
+     "seq": 17
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "lw",
+     "step": 17,
+     "fault": "F04"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n03-muldiv-c0",
+   "dir": "runs/night-03/muldiv-c0",
+   "night": 3,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    },
+    {
+     "fault": "F03",
+     "seq": 10
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd",
+     "mnemonic": "divu",
+     "step": 10,
+     "fault": "F03"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd",
+     "mnemonic": "divu",
+     "step": 10,
+     "fault": "F03"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n03-muldiv-c1",
+   "dir": "runs/night-03/muldiv-c1",
+   "night": 3,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    },
+    {
+     "fault": "F02",
+     "seq": 6
+    },
+    {
+     "fault": "F03",
+     "seq": 10
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mulh",
+     "step": 6,
+     "fault": "F02"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd",
+     "mnemonic": "divu",
+     "step": 10,
+     "fault": "F03"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd",
+     "mnemonic": "divu",
+     "step": 10,
+     "fault": "F03"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n03-muldiv-c2",
+   "dir": "runs/night-03/muldiv-c2",
+   "night": 3,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    },
+    {
+     "fault": "F03",
+     "seq": 10
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd",
+     "mnemonic": "divu",
+     "step": 10,
+     "fault": "F03"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd",
+     "mnemonic": "divu",
+     "step": 10,
+     "fault": "F03"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n03-muldiv-c3",
+   "dir": "runs/night-03/muldiv-c3",
+   "night": 3,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    },
+    {
+     "fault": "F02",
+     "seq": 6
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mulh",
+     "step": 6,
+     "fault": "F02"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n03-muldiv-c4",
+   "dir": "runs/night-03/muldiv-c4",
+   "night": 3,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F03",
+     "seq": 10
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd",
+     "mnemonic": "divu",
+     "step": 10,
+     "fault": "F03"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd",
+     "mnemonic": "divu",
+     "step": 10,
+     "fault": "F03"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n03-muldiv-c5",
+   "dir": "runs/night-03/muldiv-c5",
+   "night": 3,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F02",
+     "seq": 6
+    },
+    {
+     "fault": "F03",
+     "seq": 10
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mulh",
+     "step": 6,
+     "fault": "F02"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd",
+     "mnemonic": "divu",
+     "step": 10,
+     "fault": "F03"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd",
+     "mnemonic": "divu",
+     "step": 10,
+     "fault": "F03"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n03-muldiv-c6",
+   "dir": "runs/night-03/muldiv-c6",
+   "night": 3,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    },
+    {
+     "fault": "F02",
+     "seq": 6
+    },
+    {
+     "fault": "F03",
+     "seq": 10
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mulh",
+     "step": 6,
+     "fault": "F02"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd",
+     "mnemonic": "divu",
+     "step": 10,
+     "fault": "F03"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd",
+     "mnemonic": "divu",
+     "step": 10,
+     "fault": "F03"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n03-muldiv-c7",
+   "dir": "runs/night-03/muldiv-c7",
+   "night": 3,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    },
+    {
+     "fault": "F02",
+     "seq": 6
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mulh",
+     "step": 6,
+     "fault": "F02"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n04-arith_branch-c0",
+   "dir": "runs/night-04/arith_branch-c0",
+   "night": 4,
+   "program": "arith_branch",
+   "fired": [
+    {
+     "fault": "F07",
+     "seq": 25
+    }
+   ],
+   "reported": [
+    {
+     "type": "PCMISMATCH",
+     "field": "pc",
+     "mnemonic": "add",
+     "step": 25,
+     "fault": "F07"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n04-arith_branch-c1",
+   "dir": "runs/night-04/arith_branch-c1",
+   "night": 4,
+   "program": "arith_branch",
+   "fired": [
+    {
+     "fault": "F07",
+     "seq": 25
+    }
+   ],
+   "reported": [
+    {
+     "type": "PCMISMATCH",
+     "field": "pc",
+     "mnemonic": "add",
+     "step": 25,
+     "fault": "F07"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n04-arith_branch-c2",
+   "dir": "runs/night-04/arith_branch-c2",
+   "night": 4,
+   "program": "arith_branch",
+   "fired": [
+    {
+     "fault": "F07",
+     "seq": 25
+    }
+   ],
+   "reported": [
+    {
+     "type": "PCMISMATCH",
+     "field": "pc",
+     "mnemonic": "add",
+     "step": 25,
+     "fault": "F07"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n04-arith_branch-c3",
+   "dir": "runs/night-04/arith_branch-c3",
+   "night": 4,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n04-arith_branch-c4",
+   "dir": "runs/night-04/arith_branch-c4",
+   "night": 4,
+   "program": "arith_branch",
+   "fired": [
+    {
+     "fault": "F07",
+     "seq": 25
+    }
+   ],
+   "reported": [
+    {
+     "type": "PCMISMATCH",
+     "field": "pc",
+     "mnemonic": "add",
+     "step": 25,
+     "fault": "F07"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n04-arith_branch-c5",
+   "dir": "runs/night-04/arith_branch-c5",
+   "night": 4,
+   "program": "arith_branch",
+   "fired": [
+    {
+     "fault": "F11",
+     "seq": 21
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "addi",
+     "step": 21,
+     "fault": "F11"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n04-arith_branch-c6",
+   "dir": "runs/night-04/arith_branch-c6",
+   "night": 4,
+   "program": "arith_branch",
+   "fired": [
+    {
+     "fault": "F07",
+     "seq": 25
+    },
+    {
+     "fault": "F11",
+     "seq": 21
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "addi",
+     "step": 21,
+     "fault": "F11"
+    },
+    {
+     "type": "PCMISMATCH",
+     "field": "pc",
+     "mnemonic": "add",
+     "step": 25,
+     "fault": "F07"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n04-arith_branch-c7",
+   "dir": "runs/night-04/arith_branch-c7",
+   "night": 4,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n04-csr-c0",
+   "dir": "runs/night-04/csr-c0",
+   "night": 4,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n04-csr-c1",
+   "dir": "runs/night-04/csr-c1",
+   "night": 4,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n04-csr-c2",
+   "dir": "runs/night-04/csr-c2",
+   "night": 4,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n04-csr-c3",
+   "dir": "runs/night-04/csr-c3",
+   "night": 4,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n04-csr-c4",
+   "dir": "runs/night-04/csr-c4",
+   "night": 4,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n04-csr-c5",
+   "dir": "runs/night-04/csr-c5",
+   "night": 4,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n04-csr-c6",
+   "dir": "runs/night-04/csr-c6",
+   "night": 4,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n04-csr-c7",
+   "dir": "runs/night-04/csr-c7",
+   "night": 4,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n04-loadstore-c0",
+   "dir": "runs/night-04/loadstore-c0",
+   "night": 4,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F04",
+     "seq": 17
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "lw",
+     "step": 17,
+     "fault": "F04"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n04-loadstore-c1",
+   "dir": "runs/night-04/loadstore-c1",
+   "night": 4,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F04",
+     "seq": 17
+    },
+    {
+     "fault": "F05",
+     "seq": 10
+    }
+   ],
+   "reported": [
+    {
+     "type": "MEMMISMATCH",
+     "field": "mem_val",
+     "mnemonic": "sb",
+     "step": 10,
+     "fault": "F05"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "lw",
+     "step": 17,
+     "fault": "F04"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n04-loadstore-c2",
+   "dir": "runs/night-04/loadstore-c2",
+   "night": 4,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F04",
+     "seq": 17
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "lw",
+     "step": 17,
+     "fault": "F04"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n04-loadstore-c3",
+   "dir": "runs/night-04/loadstore-c3",
+   "night": 4,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F04",
+     "seq": 17
+    },
+    {
+     "fault": "F05",
+     "seq": 10
+    }
+   ],
+   "reported": [
+    {
+     "type": "MEMMISMATCH",
+     "field": "mem_val",
+     "mnemonic": "sb",
+     "step": 10,
+     "fault": "F05"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "lw",
+     "step": 17,
+     "fault": "F04"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n04-loadstore-c4",
+   "dir": "runs/night-04/loadstore-c4",
+   "night": 4,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F04",
+     "seq": 17
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "lw",
+     "step": 17,
+     "fault": "F04"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n04-loadstore-c5",
+   "dir": "runs/night-04/loadstore-c5",
+   "night": 4,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F04",
+     "seq": 17
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "lw",
+     "step": 17,
+     "fault": "F04"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n04-loadstore-c6",
+   "dir": "runs/night-04/loadstore-c6",
+   "night": 4,
+   "program": "loadstore",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n04-loadstore-c7",
+   "dir": "runs/night-04/loadstore-c7",
+   "night": 4,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F04",
+     "seq": 17
+    },
+    {
+     "fault": "F05",
+     "seq": 10
+    }
+   ],
+   "reported": [
+    {
+     "type": "MEMMISMATCH",
+     "field": "mem_val",
+     "mnemonic": "sb",
+     "step": 10,
+     "fault": "F05"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "lw",
+     "step": 17,
+     "fault": "F04"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n04-muldiv-c0",
+   "dir": "runs/night-04/muldiv-c0",
+   "night": 4,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    },
+    {
+     "fault": "F02",
+     "seq": 6
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mulh",
+     "step": 6,
+     "fault": "F02"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n04-muldiv-c1",
+   "dir": "runs/night-04/muldiv-c1",
+   "night": 4,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    },
+    {
+     "fault": "F02",
+     "seq": 6
+    },
+    {
+     "fault": "F03",
+     "seq": 10
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mulh",
+     "step": 6,
+     "fault": "F02"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd",
+     "mnemonic": "divu",
+     "step": 10,
+     "fault": "F03"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd",
+     "mnemonic": "divu",
+     "step": 10,
+     "fault": "F03"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n04-muldiv-c2",
+   "dir": "runs/night-04/muldiv-c2",
+   "night": 4,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    },
+    {
+     "fault": "F02",
+     "seq": 6
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mulh",
+     "step": 6,
+     "fault": "F02"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n04-muldiv-c3",
+   "dir": "runs/night-04/muldiv-c3",
+   "night": 4,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    },
+    {
+     "fault": "F02",
+     "seq": 6
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mulh",
+     "step": 6,
+     "fault": "F02"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n04-muldiv-c4",
+   "dir": "runs/night-04/muldiv-c4",
+   "night": 4,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    },
+    {
+     "fault": "F02",
+     "seq": 6
+    },
+    {
+     "fault": "F03",
+     "seq": 10
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mulh",
+     "step": 6,
+     "fault": "F02"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd",
+     "mnemonic": "divu",
+     "step": 10,
+     "fault": "F03"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd",
+     "mnemonic": "divu",
+     "step": 10,
+     "fault": "F03"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n04-muldiv-c5",
+   "dir": "runs/night-04/muldiv-c5",
+   "night": 4,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    },
+    {
+     "fault": "F02",
+     "seq": 6
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mulh",
+     "step": 6,
+     "fault": "F02"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n04-muldiv-c6",
+   "dir": "runs/night-04/muldiv-c6",
+   "night": 4,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n04-muldiv-c7",
+   "dir": "runs/night-04/muldiv-c7",
+   "night": 4,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    },
+    {
+     "fault": "F02",
+     "seq": 6
+    },
+    {
+     "fault": "F03",
+     "seq": 10
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mulh",
+     "step": 6,
+     "fault": "F02"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd",
+     "mnemonic": "divu",
+     "step": 10,
+     "fault": "F03"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd",
+     "mnemonic": "divu",
+     "step": 10,
+     "fault": "F03"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n05-arith_branch-c0",
+   "dir": "runs/night-05/arith_branch-c0",
+   "night": 5,
+   "program": "arith_branch",
+   "fired": [
+    {
+     "fault": "F07",
+     "seq": 25
+    }
+   ],
+   "reported": [
+    {
+     "type": "PCMISMATCH",
+     "field": "pc",
+     "mnemonic": "add",
+     "step": 25,
+     "fault": "F07"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n05-arith_branch-c1",
+   "dir": "runs/night-05/arith_branch-c1",
+   "night": 5,
+   "program": "arith_branch",
+   "fired": [
+    {
+     "fault": "F07",
+     "seq": 25
+    }
+   ],
+   "reported": [
+    {
+     "type": "PCMISMATCH",
+     "field": "pc",
+     "mnemonic": "add",
+     "step": 25,
+     "fault": "F07"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n05-arith_branch-c2",
+   "dir": "runs/night-05/arith_branch-c2",
+   "night": 5,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n05-arith_branch-c3",
+   "dir": "runs/night-05/arith_branch-c3",
+   "night": 5,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n05-arith_branch-c4",
+   "dir": "runs/night-05/arith_branch-c4",
+   "night": 5,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n05-arith_branch-c5",
+   "dir": "runs/night-05/arith_branch-c5",
+   "night": 5,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n05-arith_branch-c6",
+   "dir": "runs/night-05/arith_branch-c6",
+   "night": 5,
+   "program": "arith_branch",
+   "fired": [
+    {
+     "fault": "F07",
+     "seq": 25
+    }
+   ],
+   "reported": [
+    {
+     "type": "PCMISMATCH",
+     "field": "pc",
+     "mnemonic": "add",
+     "step": 25,
+     "fault": "F07"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n05-arith_branch-c7",
+   "dir": "runs/night-05/arith_branch-c7",
+   "night": 5,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n05-csr-c0",
+   "dir": "runs/night-05/csr-c0",
+   "night": 5,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n05-csr-c1",
+   "dir": "runs/night-05/csr-c1",
+   "night": 5,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n05-csr-c2",
+   "dir": "runs/night-05/csr-c2",
+   "night": 5,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n05-csr-c3",
+   "dir": "runs/night-05/csr-c3",
+   "night": 5,
+   "program": "csr",
+   "fired": [
+    {
+     "fault": "F09",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "csrrs",
+     "step": 5,
+     "fault": "F09"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n05-csr-c4",
+   "dir": "runs/night-05/csr-c4",
+   "night": 5,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n05-csr-c5",
+   "dir": "runs/night-05/csr-c5",
+   "night": 5,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n05-csr-c6",
+   "dir": "runs/night-05/csr-c6",
+   "night": 5,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n05-csr-c7",
+   "dir": "runs/night-05/csr-c7",
+   "night": 5,
+   "program": "csr",
+   "fired": [
+    {
+     "fault": "F09",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "csrrs",
+     "step": 5,
+     "fault": "F09"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n05-loadstore-c0",
+   "dir": "runs/night-05/loadstore-c0",
+   "night": 5,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F04",
+     "seq": 17
+    },
+    {
+     "fault": "F05",
+     "seq": 10
+    }
+   ],
+   "reported": [
+    {
+     "type": "MEMMISMATCH",
+     "field": "mem_val",
+     "mnemonic": "sb",
+     "step": 10,
+     "fault": "F05"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "lw",
+     "step": 17,
+     "fault": "F04"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n05-loadstore-c1",
+   "dir": "runs/night-05/loadstore-c1",
+   "night": 5,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F04",
+     "seq": 17
+    },
+    {
+     "fault": "F05",
+     "seq": 10
+    }
+   ],
+   "reported": [
+    {
+     "type": "MEMMISMATCH",
+     "field": "mem_val",
+     "mnemonic": "sb",
+     "step": 10,
+     "fault": "F05"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "lw",
+     "step": 17,
+     "fault": "F04"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n05-loadstore-c2",
+   "dir": "runs/night-05/loadstore-c2",
+   "night": 5,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F04",
+     "seq": 17
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "lw",
+     "step": 17,
+     "fault": "F04"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n05-loadstore-c3",
+   "dir": "runs/night-05/loadstore-c3",
+   "night": 5,
+   "program": "loadstore",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n05-loadstore-c4",
+   "dir": "runs/night-05/loadstore-c4",
+   "night": 5,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F04",
+     "seq": 17
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "lw",
+     "step": 17,
+     "fault": "F04"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n05-loadstore-c5",
+   "dir": "runs/night-05/loadstore-c5",
+   "night": 5,
+   "program": "loadstore",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n05-loadstore-c6",
+   "dir": "runs/night-05/loadstore-c6",
+   "night": 5,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F04",
+     "seq": 17
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "lw",
+     "step": 17,
+     "fault": "F04"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n05-loadstore-c7",
+   "dir": "runs/night-05/loadstore-c7",
+   "night": 5,
+   "program": "loadstore",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n05-muldiv-c0",
+   "dir": "runs/night-05/muldiv-c0",
+   "night": 5,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n05-muldiv-c1",
+   "dir": "runs/night-05/muldiv-c1",
+   "night": 5,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n05-muldiv-c2",
+   "dir": "runs/night-05/muldiv-c2",
+   "night": 5,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n05-muldiv-c3",
+   "dir": "runs/night-05/muldiv-c3",
+   "night": 5,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n05-muldiv-c4",
+   "dir": "runs/night-05/muldiv-c4",
+   "night": 5,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n05-muldiv-c5",
+   "dir": "runs/night-05/muldiv-c5",
+   "night": 5,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n05-muldiv-c6",
+   "dir": "runs/night-05/muldiv-c6",
+   "night": 5,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n05-muldiv-c7",
+   "dir": "runs/night-05/muldiv-c7",
+   "night": 5,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n06-arith_branch-c0",
+   "dir": "runs/night-06/arith_branch-c0",
+   "night": 6,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n06-arith_branch-c1",
+   "dir": "runs/night-06/arith_branch-c1",
+   "night": 6,
+   "program": "arith_branch",
+   "fired": [
+    {
+     "fault": "F07",
+     "seq": 25
+    }
+   ],
+   "reported": [
+    {
+     "type": "PCMISMATCH",
+     "field": "pc",
+     "mnemonic": "add",
+     "step": 25,
+     "fault": "F07"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n06-arith_branch-c2",
+   "dir": "runs/night-06/arith_branch-c2",
+   "night": 6,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n06-arith_branch-c3",
+   "dir": "runs/night-06/arith_branch-c3",
+   "night": 6,
+   "program": "arith_branch",
+   "fired": [
+    {
+     "fault": "F07",
+     "seq": 25
+    }
+   ],
+   "reported": [
+    {
+     "type": "PCMISMATCH",
+     "field": "pc",
+     "mnemonic": "add",
+     "step": 25,
+     "fault": "F07"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n06-arith_branch-c4",
+   "dir": "runs/night-06/arith_branch-c4",
+   "night": 6,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n06-arith_branch-c5",
+   "dir": "runs/night-06/arith_branch-c5",
+   "night": 6,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n06-arith_branch-c6",
+   "dir": "runs/night-06/arith_branch-c6",
+   "night": 6,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n06-arith_branch-c7",
+   "dir": "runs/night-06/arith_branch-c7",
+   "night": 6,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n06-csr-c0",
+   "dir": "runs/night-06/csr-c0",
+   "night": 6,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n06-csr-c1",
+   "dir": "runs/night-06/csr-c1",
+   "night": 6,
+   "program": "csr",
+   "fired": [
+    {
+     "fault": "F09",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "csrrs",
+     "step": 5,
+     "fault": "F09"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n06-csr-c2",
+   "dir": "runs/night-06/csr-c2",
+   "night": 6,
+   "program": "csr",
+   "fired": [
+    {
+     "fault": "F09",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "csrrs",
+     "step": 5,
+     "fault": "F09"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n06-csr-c3",
+   "dir": "runs/night-06/csr-c3",
+   "night": 6,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n06-csr-c4",
+   "dir": "runs/night-06/csr-c4",
+   "night": 6,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n06-csr-c5",
+   "dir": "runs/night-06/csr-c5",
+   "night": 6,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n06-csr-c6",
+   "dir": "runs/night-06/csr-c6",
+   "night": 6,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n06-csr-c7",
+   "dir": "runs/night-06/csr-c7",
+   "night": 6,
+   "program": "csr",
+   "fired": [
+    {
+     "fault": "F09",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "csrrs",
+     "step": 5,
+     "fault": "F09"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n06-loadstore-c0",
+   "dir": "runs/night-06/loadstore-c0",
+   "night": 6,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F04",
+     "seq": 17
+    },
+    {
+     "fault": "F05",
+     "seq": 10
+    }
+   ],
+   "reported": [
+    {
+     "type": "MEMMISMATCH",
+     "field": "mem_val",
+     "mnemonic": "sb",
+     "step": 10,
+     "fault": "F05"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "lw",
+     "step": 17,
+     "fault": "F04"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n06-loadstore-c1",
+   "dir": "runs/night-06/loadstore-c1",
+   "night": 6,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F04",
+     "seq": 17
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "lw",
+     "step": 17,
+     "fault": "F04"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n06-loadstore-c2",
+   "dir": "runs/night-06/loadstore-c2",
+   "night": 6,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F04",
+     "seq": 17
+    },
+    {
+     "fault": "F06",
+     "seq": 14
+    }
+   ],
+   "reported": [
+    {
+     "type": "MEMMISMATCH",
+     "field": "mem_addr",
+     "mnemonic": "sh",
+     "step": 14,
+     "fault": "F06"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "lw",
+     "step": 17,
+     "fault": "F04"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n06-loadstore-c3",
+   "dir": "runs/night-06/loadstore-c3",
+   "night": 6,
+   "program": "loadstore",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n06-loadstore-c4",
+   "dir": "runs/night-06/loadstore-c4",
+   "night": 6,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F05",
+     "seq": 10
+    }
+   ],
+   "reported": [
+    {
+     "type": "MEMMISMATCH",
+     "field": "mem_val",
+     "mnemonic": "sb",
+     "step": 10,
+     "fault": "F05"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n06-loadstore-c5",
+   "dir": "runs/night-06/loadstore-c5",
+   "night": 6,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F04",
+     "seq": 17
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "lw",
+     "step": 17,
+     "fault": "F04"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n06-loadstore-c6",
+   "dir": "runs/night-06/loadstore-c6",
+   "night": 6,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F04",
+     "seq": 17
+    },
+    {
+     "fault": "F06",
+     "seq": 14
+    }
+   ],
+   "reported": [
+    {
+     "type": "MEMMISMATCH",
+     "field": "mem_addr",
+     "mnemonic": "sh",
+     "step": 14,
+     "fault": "F06"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "lw",
+     "step": 17,
+     "fault": "F04"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n06-loadstore-c7",
+   "dir": "runs/night-06/loadstore-c7",
+   "night": 6,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F04",
+     "seq": 17
+    },
+    {
+     "fault": "F05",
+     "seq": 10
+    }
+   ],
+   "reported": [
+    {
+     "type": "MEMMISMATCH",
+     "field": "mem_val",
+     "mnemonic": "sb",
+     "step": 10,
+     "fault": "F05"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "lw",
+     "step": 17,
+     "fault": "F04"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n06-muldiv-c0",
+   "dir": "runs/night-06/muldiv-c0",
+   "night": 6,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    },
+    {
+     "fault": "F03",
+     "seq": 10
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd",
+     "mnemonic": "divu",
+     "step": 10,
+     "fault": "F03"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd",
+     "mnemonic": "divu",
+     "step": 10,
+     "fault": "F03"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n06-muldiv-c1",
+   "dir": "runs/night-06/muldiv-c1",
+   "night": 6,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n06-muldiv-c2",
+   "dir": "runs/night-06/muldiv-c2",
+   "night": 6,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n06-muldiv-c3",
+   "dir": "runs/night-06/muldiv-c3",
+   "night": 6,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    },
+    {
+     "fault": "F03",
+     "seq": 10
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd",
+     "mnemonic": "divu",
+     "step": 10,
+     "fault": "F03"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd",
+     "mnemonic": "divu",
+     "step": 10,
+     "fault": "F03"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n06-muldiv-c4",
+   "dir": "runs/night-06/muldiv-c4",
+   "night": 6,
+   "program": "muldiv",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n06-muldiv-c5",
+   "dir": "runs/night-06/muldiv-c5",
+   "night": 6,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    },
+    {
+     "fault": "F03",
+     "seq": 10
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd",
+     "mnemonic": "divu",
+     "step": 10,
+     "fault": "F03"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd",
+     "mnemonic": "divu",
+     "step": 10,
+     "fault": "F03"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n06-muldiv-c6",
+   "dir": "runs/night-06/muldiv-c6",
+   "night": 6,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n06-muldiv-c7",
+   "dir": "runs/night-06/muldiv-c7",
+   "night": 6,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n07-arith_branch-c0",
+   "dir": "runs/night-07/arith_branch-c0",
+   "night": 7,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n07-arith_branch-c1",
+   "dir": "runs/night-07/arith_branch-c1",
+   "night": 7,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n07-arith_branch-c2",
+   "dir": "runs/night-07/arith_branch-c2",
+   "night": 7,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n07-arith_branch-c3",
+   "dir": "runs/night-07/arith_branch-c3",
+   "night": 7,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n07-arith_branch-c4",
+   "dir": "runs/night-07/arith_branch-c4",
+   "night": 7,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n07-arith_branch-c5",
+   "dir": "runs/night-07/arith_branch-c5",
+   "night": 7,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n07-arith_branch-c6",
+   "dir": "runs/night-07/arith_branch-c6",
+   "night": 7,
+   "program": "arith_branch",
+   "fired": [
+    {
+     "fault": "F07",
+     "seq": 25
+    }
+   ],
+   "reported": [
+    {
+     "type": "PCMISMATCH",
+     "field": "pc",
+     "mnemonic": "add",
+     "step": 25,
+     "fault": "F07"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n07-arith_branch-c7",
+   "dir": "runs/night-07/arith_branch-c7",
+   "night": 7,
+   "program": "arith_branch",
+   "fired": [
+    {
+     "fault": "F07",
+     "seq": 25
+    }
+   ],
+   "reported": [
+    {
+     "type": "PCMISMATCH",
+     "field": "pc",
+     "mnemonic": "add",
+     "step": 25,
+     "fault": "F07"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n07-csr-c0",
+   "dir": "runs/night-07/csr-c0",
+   "night": 7,
+   "program": "csr",
+   "fired": [
+    {
+     "fault": "F09",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "csrrs",
+     "step": 5,
+     "fault": "F09"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n07-csr-c1",
+   "dir": "runs/night-07/csr-c1",
+   "night": 7,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n07-csr-c2",
+   "dir": "runs/night-07/csr-c2",
+   "night": 7,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n07-csr-c3",
+   "dir": "runs/night-07/csr-c3",
+   "night": 7,
+   "program": "csr",
+   "fired": [
+    {
+     "fault": "F09",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "csrrs",
+     "step": 5,
+     "fault": "F09"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n07-csr-c4",
+   "dir": "runs/night-07/csr-c4",
+   "night": 7,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n07-csr-c5",
+   "dir": "runs/night-07/csr-c5",
+   "night": 7,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n07-csr-c6",
+   "dir": "runs/night-07/csr-c6",
+   "night": 7,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n07-csr-c7",
+   "dir": "runs/night-07/csr-c7",
+   "night": 7,
+   "program": "csr",
+   "fired": [
+    {
+     "fault": "F09",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "csrrs",
+     "step": 5,
+     "fault": "F09"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n07-loadstore-c0",
+   "dir": "runs/night-07/loadstore-c0",
+   "night": 7,
+   "program": "loadstore",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n07-loadstore-c1",
+   "dir": "runs/night-07/loadstore-c1",
+   "night": 7,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F04",
+     "seq": 17
+    },
+    {
+     "fault": "F05",
+     "seq": 10
+    },
+    {
+     "fault": "F06",
+     "seq": 14
+    }
+   ],
+   "reported": [
+    {
+     "type": "MEMMISMATCH",
+     "field": "mem_val",
+     "mnemonic": "sb",
+     "step": 10,
+     "fault": "F05"
+    },
+    {
+     "type": "MEMMISMATCH",
+     "field": "mem_addr",
+     "mnemonic": "sh",
+     "step": 14,
+     "fault": "F06"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "lw",
+     "step": 17,
+     "fault": "F04"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n07-loadstore-c2",
+   "dir": "runs/night-07/loadstore-c2",
+   "night": 7,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F04",
+     "seq": 17
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "lw",
+     "step": 17,
+     "fault": "F04"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n07-loadstore-c3",
+   "dir": "runs/night-07/loadstore-c3",
+   "night": 7,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F04",
+     "seq": 17
+    },
+    {
+     "fault": "F06",
+     "seq": 14
+    }
+   ],
+   "reported": [
+    {
+     "type": "MEMMISMATCH",
+     "field": "mem_addr",
+     "mnemonic": "sh",
+     "step": 14,
+     "fault": "F06"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "lw",
+     "step": 17,
+     "fault": "F04"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n07-loadstore-c4",
+   "dir": "runs/night-07/loadstore-c4",
+   "night": 7,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F04",
+     "seq": 17
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "lw",
+     "step": 17,
+     "fault": "F04"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n07-loadstore-c5",
+   "dir": "runs/night-07/loadstore-c5",
+   "night": 7,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F05",
+     "seq": 10
+    }
+   ],
+   "reported": [
+    {
+     "type": "MEMMISMATCH",
+     "field": "mem_val",
+     "mnemonic": "sb",
+     "step": 10,
+     "fault": "F05"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n07-loadstore-c6",
+   "dir": "runs/night-07/loadstore-c6",
+   "night": 7,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F06",
+     "seq": 14
+    }
+   ],
+   "reported": [
+    {
+     "type": "MEMMISMATCH",
+     "field": "mem_addr",
+     "mnemonic": "sh",
+     "step": 14,
+     "fault": "F06"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n07-loadstore-c7",
+   "dir": "runs/night-07/loadstore-c7",
+   "night": 7,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F05",
+     "seq": 10
+    }
+   ],
+   "reported": [
+    {
+     "type": "MEMMISMATCH",
+     "field": "mem_val",
+     "mnemonic": "sb",
+     "step": 10,
+     "fault": "F05"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n07-muldiv-c0",
+   "dir": "runs/night-07/muldiv-c0",
+   "night": 7,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    },
+    {
+     "fault": "F03",
+     "seq": 10
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd",
+     "mnemonic": "divu",
+     "step": 10,
+     "fault": "F03"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd",
+     "mnemonic": "divu",
+     "step": 10,
+     "fault": "F03"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n07-muldiv-c1",
+   "dir": "runs/night-07/muldiv-c1",
+   "night": 7,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    },
+    {
+     "fault": "F10",
+     "seq": 19
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 19,
+     "fault": "F10"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n07-muldiv-c2",
+   "dir": "runs/night-07/muldiv-c2",
+   "night": 7,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n07-muldiv-c3",
+   "dir": "runs/night-07/muldiv-c3",
+   "night": 7,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    },
+    {
+     "fault": "F03",
+     "seq": 10
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd",
+     "mnemonic": "divu",
+     "step": 10,
+     "fault": "F03"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd",
+     "mnemonic": "divu",
+     "step": 10,
+     "fault": "F03"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n07-muldiv-c4",
+   "dir": "runs/night-07/muldiv-c4",
+   "night": 7,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    },
+    {
+     "fault": "F03",
+     "seq": 10
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd",
+     "mnemonic": "divu",
+     "step": 10,
+     "fault": "F03"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd",
+     "mnemonic": "divu",
+     "step": 10,
+     "fault": "F03"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n07-muldiv-c5",
+   "dir": "runs/night-07/muldiv-c5",
+   "night": 7,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n07-muldiv-c6",
+   "dir": "runs/night-07/muldiv-c6",
+   "night": 7,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n07-muldiv-c7",
+   "dir": "runs/night-07/muldiv-c7",
+   "night": 7,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n08-arith_branch-c0",
+   "dir": "runs/night-08/arith_branch-c0",
+   "night": 8,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n08-arith_branch-c1",
+   "dir": "runs/night-08/arith_branch-c1",
+   "night": 8,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n08-arith_branch-c2",
+   "dir": "runs/night-08/arith_branch-c2",
+   "night": 8,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n08-arith_branch-c3",
+   "dir": "runs/night-08/arith_branch-c3",
+   "night": 8,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n08-arith_branch-c4",
+   "dir": "runs/night-08/arith_branch-c4",
+   "night": 8,
+   "program": "arith_branch",
+   "fired": [
+    {
+     "fault": "F07",
+     "seq": 25
+    }
+   ],
+   "reported": [
+    {
+     "type": "PCMISMATCH",
+     "field": "pc",
+     "mnemonic": "add",
+     "step": 25,
+     "fault": "F07"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n08-arith_branch-c5",
+   "dir": "runs/night-08/arith_branch-c5",
+   "night": 8,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n08-arith_branch-c6",
+   "dir": "runs/night-08/arith_branch-c6",
+   "night": 8,
+   "program": "arith_branch",
+   "fired": [
+    {
+     "fault": "F07",
+     "seq": 25
+    }
+   ],
+   "reported": [
+    {
+     "type": "PCMISMATCH",
+     "field": "pc",
+     "mnemonic": "add",
+     "step": 25,
+     "fault": "F07"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n08-arith_branch-c7",
+   "dir": "runs/night-08/arith_branch-c7",
+   "night": 8,
+   "program": "arith_branch",
+   "fired": [
+    {
+     "fault": "F07",
+     "seq": 25
+    }
+   ],
+   "reported": [
+    {
+     "type": "PCMISMATCH",
+     "field": "pc",
+     "mnemonic": "add",
+     "step": 25,
+     "fault": "F07"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n08-csr-c0",
+   "dir": "runs/night-08/csr-c0",
+   "night": 8,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n08-csr-c1",
+   "dir": "runs/night-08/csr-c1",
+   "night": 8,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n08-csr-c2",
+   "dir": "runs/night-08/csr-c2",
+   "night": 8,
+   "program": "csr",
+   "fired": [
+    {
+     "fault": "F09",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "csrrs",
+     "step": 5,
+     "fault": "F09"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n08-csr-c3",
+   "dir": "runs/night-08/csr-c3",
+   "night": 8,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n08-csr-c4",
+   "dir": "runs/night-08/csr-c4",
+   "night": 8,
+   "program": "csr",
+   "fired": [
+    {
+     "fault": "F09",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "csrrs",
+     "step": 5,
+     "fault": "F09"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n08-csr-c5",
+   "dir": "runs/night-08/csr-c5",
+   "night": 8,
+   "program": "csr",
+   "fired": [
+    {
+     "fault": "F09",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "csrrs",
+     "step": 5,
+     "fault": "F09"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n08-csr-c6",
+   "dir": "runs/night-08/csr-c6",
+   "night": 8,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n08-csr-c7",
+   "dir": "runs/night-08/csr-c7",
+   "night": 8,
+   "program": "csr",
+   "fired": [
+    {
+     "fault": "F09",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "csrrs",
+     "step": 5,
+     "fault": "F09"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n08-loadstore-c0",
+   "dir": "runs/night-08/loadstore-c0",
+   "night": 8,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F05",
+     "seq": 10
+    }
+   ],
+   "reported": [
+    {
+     "type": "MEMMISMATCH",
+     "field": "mem_val",
+     "mnemonic": "sb",
+     "step": 10,
+     "fault": "F05"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n08-loadstore-c1",
+   "dir": "runs/night-08/loadstore-c1",
+   "night": 8,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F04",
+     "seq": 17
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "lw",
+     "step": 17,
+     "fault": "F04"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n08-loadstore-c2",
+   "dir": "runs/night-08/loadstore-c2",
+   "night": 8,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F04",
+     "seq": 17
+    },
+    {
+     "fault": "F05",
+     "seq": 10
+    },
+    {
+     "fault": "F06",
+     "seq": 14
+    }
+   ],
+   "reported": [
+    {
+     "type": "MEMMISMATCH",
+     "field": "mem_val",
+     "mnemonic": "sb",
+     "step": 10,
+     "fault": "F05"
+    },
+    {
+     "type": "MEMMISMATCH",
+     "field": "mem_addr",
+     "mnemonic": "sh",
+     "step": 14,
+     "fault": "F06"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "lw",
+     "step": 17,
+     "fault": "F04"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n08-loadstore-c3",
+   "dir": "runs/night-08/loadstore-c3",
+   "night": 8,
+   "program": "loadstore",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n08-loadstore-c4",
+   "dir": "runs/night-08/loadstore-c4",
+   "night": 8,
+   "program": "loadstore",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n08-loadstore-c5",
+   "dir": "runs/night-08/loadstore-c5",
+   "night": 8,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F04",
+     "seq": 17
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "lw",
+     "step": 17,
+     "fault": "F04"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n08-loadstore-c6",
+   "dir": "runs/night-08/loadstore-c6",
+   "night": 8,
+   "program": "loadstore",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n08-loadstore-c7",
+   "dir": "runs/night-08/loadstore-c7",
+   "night": 8,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F05",
+     "seq": 10
+    }
+   ],
+   "reported": [
+    {
+     "type": "MEMMISMATCH",
+     "field": "mem_val",
+     "mnemonic": "sb",
+     "step": 10,
+     "fault": "F05"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n08-muldiv-c0",
+   "dir": "runs/night-08/muldiv-c0",
+   "night": 8,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n08-muldiv-c1",
+   "dir": "runs/night-08/muldiv-c1",
+   "night": 8,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    },
+    {
+     "fault": "F10",
+     "seq": 19
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 19,
+     "fault": "F10"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n08-muldiv-c2",
+   "dir": "runs/night-08/muldiv-c2",
+   "night": 8,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n08-muldiv-c3",
+   "dir": "runs/night-08/muldiv-c3",
+   "night": 8,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n08-muldiv-c4",
+   "dir": "runs/night-08/muldiv-c4",
+   "night": 8,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n08-muldiv-c5",
+   "dir": "runs/night-08/muldiv-c5",
+   "night": 8,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n08-muldiv-c6",
+   "dir": "runs/night-08/muldiv-c6",
+   "night": 8,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n08-muldiv-c7",
+   "dir": "runs/night-08/muldiv-c7",
+   "night": 8,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    },
+    {
+     "fault": "F10",
+     "seq": 19
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 19,
+     "fault": "F10"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n09-arith_branch-c0",
+   "dir": "runs/night-09/arith_branch-c0",
+   "night": 9,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n09-arith_branch-c1",
+   "dir": "runs/night-09/arith_branch-c1",
+   "night": 9,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n09-arith_branch-c2",
+   "dir": "runs/night-09/arith_branch-c2",
+   "night": 9,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n09-arith_branch-c3",
+   "dir": "runs/night-09/arith_branch-c3",
+   "night": 9,
+   "program": "arith_branch",
+   "fired": [
+    {
+     "fault": "F07",
+     "seq": 25
+    }
+   ],
+   "reported": [
+    {
+     "type": "PCMISMATCH",
+     "field": "pc",
+     "mnemonic": "add",
+     "step": 25,
+     "fault": "F07"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n09-arith_branch-c4",
+   "dir": "runs/night-09/arith_branch-c4",
+   "night": 9,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n09-arith_branch-c5",
+   "dir": "runs/night-09/arith_branch-c5",
+   "night": 9,
+   "program": "arith_branch",
+   "fired": [
+    {
+     "fault": "F07",
+     "seq": 25
+    }
+   ],
+   "reported": [
+    {
+     "type": "PCMISMATCH",
+     "field": "pc",
+     "mnemonic": "add",
+     "step": 25,
+     "fault": "F07"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n09-arith_branch-c6",
+   "dir": "runs/night-09/arith_branch-c6",
+   "night": 9,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n09-arith_branch-c7",
+   "dir": "runs/night-09/arith_branch-c7",
+   "night": 9,
+   "program": "arith_branch",
+   "fired": [
+    {
+     "fault": "F07",
+     "seq": 25
+    }
+   ],
+   "reported": [
+    {
+     "type": "PCMISMATCH",
+     "field": "pc",
+     "mnemonic": "add",
+     "step": 25,
+     "fault": "F07"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n09-csr-c0",
+   "dir": "runs/night-09/csr-c0",
+   "night": 9,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n09-csr-c1",
+   "dir": "runs/night-09/csr-c1",
+   "night": 9,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n09-csr-c2",
+   "dir": "runs/night-09/csr-c2",
+   "night": 9,
+   "program": "csr",
+   "fired": [
+    {
+     "fault": "F09",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "csrrs",
+     "step": 5,
+     "fault": "F09"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n09-csr-c3",
+   "dir": "runs/night-09/csr-c3",
+   "night": 9,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n09-csr-c4",
+   "dir": "runs/night-09/csr-c4",
+   "night": 9,
+   "program": "csr",
+   "fired": [
+    {
+     "fault": "F09",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "csrrs",
+     "step": 5,
+     "fault": "F09"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n09-csr-c5",
+   "dir": "runs/night-09/csr-c5",
+   "night": 9,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n09-csr-c6",
+   "dir": "runs/night-09/csr-c6",
+   "night": 9,
+   "program": "csr",
+   "fired": [
+    {
+     "fault": "F09",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "csrrs",
+     "step": 5,
+     "fault": "F09"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n09-csr-c7",
+   "dir": "runs/night-09/csr-c7",
+   "night": 9,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n09-loadstore-c0",
+   "dir": "runs/night-09/loadstore-c0",
+   "night": 9,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F05",
+     "seq": 10
+    }
+   ],
+   "reported": [
+    {
+     "type": "MEMMISMATCH",
+     "field": "mem_val",
+     "mnemonic": "sb",
+     "step": 10,
+     "fault": "F05"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n09-loadstore-c1",
+   "dir": "runs/night-09/loadstore-c1",
+   "night": 9,
+   "program": "loadstore",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n09-loadstore-c2",
+   "dir": "runs/night-09/loadstore-c2",
+   "night": 9,
+   "program": "loadstore",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n09-loadstore-c3",
+   "dir": "runs/night-09/loadstore-c3",
+   "night": 9,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F05",
+     "seq": 10
+    }
+   ],
+   "reported": [
+    {
+     "type": "MEMMISMATCH",
+     "field": "mem_val",
+     "mnemonic": "sb",
+     "step": 10,
+     "fault": "F05"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n09-loadstore-c4",
+   "dir": "runs/night-09/loadstore-c4",
+   "night": 9,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F06",
+     "seq": 14
+    }
+   ],
+   "reported": [
+    {
+     "type": "MEMMISMATCH",
+     "field": "mem_addr",
+     "mnemonic": "sh",
+     "step": 14,
+     "fault": "F06"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n09-loadstore-c5",
+   "dir": "runs/night-09/loadstore-c5",
+   "night": 9,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F05",
+     "seq": 10
+    }
+   ],
+   "reported": [
+    {
+     "type": "MEMMISMATCH",
+     "field": "mem_val",
+     "mnemonic": "sb",
+     "step": 10,
+     "fault": "F05"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n09-loadstore-c6",
+   "dir": "runs/night-09/loadstore-c6",
+   "night": 9,
+   "program": "loadstore",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n09-loadstore-c7",
+   "dir": "runs/night-09/loadstore-c7",
+   "night": 9,
+   "program": "loadstore",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n09-muldiv-c0",
+   "dir": "runs/night-09/muldiv-c0",
+   "night": 9,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n09-muldiv-c1",
+   "dir": "runs/night-09/muldiv-c1",
+   "night": 9,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n09-muldiv-c2",
+   "dir": "runs/night-09/muldiv-c2",
+   "night": 9,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    },
+    {
+     "fault": "F10",
+     "seq": 19
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 19,
+     "fault": "F10"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n09-muldiv-c3",
+   "dir": "runs/night-09/muldiv-c3",
+   "night": 9,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n09-muldiv-c4",
+   "dir": "runs/night-09/muldiv-c4",
+   "night": 9,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n09-muldiv-c5",
+   "dir": "runs/night-09/muldiv-c5",
+   "night": 9,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n09-muldiv-c6",
+   "dir": "runs/night-09/muldiv-c6",
+   "night": 9,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    },
+    {
+     "fault": "F10",
+     "seq": 19
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 19,
+     "fault": "F10"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n09-muldiv-c7",
+   "dir": "runs/night-09/muldiv-c7",
+   "night": 9,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n10-arith_branch-c0",
+   "dir": "runs/night-10/arith_branch-c0",
+   "night": 10,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n10-arith_branch-c1",
+   "dir": "runs/night-10/arith_branch-c1",
+   "night": 10,
+   "program": "arith_branch",
+   "fired": [
+    {
+     "fault": "F07",
+     "seq": 25
+    }
+   ],
+   "reported": [
+    {
+     "type": "PCMISMATCH",
+     "field": "pc",
+     "mnemonic": "add",
+     "step": 25,
+     "fault": "F07"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n10-arith_branch-c2",
+   "dir": "runs/night-10/arith_branch-c2",
+   "night": 10,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n10-arith_branch-c3",
+   "dir": "runs/night-10/arith_branch-c3",
+   "night": 10,
+   "program": "arith_branch",
+   "fired": [
+    {
+     "fault": "F07",
+     "seq": 25
+    }
+   ],
+   "reported": [
+    {
+     "type": "PCMISMATCH",
+     "field": "pc",
+     "mnemonic": "add",
+     "step": 25,
+     "fault": "F07"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n10-arith_branch-c4",
+   "dir": "runs/night-10/arith_branch-c4",
+   "night": 10,
+   "program": "arith_branch",
+   "fired": [
+    {
+     "fault": "F11",
+     "seq": 21
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "addi",
+     "step": 21,
+     "fault": "F11"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n10-arith_branch-c5",
+   "dir": "runs/night-10/arith_branch-c5",
+   "night": 10,
+   "program": "arith_branch",
+   "fired": [
+    {
+     "fault": "F07",
+     "seq": 25
+    }
+   ],
+   "reported": [
+    {
+     "type": "PCMISMATCH",
+     "field": "pc",
+     "mnemonic": "add",
+     "step": 25,
+     "fault": "F07"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n10-arith_branch-c6",
+   "dir": "runs/night-10/arith_branch-c6",
+   "night": 10,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n10-arith_branch-c7",
+   "dir": "runs/night-10/arith_branch-c7",
+   "night": 10,
+   "program": "arith_branch",
+   "fired": [
+    {
+     "fault": "F07",
+     "seq": 25
+    }
+   ],
+   "reported": [
+    {
+     "type": "PCMISMATCH",
+     "field": "pc",
+     "mnemonic": "add",
+     "step": 25,
+     "fault": "F07"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n10-csr-c0",
+   "dir": "runs/night-10/csr-c0",
+   "night": 10,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n10-csr-c1",
+   "dir": "runs/night-10/csr-c1",
+   "night": 10,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n10-csr-c2",
+   "dir": "runs/night-10/csr-c2",
+   "night": 10,
+   "program": "csr",
+   "fired": [
+    {
+     "fault": "F09",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "csrrs",
+     "step": 5,
+     "fault": "F09"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n10-csr-c3",
+   "dir": "runs/night-10/csr-c3",
+   "night": 10,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n10-csr-c4",
+   "dir": "runs/night-10/csr-c4",
+   "night": 10,
+   "program": "csr",
+   "fired": [
+    {
+     "fault": "F09",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "csrrs",
+     "step": 5,
+     "fault": "F09"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n10-csr-c5",
+   "dir": "runs/night-10/csr-c5",
+   "night": 10,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n10-csr-c6",
+   "dir": "runs/night-10/csr-c6",
+   "night": 10,
+   "program": "csr",
+   "fired": [
+    {
+     "fault": "F09",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "csrrs",
+     "step": 5,
+     "fault": "F09"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n10-csr-c7",
+   "dir": "runs/night-10/csr-c7",
+   "night": 10,
+   "program": "csr",
+   "fired": [
+    {
+     "fault": "F09",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "csrrs",
+     "step": 5,
+     "fault": "F09"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n10-loadstore-c0",
+   "dir": "runs/night-10/loadstore-c0",
+   "night": 10,
+   "program": "loadstore",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n10-loadstore-c1",
+   "dir": "runs/night-10/loadstore-c1",
+   "night": 10,
+   "program": "loadstore",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n10-loadstore-c2",
+   "dir": "runs/night-10/loadstore-c2",
+   "night": 10,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F05",
+     "seq": 10
+    }
+   ],
+   "reported": [
+    {
+     "type": "MEMMISMATCH",
+     "field": "mem_val",
+     "mnemonic": "sb",
+     "step": 10,
+     "fault": "F05"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n10-loadstore-c3",
+   "dir": "runs/night-10/loadstore-c3",
+   "night": 10,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F05",
+     "seq": 10
+    }
+   ],
+   "reported": [
+    {
+     "type": "MEMMISMATCH",
+     "field": "mem_val",
+     "mnemonic": "sb",
+     "step": 10,
+     "fault": "F05"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n10-loadstore-c4",
+   "dir": "runs/night-10/loadstore-c4",
+   "night": 10,
+   "program": "loadstore",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n10-loadstore-c5",
+   "dir": "runs/night-10/loadstore-c5",
+   "night": 10,
+   "program": "loadstore",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n10-loadstore-c6",
+   "dir": "runs/night-10/loadstore-c6",
+   "night": 10,
+   "program": "loadstore",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n10-loadstore-c7",
+   "dir": "runs/night-10/loadstore-c7",
+   "night": 10,
+   "program": "loadstore",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n10-muldiv-c0",
+   "dir": "runs/night-10/muldiv-c0",
+   "night": 10,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    },
+    {
+     "fault": "F02",
+     "seq": 6
+    },
+    {
+     "fault": "F10",
+     "seq": 19
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mulh",
+     "step": 6,
+     "fault": "F02"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 19,
+     "fault": "F10"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n10-muldiv-c1",
+   "dir": "runs/night-10/muldiv-c1",
+   "night": 10,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n10-muldiv-c2",
+   "dir": "runs/night-10/muldiv-c2",
+   "night": 10,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n10-muldiv-c3",
+   "dir": "runs/night-10/muldiv-c3",
+   "night": 10,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    },
+    {
+     "fault": "F02",
+     "seq": 6
+    },
+    {
+     "fault": "F10",
+     "seq": 19
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mulh",
+     "step": 6,
+     "fault": "F02"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 19,
+     "fault": "F10"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n10-muldiv-c4",
+   "dir": "runs/night-10/muldiv-c4",
+   "night": 10,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    },
+    {
+     "fault": "F02",
+     "seq": 6
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mulh",
+     "step": 6,
+     "fault": "F02"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n10-muldiv-c5",
+   "dir": "runs/night-10/muldiv-c5",
+   "night": 10,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    },
+    {
+     "fault": "F02",
+     "seq": 6
+    },
+    {
+     "fault": "F10",
+     "seq": 19
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mulh",
+     "step": 6,
+     "fault": "F02"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 19,
+     "fault": "F10"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n10-muldiv-c6",
+   "dir": "runs/night-10/muldiv-c6",
+   "night": 10,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    },
+    {
+     "fault": "F02",
+     "seq": 6
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mulh",
+     "step": 6,
+     "fault": "F02"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n10-muldiv-c7",
+   "dir": "runs/night-10/muldiv-c7",
+   "night": 10,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    },
+    {
+     "fault": "F10",
+     "seq": 19
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 19,
+     "fault": "F10"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n11-arith_branch-c0",
+   "dir": "runs/night-11/arith_branch-c0",
+   "night": 11,
+   "program": "arith_branch",
+   "fired": [
+    {
+     "fault": "F07",
+     "seq": 25
+    }
+   ],
+   "reported": [
+    {
+     "type": "PCMISMATCH",
+     "field": "pc",
+     "mnemonic": "add",
+     "step": 25,
+     "fault": "F07"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n11-arith_branch-c1",
+   "dir": "runs/night-11/arith_branch-c1",
+   "night": 11,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n11-arith_branch-c2",
+   "dir": "runs/night-11/arith_branch-c2",
+   "night": 11,
+   "program": "arith_branch",
+   "fired": [
+    {
+     "fault": "F07",
+     "seq": 25
+    }
+   ],
+   "reported": [
+    {
+     "type": "PCMISMATCH",
+     "field": "pc",
+     "mnemonic": "add",
+     "step": 25,
+     "fault": "F07"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n11-arith_branch-c3",
+   "dir": "runs/night-11/arith_branch-c3",
+   "night": 11,
+   "program": "arith_branch",
+   "fired": [
+    {
+     "fault": "F07",
+     "seq": 25
+    }
+   ],
+   "reported": [
+    {
+     "type": "PCMISMATCH",
+     "field": "pc",
+     "mnemonic": "add",
+     "step": 25,
+     "fault": "F07"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n11-arith_branch-c4",
+   "dir": "runs/night-11/arith_branch-c4",
+   "night": 11,
+   "program": "arith_branch",
+   "fired": [
+    {
+     "fault": "F07",
+     "seq": 25
+    }
+   ],
+   "reported": [
+    {
+     "type": "PCMISMATCH",
+     "field": "pc",
+     "mnemonic": "add",
+     "step": 25,
+     "fault": "F07"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n11-arith_branch-c5",
+   "dir": "runs/night-11/arith_branch-c5",
+   "night": 11,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n11-arith_branch-c6",
+   "dir": "runs/night-11/arith_branch-c6",
+   "night": 11,
+   "program": "arith_branch",
+   "fired": [
+    {
+     "fault": "F07",
+     "seq": 25
+    }
+   ],
+   "reported": [
+    {
+     "type": "PCMISMATCH",
+     "field": "pc",
+     "mnemonic": "add",
+     "step": 25,
+     "fault": "F07"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n11-arith_branch-c7",
+   "dir": "runs/night-11/arith_branch-c7",
+   "night": 11,
+   "program": "arith_branch",
+   "fired": [
+    {
+     "fault": "F07",
+     "seq": 25
+    }
+   ],
+   "reported": [
+    {
+     "type": "PCMISMATCH",
+     "field": "pc",
+     "mnemonic": "add",
+     "step": 25,
+     "fault": "F07"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n11-csr-c0",
+   "dir": "runs/night-11/csr-c0",
+   "night": 11,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n11-csr-c1",
+   "dir": "runs/night-11/csr-c1",
+   "night": 11,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n11-csr-c2",
+   "dir": "runs/night-11/csr-c2",
+   "night": 11,
+   "program": "csr",
+   "fired": [
+    {
+     "fault": "F09",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "csrrs",
+     "step": 5,
+     "fault": "F09"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n11-csr-c3",
+   "dir": "runs/night-11/csr-c3",
+   "night": 11,
+   "program": "csr",
+   "fired": [
+    {
+     "fault": "F09",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "csrrs",
+     "step": 5,
+     "fault": "F09"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n11-csr-c4",
+   "dir": "runs/night-11/csr-c4",
+   "night": 11,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n11-csr-c5",
+   "dir": "runs/night-11/csr-c5",
+   "night": 11,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n11-csr-c6",
+   "dir": "runs/night-11/csr-c6",
+   "night": 11,
+   "program": "csr",
+   "fired": [
+    {
+     "fault": "F09",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "csrrs",
+     "step": 5,
+     "fault": "F09"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n11-csr-c7",
+   "dir": "runs/night-11/csr-c7",
+   "night": 11,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n11-loadstore-c0",
+   "dir": "runs/night-11/loadstore-c0",
+   "night": 11,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F05",
+     "seq": 10
+    }
+   ],
+   "reported": [
+    {
+     "type": "MEMMISMATCH",
+     "field": "mem_val",
+     "mnemonic": "sb",
+     "step": 10,
+     "fault": "F05"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n11-loadstore-c1",
+   "dir": "runs/night-11/loadstore-c1",
+   "night": 11,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F05",
+     "seq": 10
+    }
+   ],
+   "reported": [
+    {
+     "type": "MEMMISMATCH",
+     "field": "mem_val",
+     "mnemonic": "sb",
+     "step": 10,
+     "fault": "F05"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n11-loadstore-c2",
+   "dir": "runs/night-11/loadstore-c2",
+   "night": 11,
+   "program": "loadstore",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n11-loadstore-c3",
+   "dir": "runs/night-11/loadstore-c3",
+   "night": 11,
+   "program": "loadstore",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n11-loadstore-c4",
+   "dir": "runs/night-11/loadstore-c4",
+   "night": 11,
+   "program": "loadstore",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n11-loadstore-c5",
+   "dir": "runs/night-11/loadstore-c5",
+   "night": 11,
+   "program": "loadstore",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n11-loadstore-c6",
+   "dir": "runs/night-11/loadstore-c6",
+   "night": 11,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F05",
+     "seq": 10
+    }
+   ],
+   "reported": [
+    {
+     "type": "MEMMISMATCH",
+     "field": "mem_val",
+     "mnemonic": "sb",
+     "step": 10,
+     "fault": "F05"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n11-loadstore-c7",
+   "dir": "runs/night-11/loadstore-c7",
+   "night": 11,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F05",
+     "seq": 10
+    }
+   ],
+   "reported": [
+    {
+     "type": "MEMMISMATCH",
+     "field": "mem_val",
+     "mnemonic": "sb",
+     "step": 10,
+     "fault": "F05"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n11-muldiv-c0",
+   "dir": "runs/night-11/muldiv-c0",
+   "night": 11,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    },
+    {
+     "fault": "F02",
+     "seq": 6
+    },
+    {
+     "fault": "F10",
+     "seq": 19
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mulh",
+     "step": 6,
+     "fault": "F02"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 19,
+     "fault": "F10"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n11-muldiv-c1",
+   "dir": "runs/night-11/muldiv-c1",
+   "night": 11,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F02",
+     "seq": 6
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mulh",
+     "step": 6,
+     "fault": "F02"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n11-muldiv-c2",
+   "dir": "runs/night-11/muldiv-c2",
+   "night": 11,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    },
+    {
+     "fault": "F02",
+     "seq": 6
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mulh",
+     "step": 6,
+     "fault": "F02"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n11-muldiv-c3",
+   "dir": "runs/night-11/muldiv-c3",
+   "night": 11,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    },
+    {
+     "fault": "F02",
+     "seq": 6
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mulh",
+     "step": 6,
+     "fault": "F02"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n11-muldiv-c4",
+   "dir": "runs/night-11/muldiv-c4",
+   "night": 11,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n11-muldiv-c5",
+   "dir": "runs/night-11/muldiv-c5",
+   "night": 11,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    },
+    {
+     "fault": "F02",
+     "seq": 6
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mulh",
+     "step": 6,
+     "fault": "F02"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n11-muldiv-c6",
+   "dir": "runs/night-11/muldiv-c6",
+   "night": 11,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    },
+    {
+     "fault": "F02",
+     "seq": 6
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mulh",
+     "step": 6,
+     "fault": "F02"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n11-muldiv-c7",
+   "dir": "runs/night-11/muldiv-c7",
+   "night": 11,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    },
+    {
+     "fault": "F02",
+     "seq": 6
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mulh",
+     "step": 6,
+     "fault": "F02"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n12-arith_branch-c0",
+   "dir": "runs/night-12/arith_branch-c0",
+   "night": 12,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n12-arith_branch-c1",
+   "dir": "runs/night-12/arith_branch-c1",
+   "night": 12,
+   "program": "arith_branch",
+   "fired": [
+    {
+     "fault": "F08",
+     "seq": 15
+    },
+    {
+     "fault": "F11",
+     "seq": 21
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "sra",
+     "step": 15,
+     "fault": "F08"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "addi",
+     "step": 21,
+     "fault": "F11"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n12-arith_branch-c2",
+   "dir": "runs/night-12/arith_branch-c2",
+   "night": 12,
+   "program": "arith_branch",
+   "fired": [
+    {
+     "fault": "F07",
+     "seq": 25
+    },
+    {
+     "fault": "F08",
+     "seq": 15
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "sra",
+     "step": 15,
+     "fault": "F08"
+    },
+    {
+     "type": "PCMISMATCH",
+     "field": "pc",
+     "mnemonic": "add",
+     "step": 25,
+     "fault": "F07"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n12-arith_branch-c3",
+   "dir": "runs/night-12/arith_branch-c3",
+   "night": 12,
+   "program": "arith_branch",
+   "fired": [
+    {
+     "fault": "F07",
+     "seq": 25
+    }
+   ],
+   "reported": [
+    {
+     "type": "PCMISMATCH",
+     "field": "pc",
+     "mnemonic": "add",
+     "step": 25,
+     "fault": "F07"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n12-arith_branch-c4",
+   "dir": "runs/night-12/arith_branch-c4",
+   "night": 12,
+   "program": "arith_branch",
+   "fired": [
+    {
+     "fault": "F08",
+     "seq": 15
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "sra",
+     "step": 15,
+     "fault": "F08"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n12-arith_branch-c5",
+   "dir": "runs/night-12/arith_branch-c5",
+   "night": 12,
+   "program": "arith_branch",
+   "fired": [
+    {
+     "fault": "F08",
+     "seq": 15
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "sra",
+     "step": 15,
+     "fault": "F08"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n12-arith_branch-c6",
+   "dir": "runs/night-12/arith_branch-c6",
+   "night": 12,
+   "program": "arith_branch",
+   "fired": [
+    {
+     "fault": "F07",
+     "seq": 25
+    },
+    {
+     "fault": "F08",
+     "seq": 15
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "sra",
+     "step": 15,
+     "fault": "F08"
+    },
+    {
+     "type": "PCMISMATCH",
+     "field": "pc",
+     "mnemonic": "add",
+     "step": 25,
+     "fault": "F07"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n12-arith_branch-c7",
+   "dir": "runs/night-12/arith_branch-c7",
+   "night": 12,
+   "program": "arith_branch",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n12-csr-c0",
+   "dir": "runs/night-12/csr-c0",
+   "night": 12,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n12-csr-c1",
+   "dir": "runs/night-12/csr-c1",
+   "night": 12,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n12-csr-c2",
+   "dir": "runs/night-12/csr-c2",
+   "night": 12,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n12-csr-c3",
+   "dir": "runs/night-12/csr-c3",
+   "night": 12,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n12-csr-c4",
+   "dir": "runs/night-12/csr-c4",
+   "night": 12,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n12-csr-c5",
+   "dir": "runs/night-12/csr-c5",
+   "night": 12,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n12-csr-c6",
+   "dir": "runs/night-12/csr-c6",
+   "night": 12,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n12-csr-c7",
+   "dir": "runs/night-12/csr-c7",
+   "night": 12,
+   "program": "csr",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n12-loadstore-c0",
+   "dir": "runs/night-12/loadstore-c0",
+   "night": 12,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F05",
+     "seq": 10
+    }
+   ],
+   "reported": [
+    {
+     "type": "MEMMISMATCH",
+     "field": "mem_val",
+     "mnemonic": "sb",
+     "step": 10,
+     "fault": "F05"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n12-loadstore-c1",
+   "dir": "runs/night-12/loadstore-c1",
+   "night": 12,
+   "program": "loadstore",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n12-loadstore-c2",
+   "dir": "runs/night-12/loadstore-c2",
+   "night": 12,
+   "program": "loadstore",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n12-loadstore-c3",
+   "dir": "runs/night-12/loadstore-c3",
+   "night": 12,
+   "program": "loadstore",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n12-loadstore-c4",
+   "dir": "runs/night-12/loadstore-c4",
+   "night": 12,
+   "program": "loadstore",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n12-loadstore-c5",
+   "dir": "runs/night-12/loadstore-c5",
+   "night": 12,
+   "program": "loadstore",
+   "fired": [
+    {
+     "fault": "F05",
+     "seq": 10
+    }
+   ],
+   "reported": [
+    {
+     "type": "MEMMISMATCH",
+     "field": "mem_val",
+     "mnemonic": "sb",
+     "step": 10,
+     "fault": "F05"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n12-loadstore-c6",
+   "dir": "runs/night-12/loadstore-c6",
+   "night": 12,
+   "program": "loadstore",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n12-loadstore-c7",
+   "dir": "runs/night-12/loadstore-c7",
+   "night": 12,
+   "program": "loadstore",
+   "fired": [],
+   "reported": [],
+   "status": "incomplete",
+   "exit": 3
+  },
+  {
+   "run": "n12-muldiv-c0",
+   "dir": "runs/night-12/muldiv-c0",
+   "night": 12,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    },
+    {
+     "fault": "F02",
+     "seq": 6
+    },
+    {
+     "fault": "F10",
+     "seq": 19
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mulh",
+     "step": 6,
+     "fault": "F02"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 19,
+     "fault": "F10"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n12-muldiv-c1",
+   "dir": "runs/night-12/muldiv-c1",
+   "night": 12,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    },
+    {
+     "fault": "F02",
+     "seq": 6
+    },
+    {
+     "fault": "F10",
+     "seq": 19
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mulh",
+     "step": 6,
+     "fault": "F02"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 19,
+     "fault": "F10"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n12-muldiv-c2",
+   "dir": "runs/night-12/muldiv-c2",
+   "night": 12,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    },
+    {
+     "fault": "F02",
+     "seq": 6
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mulh",
+     "step": 6,
+     "fault": "F02"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n12-muldiv-c3",
+   "dir": "runs/night-12/muldiv-c3",
+   "night": 12,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n12-muldiv-c4",
+   "dir": "runs/night-12/muldiv-c4",
+   "night": 12,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n12-muldiv-c5",
+   "dir": "runs/night-12/muldiv-c5",
+   "night": 12,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n12-muldiv-c6",
+   "dir": "runs/night-12/muldiv-c6",
+   "night": 12,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    },
+    {
+     "fault": "F02",
+     "seq": 6
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    },
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mulh",
+     "step": 6,
+     "fault": "F02"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  },
+  {
+   "run": "n12-muldiv-c7",
+   "dir": "runs/night-12/muldiv-c7",
+   "night": 12,
+   "program": "muldiv",
+   "fired": [
+    {
+     "fault": "F01",
+     "seq": 5
+    }
+   ],
+   "reported": [
+    {
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "step": 5,
+     "fault": "F01"
+    }
+   ],
+   "status": "failed",
+   "exit": 1
+  }
+ ]
+}

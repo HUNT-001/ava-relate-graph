@@ -40,10 +40,25 @@ QUERIES = {
            WITH max(r.sort_key) AS latest
            MATCH (i:Issue {state: 'closed'})<-[:TRACKED_BY]-(s:Signature)
                  <-[:INSTANCE_OF]-(:Mismatch)<-[:FOUND]-(:Report)<-[:HAS_REPORT]-(r:Run {sort_key: latest})
+           WITH i, s, count(DISTINCT r) AS runs_in_latest
            OPTIONAL MATCH (p:PR)-[:CLOSES]->(i)
-           RETURN DISTINCT i.ref AS issue, i.title AS title, i.closed_at AS closed,
-                  s.id AS signature, s.mnemonic AS instr, r.id AS still_in,
-                  collect(DISTINCT p.ref) AS closed_by""",
+           RETURN i.ref AS issue, i.title AS title, i.closed_at AS closed, s.id AS signature,
+                  s.mnemonic AS instr, runs_in_latest, collect(DISTINCT p.ref) AS closed_by
+           ORDER BY issue""",
+    ),
+    "returned": (
+        "Which bugs went away for at least one run date and then came back?",
+        """MATCH (r:Run) WHERE r.source IS NULL OR r.source <> 'ibex-vs-spike'
+           WITH collect(DISTINCT r.sort_key) AS dates
+           MATCH (s:Signature)<-[:INSTANCE_OF]-(:Mismatch)<-[:FOUND]-(:Report)<-[:HAS_REPORT]-(r:Run)
+           WITH s, dates, collect(DISTINCT r.sort_key) AS seen
+           WITH s, seen, [d IN dates WHERE d > reduce(m = seen[0], x IN seen | CASE WHEN x < m THEN x ELSE m END)
+                                     AND d < reduce(m = seen[0], x IN seen | CASE WHEN x > m THEN x ELSE m END)
+                                     AND NOT d IN seen] AS gaps
+           WHERE size(gaps) > 0
+           RETURN s.id AS signature, s.type AS type, s.mnemonic AS instr,
+                  size(seen) AS dates_seen, size(gaps) AS dates_missing
+           ORDER BY dates_missing DESC, signature""",
     ),
     "issues": (
         "Which issues drew the most commits, and which PRs closed them?",

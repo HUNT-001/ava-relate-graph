@@ -132,6 +132,7 @@ def ingest(conn, root: Path, base: Optional[Path] = None) -> dict:
     for run_id, reports, logs in discover(root):
         stats["runs"] += 1
         run_dir = Path(reports[0]).parent
+        run_id = _manifest(run_dir).get("run_id") or run_id   # dir names repeat across nights
         conn.execute("MERGE (r:Run {id: $id}) SET r.sort_key = $k, r.source = $src",
                      {"id": run_id, "k": _sort_key(run_dir, run_id), "src": _manifest(run_dir).get("source")})
         commit = _manifest(run_dir).get("ava_commit")
