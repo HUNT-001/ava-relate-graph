@@ -1,0 +1,8 @@
+{"step": 1, "pc": "0x00001000", "instr": "0x00100093", "trap": false, "csr_writes": [], "rd": 1, "rd_val": "0x00000001", "disasm": "addi x1,x0,1"}
+{"step": 2, "pc": "0x00001004", "instr": "0x00200113", "trap": false, "csr_writes": [], "rd": 2, "rd_val": "0x00000002", "disasm": "addi x2,x0,2"}
+{"step": 3, "pc": "0x00001008", "instr": "0x002081b3", "trap": false, "csr_writes": [], "rd": 3, "rd_val": "0x00000003", "disasm": "add x3,x1,x2"}
+{"step": 4, "pc": "0x0000100c", "instr": "0x02208533", "trap": false, "csr_writes": [], "rd": 10, "rd_val": "0x00000002", "disasm": "mul x10,x1,x2"}
+{"step": 5, "pc": "0x00001010", "instr": "0x00000013", "trap": false, "csr_writes": [], "disasm": "nop"}
+{"step": 6, "pc": "0x00001014", "instr": "0x00000013", "trap": false, "csr_writes": [{"csr": "0x300", "val": "0x00000008"}], "disasm": "csrw mstatus,t0"}
+{"step": 7, "pc": "0x00001018", "instr": "0x00000013", "trap": false, "csr_writes": [], "mem_op": "store", "mem_addr": "0x80000000", "mem_val": "0x0000dead", "disasm": "sw x3,0(x5)"}
+{"step": 8, "pc": "0x0000101c", "instr": "0x00000013", "trap": false, "csr_writes": [], "privilege": "M", "disasm": "nop"}

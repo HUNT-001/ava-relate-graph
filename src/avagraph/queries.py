@@ -1,0 +1,78 @@
+"""The questions the graph answers, as named Cypher queries.
+
+Each one is a question a verification engineer asks after a nightly run and
+that a flat bug list cannot answer without a lot of manual cross-referencing.
+"""
+from __future__ import annotations
+
+QUERIES = {
+    "clusters": (
+        "Which mismatches are the same bug? (grouped by root-cause signature)",
+        """MATCH (s:Signature)<-[:INSTANCE_OF]-(x:Mismatch)<-[:FOUND]-(:Report)<-[:HAS_REPORT]-(r:Run)
+           OPTIONAL MATCH (s)-[:TRACKED_BY]->(i:Issue)
+           RETURN s.id AS signature, s.type AS type, s.field AS field, s.mnemonic AS instr,
+                  count(DISTINCT x) AS hits, count(DISTINCT r) AS runs,
+                  collect(DISTINCT r.id) AS run_ids, collect(DISTINCT i.ref) AS issues
+           ORDER BY runs DESC, hits DESC, signature""",
+    ),
+    "untracked": (
+        "Which recurring bugs have no issue yet?",
+        """MATCH (s:Signature)<-[:INSTANCE_OF]-(x:Mismatch)
+           WHERE NOT (s)-[:TRACKED_BY]->(:Issue)
+           RETURN s.id AS signature, s.type AS type, s.mnemonic AS instr, count(x) AS hits
+           ORDER BY hits DESC, signature""",
+    ),
+    "untested": (
+        "Which reference instructions have no run ever executed?",
+        """MATCH (i:Instruction) WHERE i.isa IS NOT NULL AND NOT (i)<-[:EXECUTED]-(:Run)
+           RETURN i.mnemonic AS instr ORDER BY instr""",
+    ),
+    "blindspots": (
+        "Which fields has a run never compared, because one side never reported them?",
+        """MATCH (r:Run)-[:HAS_REPORT]->(:Report)-[e:NOT_COMPARED]->(f:Field)
+           RETURN f.name AS field, e.side AS missing_on, count(DISTINCT r) AS runs,
+                  collect(DISTINCT r.id) AS run_ids, collect(DISTINCT r.source) AS sources
+           ORDER BY runs DESC, field""",
+    ),
+    "hotspots": (
+        "Which instructions break most, relative to how often they run?",
+        """MATCH (i:Instruction)
+           OPTIONAL MATCH (i)<-[:ON]-(:Signature)<-[:INSTANCE_OF]-(x:Mismatch)
+           WITH i, count(DISTINCT x) AS fails
+           OPTIONAL MATCH (i)<-[e:EXECUTED]-(:Run)
+           WITH i, fails, coalesce(sum(e.count), 0) AS executed
+           WHERE fails > 0
+           RETURN i.mnemonic AS instr, fails, executed
+           ORDER BY fails DESC, executed ASC, instr""",
+    ),
+    "regressions": (
+        "Which bugs appeared in the latest run but in no earlier run?",
+        """MATCH (r:Run) WITH max(r.sort_key) AS latest
+           MATCH (s:Signature)<-[:INSTANCE_OF]-(:Mismatch)<-[:FOUND]-(:Report)<-[:HAS_REPORT]-(r:Run)
+           WITH s, latest, collect(DISTINCT r.sort_key) AS runs, collect(DISTINCT r.id) AS ids
+           WHERE runs = [latest]
+           RETURN s.id AS signature, s.type AS type, s.mnemonic AS instr""",
+    ),
+    "fixed": (
+        "Which bugs were seen before but are gone from the latest run?",
+        """MATCH (r:Run) WITH max(r.sort_key) AS latest
+           MATCH (s:Signature)<-[:INSTANCE_OF]-(:Mismatch)<-[:FOUND]-(:Report)<-[:HAS_REPORT]-(r:Run)
+           WITH s, latest, collect(DISTINCT r.sort_key) AS runs, collect(DISTINCT r.id) AS ids
+           WHERE NOT latest IN runs
+           RETURN s.id AS signature, s.type AS type, s.mnemonic AS instr, ids AS seen_in""",
+    ),
+}
+
+DETAIL = """MATCH (s:Signature) WHERE s.id STARTS WITH $sig
+            MATCH (s)<-[:INSTANCE_OF]-(x:Mismatch)<-[:FOUND]-(p:Report)<-[:HAS_REPORT]-(r:Run)
+            OPTIONAL MATCH (x)-[:AT]->(pc:PC)
+            RETURN r.id AS run, x.step AS step, pc.addr AS pc, x.rtl_value AS rtl,
+                   x.iss_value AS iss, x.description AS description, x.repro_cmd AS repro,
+                   p.path AS report
+            ORDER BY run, step"""
+
+
+def run(conn, name: str, params: dict | None = None):
+    if name == "detail":
+        return list(conn.execute(DETAIL, params or {}))
+    return list(conn.execute(QUERIES[name][1], params or {}))

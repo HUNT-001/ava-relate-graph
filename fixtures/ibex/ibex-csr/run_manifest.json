@@ -1,0 +1,17 @@
+{
+  "source": "ibex-vs-spike",
+  "program": "csr",
+  "ava_commit": "7488ff8ab402e268f0b6988c2057de2d8de5f453",
+  "inputs": {
+    "ibex_log": {
+      "file": "validation/ibex/fixtures/csr.ibex.log",
+      "sha256": "0b658fc38f689e0ab217695ce49fdbc30d6bc8f1c5a2acbc617084f964e30fce"
+    },
+    "spike_log": {
+      "file": "validation/ibex/fixtures/csr.spike.log",
+      "sha256": "b9c76094c0985bccf52ffd2ba5f1ff659563e17222471b25c70616cccf266566"
+    }
+  },
+  "program_end_finding": null,
+  "comparator_exit": 3
+}

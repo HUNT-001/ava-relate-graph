@@ -1,0 +1,17 @@
+{
+  "source": "ibex-vs-spike",
+  "program": "arith_branch",
+  "ava_commit": "7488ff8ab402e268f0b6988c2057de2d8de5f453",
+  "inputs": {
+    "ibex_log": {
+      "file": "validation/ibex/fixtures/arith_branch.ibex.log",
+      "sha256": "eb1bcbedf58b597d858614c95e0a201c36760e69fd111ba6c41245571483726e"
+    },
+    "spike_log": {
+      "file": "validation/ibex/fixtures/arith_branch.spike.log",
+      "sha256": "ab4a7a850b7615f9fb24db534df7752472eec0fe085adf40ceeb08aad32c8917"
+    }
+  },
+  "program_end_finding": null,
+  "comparator_exit": 3
+}

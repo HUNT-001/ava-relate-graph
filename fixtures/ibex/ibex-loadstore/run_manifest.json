@@ -1,0 +1,17 @@
+{
+  "source": "ibex-vs-spike",
+  "program": "loadstore",
+  "ava_commit": "7488ff8ab402e268f0b6988c2057de2d8de5f453",
+  "inputs": {
+    "ibex_log": {
+      "file": "validation/ibex/fixtures/loadstore.ibex.log",
+      "sha256": "cdf40b0b10a3502b1245e497c913efb229ce4c96701b63021340d186c0dc3933"
+    },
+    "spike_log": {
+      "file": "validation/ibex/fixtures/loadstore.spike.log",
+      "sha256": "b75385f742fa8a77861dde2afe29ce87dde15b8c6d68077dc44444a3c1b5a728"
+    }
+  },
+  "program_end_finding": null,
+  "comparator_exit": 3
+}

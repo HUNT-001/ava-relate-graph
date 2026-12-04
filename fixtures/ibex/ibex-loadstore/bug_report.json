@@ -1,0 +1,78 @@
+{
+  "schema_version": "3.0",
+  "tool": "compare_commitlogs.py v3.0.0",
+  "passed": false,
+  "status": "incomplete",
+  "incomplete_reasons": [
+    "field_not_reported:csrs:rtl",
+    "field_not_reported:privilege:rtl",
+    "field_not_reported:trap:rtl"
+  ],
+  "not_compared": {},
+  "fields_reported": {
+    "rtl": [
+      "cycle",
+      "disasm",
+      "mem_writes",
+      "regs"
+    ],
+    "iss": [
+      "csrs",
+      "mem_writes",
+      "priv",
+      "regs",
+      "trap"
+    ]
+  },
+  "fields_not_compared": [],
+  "program_end": null,
+  "stats": {
+    "total_steps": 29,
+    "total_mismatches": 0,
+    "rtl_parse_warnings": 0,
+    "iss_parse_warnings": 0,
+    "rtl_x0_violations": 0,
+    "iss_x0_violations": 0,
+    "rtl_step_anomalies": 0,
+    "iss_step_anomalies": 0,
+    "first_divergence_step": null,
+    "elapsed_s": 0.06919449600172811,
+    "mismatch_by_type": {}
+  },
+  "rtl_log": "rtl.jsonl",
+  "iss_log": "iss.commitlog.jsonl",
+  "rtl_sha256": "37d6825fa24d86264e6f055b5aa376897f6dd8c458d51de9976df65a022a7ab1",
+  "iss_sha256": "81e4aee991548f76c770ccce973fcc2b282695a4021c4d5f82ebd2fe5e11f351",
+  "seed": null,
+  "rtl_bin": null,
+  "iss_bin": null,
+  "reprocmd": null,
+  "comparator_repro_cmd": null,
+  "config": {
+    "xlen": 32,
+    "extensions": [
+      "M",
+      "I"
+    ],
+    "skip_fields": [],
+    "csr_masks": {},
+    "ignored_csrs": [],
+    "enforce_x0_invariant": true,
+    "csr_write_order_sensitive": false,
+    "max_parse_errors": 10,
+    "max_mismatches": 0,
+    "stop_on_first": false,
+    "strict_steps": false,
+    "check_alignment": true,
+    "expected_rtl_sha256": null,
+    "expected_iss_sha256": null,
+    "rtl_ended": {
+      "reason": "halt_write",
+      "addr": "0x00020008"
+    },
+    "window": 32,
+    "progress_every": 100000
+  },
+  "mismatches": [],
+  "ava_bugs": []
+}

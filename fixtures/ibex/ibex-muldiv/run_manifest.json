@@ -1,0 +1,17 @@
+{
+  "source": "ibex-vs-spike",
+  "program": "muldiv",
+  "ava_commit": "7488ff8ab402e268f0b6988c2057de2d8de5f453",
+  "inputs": {
+    "ibex_log": {
+      "file": "validation/ibex/fixtures/muldiv.ibex.log",
+      "sha256": "882a024864fe7bf99bbaa9a078b4183d716bd0e9fd2da11974e59c6db5190024"
+    },
+    "spike_log": {
+      "file": "validation/ibex/fixtures/muldiv.spike.log",
+      "sha256": "5488181f7696dd8d714aec6ce94d16c822ee73f1f88a68448d22e96d8aae87c2"
+    }
+  },
+  "program_end_finding": null,
+  "comparator_exit": 3
+}
