@@ -34,3 +34,20 @@ def test_campaign_rebuilds_from_tarball_and_matches_truth(tmp_path):
     assert exp["returned"] < got["returned"]          # flaky bugs also look like returns: known limit
     c = sc.clustering(t)
     assert c["merged"] == ["F01", "F10"] and c["pair_recall"] == 1.0
+
+
+def test_scan_baseline_agrees_with_graph(tmp_path, monkeypatch):
+    spec = importlib.util.spec_from_file_location("bench_scale", ROOT / "scripts" / "bench_scale.py")
+    b = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(b)
+    from avagraph import queries
+    monkeypatch.chdir(ROOT)
+    fx = ROOT / "fixtures" / "reports"
+    conn = store.connect(str(tmp_path / "s.rl"))
+    store.seed_reference(conn)
+    store.ingest(conn, fx)
+    try:
+        for q in b.QUESTIONS:
+            assert b.graph_answer(queries.run(conn, q), q) == b.scan(fx, q)[0], q
+    finally:
+        conn.close()

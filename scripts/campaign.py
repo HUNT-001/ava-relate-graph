@@ -137,12 +137,13 @@ def main(argv=None) -> int:
     ap.add_argument("--ava", type=Path, required=True)
     ap.add_argument("--base", type=Path, default=ROOT / "fixtures" / "ibex")
     ap.add_argument("--out", type=Path, default=ROOT / "fixtures" / "campaign")
+    ap.add_argument("--configs", type=int, default=CONFIGS, help="runs per program per night")
     ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 2))
     a = ap.parse_args(argv)
     cli = str((a.ava / "AGENT_D" / "compare_commitlogs.py").resolve())
     out = a.out.resolve()
     jobs = [(cli, str(a.base.resolve()), n, p, c, str(out))
-            for n in range(1, NIGHTS + 1) for p in PROGRAMS for c in range(CONFIGS)]
+            for n in range(1, NIGHTS + 1) for p in PROGRAMS for c in range(a.configs)]
     with ProcessPoolExecutor(a.workers) as ex:
         runs = list(ex.map(one_run, jobs, chunksize=4))
 
@@ -157,7 +158,7 @@ def main(argv=None) -> int:
                        "signature": signature(*rep) if rep else None,
                        "runs": [r["run"] for r in runs if f[0] in {x["fault"] for x in r["fired"]}]})
     sig_of = {f["id"]: f["signature"] for f in faults}
-    truth = {"seed": SEED, "nights": NIGHTS, "configs": CONFIGS, "programs": PROGRAMS,
+    truth = {"seed": SEED, "nights": NIGHTS, "configs": a.configs, "programs": PROGRAMS,
              "repo": REPO, "faults": faults,
              "issues": [{"ref": f"{REPO}#{n}", "fault": fid, "signature": sig_of[fid], "state": st,
                          "closed_night": cn} for n, fid, st, cn in ISSUES],
