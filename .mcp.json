@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ava-graph": {
+      "command": "python",
+      "args": ["-m", "avagraph.mcp_server", "--store", "store/ava.rl"]
+    }
+  }
+}
