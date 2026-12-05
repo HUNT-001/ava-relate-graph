@@ -51,3 +51,18 @@ def test_scan_baseline_agrees_with_graph(tmp_path, monkeypatch):
             assert b.graph_answer(queries.run(conn, q), q) == b.scan(fx, q)[0], q
     finally:
         conn.close()
+
+
+def test_agent_eval_answers_match_scorer_and_parse():
+    spec = importlib.util.spec_from_file_location("agent_eval", ROOT / "scripts" / "agent_eval.py")
+    ev = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ev)
+    t = json.loads((CAMP / "truth.json").read_text(encoding="utf-8"))
+    qs = {q: exp for q, _, exp in ev.questions(t)}
+    exp = _scorer().expected(t)
+    for q in ("regressions", "fixed", "untracked"):
+        assert qs[q] == exp[q], q
+    assert {f"{t['repo']}#{n}" for n in qs["unverified"]} == exp["unverified"]
+    assert ev.norm("blah\nANSWER: #4, 6") == {4, 6}
+    assert ev.norm("ANSWER: none") == set()
+    assert ev.norm("no line") == {"<no answer line>"}

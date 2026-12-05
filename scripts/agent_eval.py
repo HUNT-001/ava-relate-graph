@@ -1,0 +1,274 @@
+"""Does connected context make a coding agent more reliable? Measure it.
+
+  python scripts/agent_eval.py prepare                  # work folders under %TEMP%/ava-eval
+  python scripts/agent_eval.py run --repeat 3           # resumable; appends results/agent_runs.jsonl
+  python scripts/agent_eval.py report                   # results/agent_eval.json + chart
+
+The same questions about the 384-run fault campaign are put to Claude Code
+(`claude -p`, headless) under three setups, each in its own folder holding the
+same raw files (runs/, github/):
+
+  files    file tools and Python only
+  cypher   + the Relate store, through one MCP tool: read-only Cypher
+  graph    + the ava-graph MCP server's named questions (and Cypher)
+
+Expected answers come from fixtures/campaign/truth.json (what AGENT_D reported
+for each injected fault), never from the graph. An answer is correct when its
+set of values equals the expected set exactly.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import shutil
+import statistics
+import subprocess
+import sys
+import tarfile
+import tempfile
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from avagraph.model import signature  # noqa: E402
+
+TRUTH = ROOT / "fixtures" / "campaign" / "truth.json"
+WORK = Path(tempfile.gettempdir()) / "ava-eval"
+OUT = ROOT / "results"
+CONDITIONS = ["files", "cypher", "graph"]
+TOOLS = {
+    "files": "Read,Grep,Glob,Write,Bash(python:*),Bash(python3:*)",
+    "cypher": "Read,Grep,Glob,Write,Bash(python:*),Bash(python3:*),mcp__ava-graph__cypher",
+    "graph": "Read,Grep,Glob,Write,Bash(python:*),Bash(python3:*),mcp__ava-graph",
+}
+
+PREAMBLE = """You are triaging a RISC-V verification campaign: 12 nights of runs comparing an RTL core with the Spike ISS.
+This folder holds the raw data:
+  runs/night-NN/<program>-cK/bug_report.json    AVA AGENT_D report; "mismatches" list, each with mismatch_type, differing_field, rtl_entry.disasm
+  runs/night-NN/<program>-cK/run_manifest.json  run_id, night (1-12), started_at
+  github/items.json, github/commits.json        the issue tracker: issues and PRs (state, closed_at, closes)
+A bug is identified by its signature: the first 12 hex digits of sha256("<mismatch_type>|<differing_field>|<mnemonic>"),
+where mnemonic is the first word of rtl_entry.disasm. An issue tracks the bug whose signature appears in its title.
+{extra}
+Answer the question. End your reply with exactly one line:
+ANSWER: <comma-separated values>    (signatures as 12 hex digits, issues as plain numbers, counts as integers; ANSWER: none if empty)
+
+Question: {q}"""
+EXTRA = {
+    "files": "",
+    "cypher": "The same data is loaded in a Relate graph store; the ava-graph MCP server's cypher tool queries it "
+              "(labels: Run, Report, Mismatch, Signature, Instruction, Issue, PR, Commit).",
+    "graph": "The same data is loaded in a Relate graph store; use the ava-graph MCP server's tools.",
+}
+
+
+def facts(t: dict) -> dict:
+    """Per signature: nights seen, runs, hits; per issue: state, closed night."""
+    sig: dict = {}
+    for r in t["runs"]:
+        for m in r["reported"]:
+            s = signature(m["type"], m["field"], m["mnemonic"])
+            e = sig.setdefault(s, {"nights": set(), "runs": set(), "hits": {}, "mn": m["mnemonic"], "type": m["type"]})
+            e["nights"].add(r["night"])
+            e["runs"].add(r["run"])
+            e["hits"][r["night"]] = e["hits"].get(r["night"], 0) + 1
+    return sig
+
+
+def questions(t: dict) -> list:
+    sig, last = facts(t), t["nights"]
+    issues = {int(i["ref"].split("#")[1]): i for i in t["issues"]}
+    tracked = {i["signature"] for i in t["issues"]}
+
+    def gap3(ns):
+        lo, hi = min(ns), max(ns)
+        run = best = 0
+        for n in range(lo, hi + 1):
+            run = run + 1 if n not in ns else 0
+            best = max(best, run)
+        return best >= 3
+
+    mul = signature("REGMISMATCH", "rd_val", "mul")
+    pc = next(s for s, e in sig.items() if e["type"] == "PCMISMATCH")
+    csr = next(s for s, e in sig.items() if e["mn"] == "csrrs")
+    top = max(sig, key=lambda s: len(sig[s]["runs"]))
+    return [
+        ("regressions", "Which bugs appeared in night 12 and in no earlier night?",
+         {s for s, e in sig.items() if e["nights"] == {last}}),
+        ("fixed", "Which bugs were seen in some earlier night but not in night 12?",
+         {s for s, e in sig.items() if last not in e["nights"]}),
+        ("unverified", "Which closed issues track a bug that still appears in night 12?",
+         {n for n, i in issues.items() if i["state"] == "closed" and last in sig[i["signature"]]["nights"]}),
+        ("verified", "Which closed issues track a bug that was last seen before the night the issue was closed?",
+         {n for n, i in issues.items() if i["state"] == "closed" and max(sig[i["signature"]]["nights"]) < i["closed_night"]}),
+        ("untracked", "Which bugs have no issue tracking them?", {s for s in sig if s not in tracked}),
+        ("widest", "Which bug appears in the most runs?", {top}),
+        ("mul_runs", f"In how many runs does bug {mul} appear?", {len(sig[mul]["runs"])}),
+        ("pc_first", f"On which night did bug {pc} first appear?", {min(sig[pc]["nights"])}),
+        ("csr_hits", f"How many mismatches with signature {csr} were reported in night 10, across all runs?",
+         {sig[csr]["hits"].get(10, 0)}),
+        ("came_back", "Which bugs were absent for at least 3 consecutive nights between their first and last appearance?",
+         {s for s, e in sig.items() if gap3(e["nights"])}),
+    ]
+
+
+def norm(text: str) -> set:
+    m = re.findall(r"^ANSWER:\s*(.*)$", text or "", re.M)
+    if not m:
+        return {"<no answer line>"}
+    vals = set()
+    for v in re.split(r"[,\s]+", m[-1].strip().lower()):
+        v = v.strip("#`'\".;")
+        if v and v != "none":
+            vals.add(int(v) if v.isdigit() else v)
+    return vals
+
+
+def prepare(args) -> None:
+    WORK.mkdir(parents=True, exist_ok=True)
+    for c in CONDITIONS:
+        d = WORK / c
+        if d.exists():
+            shutil.rmtree(d)
+        d.mkdir()
+        with tarfile.open(ROOT / "fixtures" / "campaign" / "runs.tar.gz") as tf:
+            tf.extractall(d)
+        for p in (d / "runs").rglob("rtl.jsonl"):
+            p.unlink()                      # not needed for these questions; keeps the folders lean
+        shutil.copytree(ROOT / "fixtures" / "campaign" / "github", d / "github")
+        servers = {}
+        if c != "files":
+            servers["ava-graph"] = {"command": sys.executable,
+                                    "args": ["-m", "avagraph.mcp_server", "--store", str(ROOT / "store" / "campaign.rl")],
+                                    "env": {"PYTHONPATH": str(ROOT / "src")}}
+        (d / "mcp.json").write_text(json.dumps({"mcpServers": servers}, indent=1))
+    print(f"prepared {', '.join(CONDITIONS)} under {WORK}")
+
+
+def done_keys(path: Path) -> set:
+    if not path.exists():
+        return set()
+    return {(r["q"], r["condition"], r["rep"]) for r in map(json.loads, path.read_text(encoding="utf-8").splitlines()) if r}
+
+
+def run(args) -> None:
+    t = json.loads(TRUTH.read_text(encoding="utf-8"))
+    qs = [q for q in questions(t) if not args.only or q[0] in args.only.split(",")]
+    conds = args.conditions.split(",")
+    log = OUT / "agent_runs.jsonl"
+    OUT.mkdir(exist_ok=True)
+    have = done_keys(log)
+    todo = [(q, c, r) for r in range(args.repeat) for q in qs for c in conds if (q[0], c, r) not in have]
+    print(f"{len(todo)} runs to do ({len(have)} already in {log.name})")
+    for n, ((qid, text, exp), c, rep) in enumerate(todo, 1):
+        d = WORK / c
+        prompt = PREAMBLE.format(extra=EXTRA[c], q=text)
+        cmd = [args.claude, "-p", prompt, "--output-format", "json", "--max-turns", str(args.max_turns),
+               "--allowedTools", TOOLS[c], "--mcp-config", str(d / "mcp.json"), "--strict-mcp-config"]
+        if args.model:
+            cmd += ["--model", args.model]
+        t0 = time.time()
+        try:
+            p = subprocess.run(cmd, cwd=d, capture_output=True, text=True, encoding="utf-8", timeout=args.timeout)
+            out = json.loads(p.stdout) if p.stdout.strip().startswith("{") else {"result": p.stdout, "is_error": True,
+                                                                                 "stderr": p.stderr[-2000:]}
+        except subprocess.TimeoutExpired:
+            out = {"result": "", "is_error": True, "timeout": True}
+        got = norm(out.get("result", ""))
+        u = out.get("usage") or {}
+        rec = {"q": qid, "condition": c, "rep": rep, "correct": got == exp,
+               "expected": sorted(map(str, exp)), "got": sorted(map(str, got)),
+               "turns": out.get("num_turns"), "seconds": round(time.time() - t0, 1),
+               "cost_usd": out.get("total_cost_usd"),
+               "input_tokens": (u.get("input_tokens") or 0) + (u.get("cache_read_input_tokens") or 0)
+                               + (u.get("cache_creation_input_tokens") or 0),
+               "output_tokens": u.get("output_tokens"), "error": bool(out.get("is_error")),
+               "answer_text": (out.get("result") or "")[-1500:]}
+        with open(log, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(rec) + "\n")
+        print(f"[{n}/{len(todo)}] {qid:11} {c:6} rep{rep}  {'OK ' if rec['correct'] else 'BAD'}  "
+              f"{rec['turns']} turns  {rec['seconds']}s  {rec['input_tokens']} in-tokens")
+
+
+def report(args) -> None:
+    rows = [json.loads(x) for x in (OUT / "agent_runs.jsonl").read_text(encoding="utf-8").splitlines() if x]
+    summary = {}
+    for c in CONDITIONS:
+        rs = [r for r in rows if r["condition"] == c]
+        if not rs:
+            continue
+        med = lambda k: statistics.median([r[k] for r in rs if r.get(k) is not None] or [0])
+        summary[c] = {"runs": len(rs), "accuracy": round(sum(r["correct"] for r in rs) / len(rs), 3),
+                      "median_turns": med("turns"), "median_seconds": med("seconds"),
+                      "median_input_tokens": med("input_tokens"),
+                      "total_cost_usd": round(sum(r.get("cost_usd") or 0 for r in rs), 2),
+                      "errors": sum(r["error"] for r in rs),
+                      "by_question": {q: f"{sum(r['correct'] for r in rs if r['q'] == q)}/{sum(1 for r in rs if r['q'] == q)}"
+                                      for q in dict.fromkeys(r["q"] for r in rows)}}
+    (OUT / "agent_eval.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
+    for c, s in summary.items():
+        print(f"{c:6} accuracy {s['accuracy']:.0%}  median {s['median_turns']} turns, {s['median_seconds']}s, "
+              f"{s['median_input_tokens']:,} input tokens  cost ${s['total_cost_usd']}  errors {s['errors']}")
+    plot(summary)
+
+
+def plot(summary: dict) -> None:
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    ink, muted, grid = "#1f1f1f", "#6b6b6b", "#e6e6e6"
+    color = {"files": "#f47230", "cypher": "#00b894", "graph": "#257de0"}
+    label = {"files": "Files only", "cypher": "Graph, raw Cypher", "graph": "Graph, named questions"}
+    cs = list(summary)
+    panels = [("accuracy", "Answers fully correct", lambda v: f"{v:.0%}"),
+              ("median_input_tokens", "Input tokens per question (median)", lambda v: f"{v / 1e3:,.0f}k"),
+              ("median_turns", "Agent turns per question (median)", lambda v: f"{v:g}")]
+    plt.rcParams.update({"font.size": 11, "axes.spines.top": False, "axes.spines.right": False,
+                         "axes.edgecolor": muted, "xtick.color": muted, "ytick.color": muted})
+    fig, axes = plt.subplots(1, 3, figsize=(12, 3.8))
+    for ax, (key, title, fmt) in zip(axes, panels):
+        vals = [summary[c][key] for c in cs]
+        bars = ax.bar(range(len(cs)), vals, width=0.6, color=[color[c] for c in cs], edgecolor="white", linewidth=2)
+        for b, v in zip(bars, vals):
+            ax.annotate(fmt(v), (b.get_x() + b.get_width() / 2, v), xytext=(0, 4), textcoords="offset points",
+                        ha="center", color=ink, fontsize=10)
+        ax.set_xticks(range(len(cs)))
+        ax.set_xticklabels([label[c].replace(", ", ",\n") for c in cs], color=ink)
+        ax.set_ylim(0, max(vals) * 1.2 if max(vals) else 1)
+        ax.yaxis.set_visible(False)
+        ax.spines["left"].set_visible(False)
+        ax.set_title(title, loc="left", color=ink, fontsize=11, pad=10)
+    fig.tight_layout()
+    fig.savefig(OUT / "agent_eval.png", dpi=160, facecolor="white")
+    plt.close(fig)
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("prepare")
+    p = sub.add_parser("run")
+    p.add_argument("--repeat", type=int, default=3)
+    p.add_argument("--conditions", default=",".join(CONDITIONS))
+    p.add_argument("--only", help="comma-separated question ids")
+    p.add_argument("--max-turns", type=int, default=30)
+    p.add_argument("--timeout", type=int, default=600, help="seconds per run")
+    p.add_argument("--model")
+    p.add_argument("--claude", default=shutil.which("claude") or "claude")
+    sub.add_parser("report")
+    sub.add_parser("questions")
+    a = ap.parse_args(argv)
+    if a.cmd == "questions":
+        for qid, text, exp in questions(json.loads(TRUTH.read_text(encoding="utf-8"))):
+            print(f"{qid:11} {text}\n{'':11} expected: {sorted(map(str, exp))}")
+        return 0
+    {"prepare": prepare, "run": run, "report": report}[a.cmd](a)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

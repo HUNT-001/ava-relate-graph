@@ -34,7 +34,7 @@ def tools() -> list:
          "inputSchema": {"type": "object", "required": ["signature"],
                          "properties": {"signature": {"type": "string"}}}},
         {"name": "cypher",
-         "description": "Run a read-only Cypher query on the graph. Labels: Run, Report, Mismatch, "
+         "description": "Run a read-only Cypher query on the graph. Labels: Run {id, night, sort_key, source}, Report, Mismatch, "
                         "Signature, Instruction, PC, Log, Field, Issue, PR, Commit.",
          "inputSchema": {"type": "object", "required": ["query"],
                          "properties": {"query": {"type": "string"}}}},

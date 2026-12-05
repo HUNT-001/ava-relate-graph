@@ -15,7 +15,7 @@ Graph model
   (:Commit)-[:MERGES]->(:PR)-[:CLOSES]->(:Issue)
   (:Run)-[:AT_COMMIT]->(:Commit)                           the AVA commit a real run was recorded at
 
-Run.source comes from run_manifest.json ("ibex-vs-spike", "synthetic", ...).
+Run.source and Run.night come from run_manifest.json ("ibex-vs-spike", "synthetic", ...).
 
 Every write is a MERGE on a natural key, so ingesting the same run twice
 changes nothing and a re-run with new reports only adds what is new.
@@ -133,8 +133,10 @@ def ingest(conn, root: Path, base: Optional[Path] = None) -> dict:
         stats["runs"] += 1
         run_dir = Path(reports[0]).parent
         run_id = _manifest(run_dir).get("run_id") or run_id   # dir names repeat across nights
-        conn.execute("MERGE (r:Run {id: $id}) SET r.sort_key = $k, r.source = $src",
-                     {"id": run_id, "k": _sort_key(run_dir, run_id), "src": _manifest(run_dir).get("source")})
+        mf = _manifest(run_dir)
+        conn.execute("MERGE (r:Run {id: $id}) SET r.sort_key = $k, r.source = $src, r.night = $night",
+                     {"id": run_id, "k": _sort_key(run_dir, run_id), "src": mf.get("source"),
+                      "night": mf.get("night")})
         commit = _manifest(run_dir).get("ava_commit")
         if commit:
             conn.execute("""MATCH (r:Run {id: $id}) MERGE (c:Commit {sha: $sha})
