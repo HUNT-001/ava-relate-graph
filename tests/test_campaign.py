@@ -66,3 +66,16 @@ def test_agent_eval_answers_match_scorer_and_parse():
     assert ev.norm("blah\nANSWER: #4, 6") == {4, 6}
     assert ev.norm("ANSWER: none") == set()
     assert ev.norm("no line") == {"<no answer line>"}
+
+
+def test_agent_eval_reads_tool_calls_and_mcp_status_from_stream():
+    spec = importlib.util.spec_from_file_location("agent_eval", ROOT / "scripts" / "agent_eval.py")
+    ev = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ev)
+    lines = [{"type": "system", "subtype": "init", "mcp_servers": [{"name": "ava-graph", "status": "failed"}]},
+             {"type": "assistant", "message": {"content": [{"type": "tool_use", "name": "mcp__ava-graph__ask"},
+                                                           {"type": "text", "text": "x"}]}},
+             {"type": "result", "result": "ANSWER: 1", "num_turns": 2}]
+    st = ev.parse_stream("\n".join(json.dumps(x) for x in lines) + "\nnot json\n")
+    assert st["mcp"] == {"ava-graph": "failed"}
+    assert st["tools"] == {"mcp__ava-graph__ask": 1} and st["result"]["num_turns"] == 2

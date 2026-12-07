@@ -136,17 +136,58 @@ def prepare(args) -> None:
             shutil.rmtree(d)
         d.mkdir()
         with tarfile.open(ROOT / "fixtures" / "campaign" / "runs.tar.gz") as tf:
-            tf.extractall(d)
+            if hasattr(tarfile, "data_filter"):
+                tf.extractall(d, filter="data")
+            else:
+                tf.extractall(d)
         for p in (d / "runs").rglob("rtl.jsonl"):
             p.unlink()                      # not needed for these questions; keeps the folders lean
         shutil.copytree(ROOT / "fixtures" / "campaign" / "github", d / "github")
         servers = {}
         if c != "files":
+            # no "env": on Windows a partial environment can stop Python from starting
             servers["ava-graph"] = {"command": sys.executable,
-                                    "args": ["-m", "avagraph.mcp_server", "--store", str(ROOT / "store" / "campaign.rl")],
-                                    "env": {"PYTHONPATH": str(ROOT / "src")}}
+                                    "args": ["-m", "avagraph.mcp_server", "--store", str(ROOT / "store" / "campaign.rl")]}
         (d / "mcp.json").write_text(json.dumps({"mcpServers": servers}, indent=1))
     print(f"prepared {', '.join(CONDITIONS)} under {WORK}")
+
+
+def preflight(cond: str) -> None:
+    """Start the MCP server exactly as mcp.json says and check it answers, before any agent runs."""
+    cfg = json.loads((WORK / cond / "mcp.json").read_text())["mcpServers"]
+    for name, srv in cfg.items():
+        msgs = [{"jsonrpc": "2.0", "id": 1, "method": "initialize",
+                 "params": {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "preflight", "version": "0"}}},
+                {"jsonrpc": "2.0", "id": 2, "method": "tools/list"},
+                {"jsonrpc": "2.0", "id": 3, "method": "tools/call",
+                 "params": {"name": "cypher", "arguments": {"query": "MATCH (r:Run) RETURN count(r) AS n"}}}]
+        p = subprocess.run([srv["command"], *srv["args"]], cwd=WORK / cond, capture_output=True, text=True,
+                           input="".join(json.dumps(m) + "\n" for m in msgs), timeout=60)
+        out = [json.loads(x) for x in p.stdout.splitlines() if x.strip()]
+        if len(out) != 3 or out[2]["result"].get("isError"):
+            raise SystemExit(f"preflight: MCP server {name} for '{cond}' did not answer.\n"
+                             f"command: {srv['command']} {' '.join(srv['args'])}\nstderr: {p.stderr[-1500:]}")
+        n = json.loads(out[2]["result"]["content"][0]["text"])["rows"][0]["n"]
+        print(f"preflight: {cond}/{name} ok, {len(out[1]['result']['tools'])} tools, {n} runs in the store")
+
+
+def parse_stream(text: str) -> dict:
+    """claude -p --output-format stream-json: the result, the MCP servers' status, and every tool called."""
+    res, tools, mcp = {}, {}, {}
+    for line in text.splitlines():
+        try:
+            ev = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if ev.get("type") == "system" and ev.get("subtype") == "init":
+            mcp = {m.get("name"): m.get("status") for m in ev.get("mcp_servers") or []}
+        elif ev.get("type") == "assistant":
+            for c in (ev.get("message") or {}).get("content") or []:
+                if c.get("type") == "tool_use":
+                    tools[c["name"]] = tools.get(c["name"], 0) + 1
+        elif ev.get("type") == "result":
+            res = ev
+    return {"result": res, "tools": tools, "mcp": mcp}
 
 
 def done_keys(path: Path) -> set:
@@ -164,20 +205,24 @@ def run(args) -> None:
     have = done_keys(log)
     todo = [(q, c, r) for r in range(args.repeat) for q in qs for c in conds if (q[0], c, r) not in have]
     print(f"{len(todo)} runs to do ({len(have)} already in {log.name})")
+    for c in conds:
+        if c != "files":
+            preflight(c)
     for n, ((qid, text, exp), c, rep) in enumerate(todo, 1):
         d = WORK / c
         prompt = PREAMBLE.format(extra=EXTRA[c], q=text)
-        cmd = [args.claude, "-p", prompt, "--output-format", "json", "--max-turns", str(args.max_turns),
+        cmd = [args.claude, "-p", prompt, "--output-format", "stream-json", "--verbose", "--max-turns", str(args.max_turns),
                "--allowedTools", TOOLS[c], "--mcp-config", str(d / "mcp.json"), "--strict-mcp-config"]
         if args.model:
             cmd += ["--model", args.model]
         t0 = time.time()
         try:
             p = subprocess.run(cmd, cwd=d, capture_output=True, text=True, encoding="utf-8", timeout=args.timeout)
-            out = json.loads(p.stdout) if p.stdout.strip().startswith("{") else {"result": p.stdout, "is_error": True,
-                                                                                 "stderr": p.stderr[-2000:]}
+            st = parse_stream(p.stdout)
+            out = st["result"] or {"result": p.stdout[-1500:], "is_error": True}
         except subprocess.TimeoutExpired:
-            out = {"result": "", "is_error": True, "timeout": True}
+            st, out = {"tools": {}, "mcp": {}}, {"result": "", "is_error": True, "timeout": True}
+        graph_ok = c == "files" or st["mcp"].get("ava-graph") == "connected"
         got = norm(out.get("result", ""))
         u = out.get("usage") or {}
         rec = {"q": qid, "condition": c, "rep": rep, "correct": got == exp,
@@ -187,15 +232,25 @@ def run(args) -> None:
                "input_tokens": (u.get("input_tokens") or 0) + (u.get("cache_read_input_tokens") or 0)
                                + (u.get("cache_creation_input_tokens") or 0),
                "output_tokens": u.get("output_tokens"), "error": bool(out.get("is_error")),
+               "valid": graph_ok, "mcp": st["mcp"], "tools": st["tools"],
+               "graph_calls": sum(v for k, v in st["tools"].items() if k.startswith("mcp__ava-graph")),
                "answer_text": (out.get("result") or "")[-1500:]}
         with open(log, "a", encoding="utf-8") as fh:
             fh.write(json.dumps(rec) + "\n")
         print(f"[{n}/{len(todo)}] {qid:11} {c:6} rep{rep}  {'OK ' if rec['correct'] else 'BAD'}  "
-              f"{rec['turns']} turns  {rec['seconds']}s  {rec['input_tokens']} in-tokens")
+              f"{rec['turns']} turns  {rec['seconds']}s  {rec['input_tokens']} in-tokens  "
+              f"graph calls {rec['graph_calls']}" + ("" if graph_ok else "  ** MCP NOT CONNECTED: run excluded **"))
+        if not graph_ok:
+            print("stopping: the agent could not reach the graph; fix the MCP setup and re-run (results so far are kept)")
+            return
 
 
 def report(args) -> None:
     rows = [json.loads(x) for x in (OUT / "agent_runs.jsonl").read_text(encoding="utf-8").splitlines() if x]
+    dropped = sum(1 for r in rows if not r.get("valid", False))
+    rows = [r for r in rows if r.get("valid", False)]
+    if dropped:
+        print(f"excluded {dropped} runs where the agent could not reach the graph (or that predate the check)")
     summary = {}
     for c in CONDITIONS:
         rs = [r for r in rows if r["condition"] == c]
@@ -207,6 +262,7 @@ def report(args) -> None:
                       "median_input_tokens": med("input_tokens"),
                       "total_cost_usd": round(sum(r.get("cost_usd") or 0 for r in rs), 2),
                       "errors": sum(r["error"] for r in rs),
+                      "median_graph_calls": med("graph_calls"),
                       "by_question": {q: f"{sum(r['correct'] for r in rs if r['q'] == q)}/{sum(1 for r in rs if r['q'] == q)}"
                                       for q in dict.fromkeys(r["q"] for r in rows)}}
     (OUT / "agent_eval.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
