@@ -128,7 +128,16 @@ def norm(text: str) -> set:
     return vals
 
 
+def check_python() -> None:
+    """The MCP server runs under this same Python, so it needs relate-db here."""
+    p = subprocess.run([sys.executable, "-c", "import relate"], capture_output=True, text=True)
+    if p.returncode:
+        raise SystemExit(f"{sys.executable} cannot import relate (relate-db). Activate the project venv first:\n"
+                         f"  .\\.venv\\Scripts\\Activate.ps1   then re-run this command")
+
+
 def prepare(args) -> None:
+    check_python()
     WORK.mkdir(parents=True, exist_ok=True)
     for c in CONDITIONS:
         d = WORK / c
@@ -145,9 +154,14 @@ def prepare(args) -> None:
         shutil.copytree(ROOT / "fixtures" / "campaign" / "github", d / "github")
         servers = {}
         if c != "files":
-            # no "env": on Windows a partial environment can stop Python from starting
+            # A launcher that puts the repo's src/ on the path: works whether or not the package is
+            # installed, and needs no "env" (on Windows a partial environment can stop Python starting).
+            launcher = d / "ava_graph_mcp.py"
+            launcher.write_text(f"import sys\nsys.path.insert(0, {str(ROOT / 'src')!r})\n"
+                                "from avagraph.mcp_server import main\nsys.exit(main())\n")
+            shutil.copy(ROOT / "store" / "campaign.rl", d / "campaign.rl")   # opening a store rewrites it; keep the committed one untouched
             servers["ava-graph"] = {"command": sys.executable,
-                                    "args": ["-m", "avagraph.mcp_server", "--store", str(ROOT / "store" / "campaign.rl")]}
+                                    "args": [str(launcher), "--store", str(d / "campaign.rl")]}
         (d / "mcp.json").write_text(json.dumps({"mcpServers": servers}, indent=1))
     print(f"prepared {', '.join(CONDITIONS)} under {WORK}")
 
@@ -204,6 +218,7 @@ def run(args) -> None:
     OUT.mkdir(exist_ok=True)
     have = done_keys(log)
     todo = [(q, c, r) for r in range(args.repeat) for q in qs for c in conds if (q[0], c, r) not in have]
+    check_python()
     print(f"{len(todo)} runs to do ({len(have)} already in {log.name})")
     for c in conds:
         if c != "files":
@@ -246,7 +261,10 @@ def run(args) -> None:
 
 
 def report(args) -> None:
-    rows = [json.loads(x) for x in (OUT / "agent_runs.jsonl").read_text(encoding="utf-8").splitlines() if x]
+    log = OUT / "agent_runs.jsonl"
+    if not log.exists():
+        raise SystemExit(f"no results yet: {log} does not exist; run `agent_eval.py run` first")
+    rows = [json.loads(x) for x in log.read_text(encoding="utf-8").splitlines() if x]
     dropped = sum(1 for r in rows if not r.get("valid", False))
     rows = [r for r in rows if r.get("valid", False)]
     if dropped:
