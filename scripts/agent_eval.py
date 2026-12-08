@@ -291,9 +291,13 @@ def report(args) -> None:
 
 
 def plot(summary: dict) -> None:
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
+    try:
+        import matplotlib
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+    except ImportError:
+        print("chart skipped: pip install matplotlib (or pip install -e .[eval]) and re-run `report`")
+        return
     ink, muted, grid = "#1f1f1f", "#6b6b6b", "#e6e6e6"
     color = {"files": "#f47230", "cypher": "#00b894", "graph": "#257de0"}
     label = {"files": "Files only", "cypher": "Graph, raw Cypher", "graph": "Graph, named questions"}

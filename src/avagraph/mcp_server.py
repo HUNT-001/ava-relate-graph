@@ -17,6 +17,17 @@ from pathlib import Path
 from . import __version__, queries, store
 
 PROTOCOL = "2025-06-18"
+SCHEMA = (
+    "Nodes: Run{id,night,sort_key,source} Report{path,status,total_steps} "
+    "Mismatch{id,type,field,step,rtl_value,iss_value,run_id} Signature{id,type,field,mnemonic} "
+    "Instruction{mnemonic,isa} PC{addr} Log{sha256} Field{name} "
+    "Issue{ref,number,title,state,closed_at} PR{ref,number,title,state,merged_at} Commit{sha,date,subject}. "
+    "Edges: (Run)-[:HAS_REPORT]->(Report)-[:FOUND]->(Mismatch)-[:INSTANCE_OF]->(Signature)-[:ON]->(Instruction); "
+    "(Mismatch)-[:AT]->(PC); (Run)-[:EXECUTED{count}]->(Instruction); (Signature)-[:TRACKED_BY]->(Issue); "
+    "(PR)-[:CLOSES]->(Issue); (Commit)-[:REFERENCES]->(Issue|PR); (Commit)-[:MERGES]->(PR); "
+    "(Run)-[:AT_COMMIT]->(Commit); (Report)-[:NOT_COMPARED{side}]->(Field). "
+    "A Signature id is the 12-hex bug id; Run.night is 1-12 for campaign runs."
+)
 WRITE = re.compile(r"\b(CREATE|MERGE|DELETE|DETACH|SET|REMOVE|DROP|LOAD|CALL)\b", re.I)
 
 
@@ -24,7 +35,7 @@ def tools() -> list:
     names = sorted(queries.QUERIES)
     return [
         {"name": "ask",
-         "description": "Ask the AVA verification graph a named question. " +
+         "description": "Prefer this first: ask the AVA verification graph a named question. " +
                         " ".join(f"{k}: {queries.QUERIES[k][0]}" for k in names),
          "inputSchema": {"type": "object", "required": ["question"],
                          "properties": {"question": {"type": "string", "enum": names}}}},
@@ -34,8 +45,8 @@ def tools() -> list:
          "inputSchema": {"type": "object", "required": ["signature"],
                          "properties": {"signature": {"type": "string"}}}},
         {"name": "cypher",
-         "description": "Run a read-only Cypher query on the graph. Labels: Run {id, night, sort_key, source}, Report, Mismatch, "
-                        "Signature, Instruction, PC, Log, Field, Issue, PR, Commit.",
+         "description": "Run a read-only Cypher query when no named question fits (counts, per-night or "
+                        "per-run breakdowns, joins). Schema: " + SCHEMA,
          "inputSchema": {"type": "object", "required": ["query"],
                          "properties": {"query": {"type": "string"}}}},
         {"name": "link_issue",
