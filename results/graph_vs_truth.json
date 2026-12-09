@@ -38,15 +38,12 @@
   },
   "returned": {
    "expected": 1,
-   "answered": 3,
+   "answered": 1,
    "correct": 1,
-   "precision": 0.333,
+   "precision": 1.0,
    "recall": 1.0,
    "missed": [],
-   "extra": [
-    "23fe01bec0d6",
-    "79b5b23b1372"
-   ]
+   "extra": []
   }
  },
  "clustering": {
@@ -62,5 +59,16 @@
   "blamed_on_wrong_instruction": [
    "F07: injected on bne, reported on add"
   ]
+ },
+ "clustering_in_graph": {
+  "mismatches": 312,
+  "by_signature": {
+   "pair_precision": 0.868,
+   "pair_recall": 1.0
+  },
+  "by_signature_and_fingerprint": {
+   "pair_precision": 1.0,
+   "pair_recall": 1.0
+  }
  }
 }

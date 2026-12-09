@@ -1,96 +1,184 @@
 # ava-relate-graph
 
-**Turns a pile of RISC-V verification bug reports into a graph you can question.**
+**A Relate graph of RISC-V verification runs that lets a coding agent ask "is this the same bug?" instead of re-reading JSON.**
 
-[AVA](https://github.com/HUNT-001/ai-chip-design-platform) compares an RTL core against the Spike ISS instruction by instruction and writes one `bug_report.json` per comparison. After a week of nightly runs that is dozens of reports, and the questions that matter cut across all of them:
+[AVA](https://github.com/HUNT-001/ai-chip-design-platform), my RISC-V verification platform, compares an RTL core against the Spike ISS one instruction at a time and writes a `bug_report.json` per run. After a week of nightly runs that is hundreds of reports, and the questions that matter cut across all of them:
 
 - Is this the same bug I saw on Monday, or a new one?
-- Which bugs have no issue filed yet?
+- Which bugs have no issue yet? Which issues are closed while their bug still fires?
 - What did last night's run fix, and what did it break?
-- Which instructions has no test ever executed?
+- Which instructions has no run ever executed, and which fields has no run ever compared?
 
-None of those is answerable from one report. All of them are short graph queries once the reports, the instructions, the runs and the issues are nodes. `ava-relate-graph` builds that graph in [Relate](https://relatedb.ai/) and ships the questions as one-word commands.
+None of that is answerable from one report. All of it is a short query once runs, reports, bugs, instructions, issues, PRs and commits are nodes in one graph. This project builds that graph in [Relate](https://relatedb.ai/) (the hackathon theme, "Context, Connected") and gives it to people through a CLI and to coding agents through an MCP server.
+
+## What I measured
+
+Three experiments, all reproducible from this repo. The agent result is mixed, and I report it as it came out.
+
+**1. The graph's answers match what I injected.** I injected 11 known faults into real Ibex traces over 12 simulated nights (384 runs, every run compared by AVA's own comparator). Expected answers come from my injection record, never from the graph.
+
+| Question | Precision | Recall |
+|---|---|---|
+| `regressions`, `fixed`, `untracked`, `unverified`, `returned` | 1.00 | 1.00 |
+
+`returned` first scored 0.33: a bug that merely vanished for a night looks like one that came back, so it over-reported. It now asks for evidence of a fix, a bug seen again after its issue was closed, with at least one run date in between, and scores 1.00 (one true return in 11 faults, so read that as "no false positives here", not as proof). The looser question is kept as `intermittent` and still flags a flaky `addi`. The signature (below) merges two different `mul` faults into one bug (pair precision 0.87, recall 1.00) and blames a wrong branch target on the `add` that follows the `bne`. Those are limits of "type + field + instruction" as a bug identity. I kept the signature unchanged and added a `Fingerprint` under it: the bits that differ between the RTL and ISS values (`rtl XOR iss`). Read back from the graph, signature plus fingerprint scores pair precision 1.00, recall 1.00, and `variants` lists the signature that hides two patterns (`0x1` and `0xffff0000`). Two cautions: I chose the fingerprint after seeing which pair merged, and it only works for faults that flip a fixed set of bits. A bug whose wrong value depends on its operands would split into many fingerprints, so treat it as a second opinion, not as the bug identity. `results/graph_vs_truth.json`
+
+**2. Scale.** The same question ("which mismatches are the same bug?") against the graph and against a plain scan of the JSON files, with the same parser. Both give identical answers at every size.
+
+| Runs | Ingest | Store | Graph | JSON scan | What a reader takes in (scan / graph) |
+|---|---|---|---|---|---|
+| 48 | 1.8 s | 0.3 MB | 24 ms | 5 ms | 336 KB / 1.6 KB |
+| 384 | 9.7 s | 2.3 MB | 27 ms | 44 ms | 2.7 MB / 6.7 KB |
+| 960 | 21 s | 5.8 MB | 42 ms | 105 ms | 6.9 MB / 15 KB |
+
+Speed is not the story: opening the store costs about 20 ms, so a scan wins below roughly 200 runs. The story is the last column. `results/scale_clusters.png`
+
+**3. Does it help an agent?** The same 10 triage questions about the 384-run campaign, put to Claude Code (`claude -p`, headless) three ways, 3 repeats each, 90 runs in total. Every setup gets the same raw files and a shell; the graph setups also get the MCP server.
+
+| Setup | Correct | Turns (median) | Time (median) | Input tokens (median) | Reported cost, 30 runs |
+|---|---|---|---|---|---|
+| Files only | 30/30 | 9 | 37 s | 333k | $3.73 |
+| Graph, raw Cypher | 30/30 | 3 | 11 s | 119k | $1.67 |
+| Graph, named questions | 30/30 | 3.5 | 13 s | 132k | $2.45 |
+
+What this shows: **accuracy was 100% everywhere, so the graph did not make the agent more correct at this scale.** A capable agent with a shell writes a script over 384 small JSON files and gets the right answer. What the graph changes is the cost of getting there: about a third of the turns and tokens, and about a third of the time. The gain is on questions that aggregate across runs, nights and issues (`regressions` 9 turns to 3 or 4, `fixed` 10 to 3, `came_back` 10 to 3 or 4). On single lookups (`mul_runs`, `csr_hits`) all three setups take 3 turns.
+
+What it does not show: **the named questions did not beat raw Cypher.** Once the Cypher tool's description carried the graph schema, plain Cypher was as good or slightly better. The named-question setup cost more mainly because of one question, `verified`, that has no named question: in 2 of 3 repeats those agents took 23 turns, wandering between Cypher and file tools before answering correctly. Caveats: one agent, 3 repeats, small data, and I tuned the tool descriptions after a 9-run pilot (`results/pilot_v1.jsonl`, kept) that used `regressions`, `unverified` and `mul_runs`, so those three are not a clean test. At 960 runs a files-only agent has 6.9 MB to get through, and I have not run the agent eval there. `results/agent_eval.png`, `results/agent_runs.jsonl`
+
+**4. Does it help when the question needs a join?** Six multi-hop questions, each joining runs, bugs, issues and pull requests (for example, which merged PRs closed an issue whose bug still appears in the last night), with the agent capped at 8 turns. Same setups, 3 repeats, 54 runs, model `claude-sonnet-5`.
+
+| Setup | Correct | Turns (median) | Time (median) | Input tokens (median) | Reported cost, 18 runs |
+|---|---|---|---|---|---|
+| Files only | 8/18 (44%) | 9 | 39 s | 328k | $2.23 |
+| Graph, raw Cypher | 15/18 (83%) | 5 | 21 s | 210k | $1.69 |
+| Graph, named questions | 17/18 (94%) | 5.5 | 22 s | 226k | $1.52 |
+
+Here the graph does make the agent more reliable, with one precise meaning: **it finishes inside the turn budget.** All 14 wrong results were runs that ran out of turns without giving an answer; no setup returned a wrong answer. Files-only against the named-question setup is 8/18 against 17/18 (Fisher exact p = 0.003); against raw Cypher it is p = 0.04. The cap is my choice, and the first experiment, with 30 turns and single-hop questions, had no failures in any setup, so the claim is about budgeted agents and joins, not about correctness in general. One question, `late_runs`, defeated every setup at least once.
+
+**5. Does it still help on data I did not generate?** Six questions about AVA's own GitHub history (76 issues, 124 PRs, 287 commits). The links come from GitHub itself, and the answers are plain Python over the raw snapshot, so nothing here depends on my fault injector. Same setups, 3 repeats, 8-turn cap, 54 runs.
+
+| Setup | Correct | Turns (median) | Reported cost, 18 runs |
+|---|---|---|---|
+| Files only | 14/18 (78%) | 5 | $1.66 |
+| Graph, raw Cypher | 12/18 (67%) | 6 | $1.86 |
+| Graph, named questions | 15/18 (83%) | 4.5 | $1.81 |
+
+**No setup is better here**: none of the differences is significant (p ≥ 0.4). Two files of 200 items and 287 commits are small enough to read with a script, and the agents in the graph setups did not call the graph tools in 10 of 18 runs. Three of the 13 misses were format errors: the agent listed the matching items when the question asked for a count (correct sets, wrong answer line). I kept the strict scoring. The graph's advantage in experiments 3 and 4 comes from joining many runs, issues and PRs, and it disappears when the data is small. Both findings are in the results folder.
 
 ## How I use Relate, and why
 
 | | |
 |---|---|
-| **Mode** | Single file: `store/ava.rl` |
-| **Why that mode** | The graph belongs next to the runs it describes. One file can be committed, attached to a CI artefact or copied to another machine, and it opens with no server. Judges can inspect it directly. |
-| **Where the data lives** | `store/ava.rl` (committed). Sources are AVA's own artefacts under `fixtures/reports/<run_id>/`: `bug_report*.json` and the ISS commit log. |
-| **Query language** | Cypher, through the `relate-db` Python client |
-| **Writes** | Every write is a `MERGE` on a natural key, guarded by uniqueness constraints, so re-ingesting a run changes nothing |
+| **Mode** | Single file: `store/ava.rl` (real and synthetic runs, AVA's issue history) and `store/campaign.rl` (the 384-run campaign). Both are committed. |
+| **Why that mode** | The graph belongs next to the runs it describes. One file can be committed, attached to a CI artefact or copied to another machine, and it opens with no server. The MCP server opens it per call, so a coding agent needs no setup beyond one line of config. |
+| **Where the data lives** | `store/*.rl`, rebuilt from the committed inputs in `fixtures/` (see Reproduce). Report paths in the stores are relative, never absolute, and a test checks that. |
+| **Query language** | Cypher, through the `relate-db` 1.5 Python client |
+| **Writes** | Every write is a `MERGE` on a natural key under uniqueness constraints, so re-ingesting changes nothing |
+| **Relate features used** | Uniqueness constraints on every node key; parameterised Cypher throughout; `UNWIND` for bulk coverage writes; `OPTIONAL MATCH`, list comprehensions and `reduce` for the time-based questions (`returned`, `unverified`); `read_only=True` for the agent's Cypher tool, so the engine itself refuses writes and leaves the file's bytes unchanged. |
+| **Limits I hit** | A store allows one open at a time, even read-only while a writer holds it, so the MCP server opens it per call and CLI use during a call can fail with `storage locked`. Opening a store for writing rewrites its bytes, which makes git show it modified; the eval works on copies and `git checkout store/` restores it. |
+| **Not used** | Vector search, and Relate's own agent skill and MCP endpoint (listed on relatedb.ai). I wrote a small MCP server instead so the agent gets named domain questions and a schema-aware Cypher tool, and I have not compared it with Relate's. |
 
-### What the graph models
+## What the graph models
 
 ```
 (:Run)-[:HAS_REPORT]->(:Report)-[:FOUND]->(:Mismatch)-[:INSTANCE_OF]->(:Signature)-[:ON]->(:Instruction)
-(:Report)-[:COMPARED {side}]->(:Log {sha256})
-(:Mismatch)-[:AT]->(:PC)
-(:Run)-[:EXECUTED {count}]->(:Instruction)
-(:Signature)-[:TRACKED_BY]->(:Issue)
+(:Report)-[:COMPARED {side}]->(:Log {sha256})        (:Report)-[:NOT_COMPARED {side}]->(:Field)
+(:Mismatch)-[:AT]->(:PC)                             (:Run)-[:EXECUTED {count}]->(:Instruction)
+(:Signature)-[:TRACKED_BY]->(:Issue)                 (:PR)-[:CLOSES]->(:Issue)
+(:Commit)-[:REFERENCES]->(:Issue|:PR)                (:Commit)-[:MERGES]->(:PR)
+(:Run)-[:AT_COMMIT]->(:Commit)
 ```
 
-A **Signature** is the root-cause key: the same kind of divergence (`REGMISMATCH`, `MEMMISMATCH`, …) on the same field of the same instruction. Three runs that each report `x10 write-back mismatch` on `mul` are three `Mismatch` nodes and one `Signature`. That one edge is what turns a list into a history.
+A **Signature** is the root-cause key: `sha256("type|field|mnemonic")[:12]`, so the same kind of divergence on the same field of the same instruction is one bug wherever and whenever it shows. Ninety-two campaign runs that report a `mul` write-back mismatch are 92 `Run` nodes and one `Signature`. That one edge turns a list into a history, and it joins the runs to the issue that tracks the bug and the PR that closed it. The reference ISA (RV32IM) is seeded as `Instruction` nodes, so "never executed" is a missing `EXECUTED` edge, and "never compared" is a `NOT_COMPARED` edge from a report to a `Field`.
 
-The reference ISA (RV32IM by default) is seeded as `Instruction` nodes, so "never executed" is a question about a missing `EXECUTED` edge rather than something I have to compute by hand.
+## The morning brief
 
-## Run it
+`avag --store store/campaign.rl brief` prints one page of markdown: what is new in the latest run, what disappeared, which closed issues still fail, which bugs came back after a close, which recurring bugs have no issue, and which fields were never compared. Every line is a named question, so each can be asked again on its own. CI writes it to the job summary. `--out brief.md` saves it.
 
-```bash
-python -m venv .venv && . .venv/bin/activate        # Windows: .venv\Scripts\activate
+## Questions
+
+`avag questions` lists them; `avag ask <name>` runs one.
+
+| Name | Asks |
+|---|---|
+| `clusters` | Which mismatches are the same bug? |
+| `variants` | Which signatures hide more than one corruption pattern? |
+| `untracked` | Which recurring bugs have no issue yet? |
+| `regressions` / `fixed` | Which bugs appeared in, or disappeared from, the latest run? |
+| `returned` | Which bugs came back after their issue was closed, after a gap? |
+| `intermittent` | Which bugs vanished for a run date and came back, fixed or not? |
+| `unverified` | Which issues are closed while their bug still shows up in the latest run? |
+| `hotspots` | Which instructions break most relative to how often they run? |
+| `untested` | Which reference instructions has no run executed? |
+| `blindspots` | Which fields has no run compared, because one side never reported them? |
+| `issues` | Which issues drew the most commits, and which PRs closed them? |
+
+Also `avag show <signature-prefix>`, `avag link <signature> <issue>`, `avag cypher "<query>"`.
+
+## Setup
+
+```powershell
+python -m venv .venv; .\.venv\Scripts\Activate.ps1      # Linux/macOS: . .venv/bin/activate
 pip install -e ".[dev]"
+python -m pytest -q                                      # 20 tests
 
-avag ingest fixtures/reports      # builds store/ava.rl
-avag ask clusters                 # same bug across runs
-avag ask untracked                # recurring bugs with no issue
-avag ask regressions              # new in the latest run
-avag ask fixed                    # gone from the latest run
-avag ask hotspots                 # failures vs how often the instruction ran
-avag ask untested                 # reference instructions never executed
-avag show d31618                  # every occurrence of one bug, with repro commands
-avag link d31618 HUNT-001/ai-chip-design-platform#191 --title "mul write-back"
-avag cypher "MATCH (s:Signature)<-[:INSTANCE_OF]-(m) RETURN s.mnemonic, count(m)"
+avag --store store/ava.rl ask clusters                   # the committed store opens as is
+avag --store store/ava.rl ask blindspots
+avag --store store/campaign.rl ask unverified
 ```
 
-Point it at a real AVA checkout with `avag ingest ../ai-chip-design-platform/sim_runs`. Each directory holding `bug_report*.json` is one run, named as AVA names it.
+Opening a store rewrites a few bytes, so git may show it as modified; `git checkout store/` resets it.
 
-Sample output on the bundled fixtures (three nightly runs):
+## For coding agents (MCP)
 
+`.mcp.json` registers the stdio server (`python -m avagraph.mcp_server`), so Claude Code in this folder picks it up after you approve it. It exposes `ask` (the named questions), `show_signature`, `cypher` (opened with Relate's `read_only=True`, so it cannot write, and it carries the schema in its description) and `link_issue`, the only tool that writes. Any MCP client can run `avag-mcp --store store/ava.rl`.
+
+## Reproduce
+
+Needs a checkout of AVA next to this repo (read only, I never modify it). Recorded against AVA commit `7488ff8`.
+
+```powershell
+python scripts/import_ibex.py --ava ..\ai-chip-design-platform --out fixtures/ibex   # real Ibex vs Spike: convert, cut, compare
+python scripts/export_github.py --ava ..\ai-chip-design-platform --out fixtures/github   # issues, PRs, #NNN references
+python scripts/campaign.py --ava ..\ai-chip-design-platform                          # 384 runs + truth.json (truth.json is deterministic)
+
+avag --store store/ava.rl ingest fixtures/reports
+avag --store store/ava.rl ingest fixtures/ibex
+avag --store store/ava.rl github fixtures/github
+
+tar -xzf fixtures/campaign/runs.tar.gz -C <scratch>                                 # then, from <scratch>:
+avag --store <repo>/store/campaign.rl ingest runs
+avag --store <repo>/store/campaign.rl github <repo>/fixtures/campaign/github
+
+python scripts/score_graph.py --store store/campaign.rl                              # experiment 1
+python scripts/campaign.py --ava ..\ai-chip-design-platform --out big --configs 20   # 960 runs
+python scripts/bench_scale.py --runs big/runs                                        # experiment 2
+pip install -e ".[eval]"; python scripts/agent_eval.py prepare; python scripts/agent_eval.py run --repeat 3; python scripts/agent_eval.py report   # experiment 3, needs Claude Code
+python scripts/agent_eval.py run --set hard --repeat 3 --max-turns 8; python scripts/agent_eval.py report --set hard   # experiment 4: six multi-hop questions
+python scripts/agent_eval.py prepare --set real; python scripts/agent_eval.py run --set real --repeat 3 --max-turns 8; python scripts/agent_eval.py report --set real   # experiment 5: AVA's own GitHub history
 ```
-signature     type          field     instr  hits  runs  run_ids
-d31618c58a41  REGMISMATCH   rd_val    mul    3     3     run-2026-12-03,run-2026-12-02,run-2026-12-01
-596433ed2071  MEMMISMATCH   mem_addr  sw     1     1     run-2026-12-01
-d48cefbb49f0  TRAPMISMATCH  trap      addi   1     1     run-2026-12-02
-```
 
-## Tests
+## The data, and what is real
 
-```bash
-pytest -q
-```
+- **`fixtures/ibex/`**: four real Ibex vs Spike runs from AVA's `validation/ibex` (arith_branch, csr, loadstore, muldiv), converted and compared with AVA's own tools. **They contain no mismatches.** What they give the graph is coverage and `blindspots`: Ibex's tracer reports no CSRs, privilege mode or traps, so no real run has ever compared those.
+- **`fixtures/reports/`**: three small synthetic runs built from AVA's sample logs, which supply the bug clusters in the CLI examples.
+- **`fixtures/campaign/`**: fault injection on the real Ibex traces. The faults are mine, not RTL bugs, and each run goes through AVA's comparator unchanged. `truth.json` records what was injected; the issue and PR snapshot there is synthetic.
+- **`fixtures/github/`**: AVA's real issue history (287 commits, 76 issues, 124 PRs as of Dec 4). No AVA issue names a signature yet, so `unverified` is empty on the real history and the graph links issues to bugs only when an issue's text contains the exact signature.
 
-They cover the RV32IM decoder, report parsing, clustering across runs, idempotent ingest, the fixed/regression views, coverage gaps, issue linking and the CLI writing a persistent store.
+## What I built, and what I used
+
+I built the graph model, ingest, queries, CLI, MCP server, import and campaign scripts, scorer, benchmark and eval harness in this repo. I used AVA (my own project, read only) for the reports and the comparator, `relate-db` for the store, Claude Code as the agent under test, and `matplotlib` for the charts.
 
 ## Layout
 
 ```
-src/avagraph/isa.py       RV32IM reference set and decoder (used when a record has no disasm)
-src/avagraph/model.py     reads bug_report.json and commit logs; no database code
-src/avagraph/store.py     schema, MERGE-based ingest, issue links
-src/avagraph/queries.py   the named questions, in Cypher
-src/avagraph/cli.py       avag
-fixtures/reports/         AVA comparator output for three runs
-store/ava.rl              the Relate store built from them
+src/avagraph/    isa.py decoder, model.py report parsing, store.py schema and ingest, queries.py, cli.py, mcp_server.py
+scripts/         import_ibex, export_github, campaign, score_graph, bench_scale, agent_eval, demo.ps1
+fixtures/        ibex/ reports/ github/ campaign/
+store/           ava.rl, campaign.rl
+results/         charts and the raw numbers behind every table above
+docs/DEMO.md     demo script and storyboard
 ```
-
-## Roadmap to the Dec 11 submission
-
-- [x] Graph model, idempotent ingest, six questions, CLI, tests
-- [ ] Ingest real Ibex vs Spike runs from AVA's `validation/ibex`
-- [ ] Import GitHub issues and PRs (`#NNN` references in commit messages) as `Issue` and `PR` nodes
-- [ ] Expose the questions over MCP so a coding agent can ask the graph before it files a bug
-- [ ] 1–2 minute demo video
 
 ## License
 

@@ -1,0 +1,59 @@
+{
+ "files": {
+  "runs": 18,
+  "accuracy": 0.778,
+  "median_turns": 5.0,
+  "median_seconds": 19.85,
+  "median_input_tokens": 197338.0,
+  "total_cost_usd": 1.66,
+  "errors": 2,
+  "median_graph_calls": 0.0,
+  "by_question": {
+   "r_busy_closed": "3/3",
+   "r_pr_busy": "2/3",
+   "r_open_merged": "3/3",
+   "r_two_closers": "3/3",
+   "r_closed_orphans": "1/3",
+   "r_merged_noclose": "2/3"
+  }
+ },
+ "cypher": {
+  "runs": 18,
+  "accuracy": 0.667,
+  "median_turns": 6.0,
+  "median_seconds": 25.0,
+  "median_input_tokens": 222739.0,
+  "total_cost_usd": 1.86,
+  "errors": 6,
+  "median_graph_calls": 1.0,
+  "by_question": {
+   "r_busy_closed": "1/3",
+   "r_pr_busy": "3/3",
+   "r_open_merged": "3/3",
+   "r_two_closers": "2/3",
+   "r_closed_orphans": "1/3",
+   "r_merged_noclose": "2/3"
+  }
+ },
+ "graph": {
+  "runs": 18,
+  "accuracy": 0.833,
+  "median_turns": 4.5,
+  "median_seconds": 22.15,
+  "median_input_tokens": 179534.0,
+  "total_cost_usd": 1.81,
+  "errors": 2,
+  "median_graph_calls": 0.0,
+  "by_question": {
+   "r_busy_closed": "3/3",
+   "r_pr_busy": "3/3",
+   "r_open_merged": "3/3",
+   "r_two_closers": "2/3",
+   "r_closed_orphans": "2/3",
+   "r_merged_noclose": "2/3"
+  }
+ },
+ "_models": [
+  "claude-sonnet-5"
+ ]
+}

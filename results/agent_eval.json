@@ -1,47 +1,68 @@
 {
  "files": {
-  "runs": 3,
+  "runs": 30,
   "accuracy": 1.0,
-  "median_turns": 7,
-  "median_seconds": 41.9,
-  "median_input_tokens": 294376,
-  "total_cost_usd": 0.52,
+  "median_turns": 9.0,
+  "median_seconds": 36.95,
+  "median_input_tokens": 333337.0,
+  "total_cost_usd": 3.73,
   "errors": 0,
-  "median_graph_calls": 0,
+  "median_graph_calls": 0.0,
   "by_question": {
-   "regressions": "1/1",
-   "unverified": "1/1",
-   "mul_runs": "1/1"
+   "regressions": "3/3",
+   "fixed": "3/3",
+   "unverified": "3/3",
+   "verified": "3/3",
+   "untracked": "3/3",
+   "widest": "3/3",
+   "mul_runs": "3/3",
+   "pc_first": "3/3",
+   "csr_hits": "3/3",
+   "came_back": "3/3"
   }
  },
  "cypher": {
-  "runs": 3,
+  "runs": 30,
   "accuracy": 1.0,
-  "median_turns": 11,
-  "median_seconds": 39.2,
-  "median_input_tokens": 460226,
-  "total_cost_usd": 0.42,
+  "median_turns": 3.0,
+  "median_seconds": 10.8,
+  "median_input_tokens": 119268.0,
+  "total_cost_usd": 1.67,
   "errors": 0,
-  "median_graph_calls": 9,
+  "median_graph_calls": 1.0,
   "by_question": {
-   "regressions": "1/1",
-   "unverified": "1/1",
-   "mul_runs": "1/1"
+   "regressions": "3/3",
+   "fixed": "3/3",
+   "unverified": "3/3",
+   "verified": "3/3",
+   "untracked": "3/3",
+   "widest": "3/3",
+   "mul_runs": "3/3",
+   "pc_first": "3/3",
+   "csr_hits": "3/3",
+   "came_back": "3/3"
   }
  },
  "graph": {
-  "runs": 3,
+  "runs": 30,
   "accuracy": 1.0,
-  "median_turns": 9,
-  "median_seconds": 26.3,
-  "median_input_tokens": 368723,
-  "total_cost_usd": 0.35,
+  "median_turns": 3.5,
+  "median_seconds": 13.35,
+  "median_input_tokens": 131525.0,
+  "total_cost_usd": 2.45,
   "errors": 0,
-  "median_graph_calls": 7,
+  "median_graph_calls": 1.5,
   "by_question": {
-   "regressions": "1/1",
-   "unverified": "1/1",
-   "mul_runs": "1/1"
+   "regressions": "3/3",
+   "fixed": "3/3",
+   "unverified": "3/3",
+   "verified": "3/3",
+   "untracked": "3/3",
+   "widest": "3/3",
+   "mul_runs": "3/3",
+   "pc_first": "3/3",
+   "csr_hits": "3/3",
+   "came_back": "3/3"
   }
  }
 }
