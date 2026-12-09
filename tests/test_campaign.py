@@ -162,3 +162,19 @@ def test_fingerprint_splits_the_merged_faults_and_is_scored_from_the_graph(tmp_p
     assert gc["by_signature"] == {"pair_precision": 0.868, "pair_recall": 1.0}
     assert gc["by_signature_and_fingerprint"] == {"pair_precision": 1.0, "pair_recall": 1.0}
     assert len(v) == 1 and v[0]["instr"] == "mul" and sorted(v[0]["masks"]) == ["0x1", "0xffff0000"]
+
+
+def test_bug_picture_reads_its_labels_from_the_store(tmp_path):
+    spec = importlib.util.spec_from_file_location("draw_bug", ROOT / "scripts" / "draw_bug.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    db = tmp_path / "c.rl"
+    shutil.copy(ROOT / "store" / "campaign.rl", db)
+    c = store.connect(str(db))
+    try:
+        d = mod.collect(c, "144eab")
+    finally:
+        c.close()
+    assert d["sig"]["instr"] == "mulh" and d["masks"] == ["0x80000000"]
+    assert d["issue"]["ref"].endswith("#6") and d["issue"]["prs"] == ["ava-campaign/core#106"]
+    assert d["closed_night"] == 5 and sorted(n for n, k in d["hits"].items() if k) == [2, 3, 4, 10, 11, 12]

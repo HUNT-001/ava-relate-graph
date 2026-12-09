@@ -11,9 +11,24 @@
 
 None of that is answerable from one report. All of it is a short query once runs, reports, bugs, instructions, issues, PRs and commits are nodes in one graph. This project builds that graph in [Relate](https://relatedb.ai/) (the hackathon theme, "Context, Connected") and gives it to people through a CLI and to coding agents through an MCP server.
 
+![One bug as the graph holds it: its instruction, corruption pattern, issue, the PR that closed it, and the nights it was reported](docs/bug_graph.png)
+
+One bug as the graph holds it: its instruction, its corruption pattern, the issue that tracks it, the PR that closed that issue, and the nights it was reported. The dashed line is the night the issue was closed; the bug came back on night 10. `python scripts/draw_bug.py --sig 144eab` redraws it from the store.
+
+## Try it in 60 seconds
+
+No server, no API key, no network. The graph is a committed file.
+
+```powershell
+python -m venv .venv; .\.venv\Scripts\Activate.ps1      # Linux/macOS: . .venv/bin/activate
+pip install -e ".[dev]"
+avag --store store/campaign.rl brief                     # one page: what changed, what is broken, what is untracked
+avag --store store/campaign.rl ask unverified            # closed issues whose bug still fires
+```
+
 ## What I measured
 
-Three experiments, all reproducible from this repo. The agent result is mixed, and I report it as it came out.
+Five experiments, all reproducible from this repo. The agent results are mixed, and I report them as they came out.
 
 **1. The graph's answers match what I injected.** I injected 11 known faults into real Ibex traces over 12 simulated nights (384 runs, every run compared by AVA's own comparator). Expected answers come from my injection record, never from the graph.
 
@@ -21,7 +36,11 @@ Three experiments, all reproducible from this repo. The agent result is mixed, a
 |---|---|---|
 | `regressions`, `fixed`, `untracked`, `unverified`, `returned` | 1.00 | 1.00 |
 
-`returned` first scored 0.33: a bug that merely vanished for a night looks like one that came back, so it over-reported. It now asks for evidence of a fix, a bug seen again after its issue was closed, with at least one run date in between, and scores 1.00 (one true return in 11 faults, so read that as "no false positives here", not as proof). The looser question is kept as `intermittent` and still flags a flaky `addi`. The signature (below) merges two different `mul` faults into one bug (pair precision 0.87, recall 1.00) and blames a wrong branch target on the `add` that follows the `bne`. Those are limits of "type + field + instruction" as a bug identity. I kept the signature unchanged and added a `Fingerprint` under it: the bits that differ between the RTL and ISS values (`rtl XOR iss`). Read back from the graph, signature plus fingerprint scores pair precision 1.00, recall 1.00, and `variants` lists the signature that hides two patterns (`0x1` and `0xffff0000`). Two cautions: I chose the fingerprint after seeing which pair merged, and it only works for faults that flip a fixed set of bits. A bug whose wrong value depends on its operands would split into many fingerprints, so treat it as a second opinion, not as the bug identity. `results/graph_vs_truth.json`
+`returned` first scored 0.33: a bug that merely vanished for a night looks like one that came back, so it over-reported. It now asks for evidence of a fix, a bug seen again after its issue was closed, with at least one run date in between, and scores 1.00 (one true return in 11 faults, so read that as "no false positives here", not as proof). The looser question is kept as `intermittent` and still flags a flaky `addi`.
+
+The signature (below) merges two different `mul` faults into one bug (pair precision 0.87, recall 1.00) and blames a wrong branch target on the `add` that follows the `bne`. Those are limits of "type + field + instruction" as a bug identity.
+
+I kept the signature unchanged and added a `Fingerprint` under it: the bits that differ between the RTL and ISS values (`rtl XOR iss`). Read back from the graph, signature plus fingerprint scores pair precision 1.00, recall 1.00, and `variants` lists the signature that hides two patterns (`0x1` and `0xffff0000`). Two cautions: I chose the fingerprint after seeing which pair merged, and it only works for faults that flip a fixed set of bits. A bug whose wrong value depends on its operands would split into many fingerprints, so treat it as a second opinion, not as the bug identity. `results/graph_vs_truth.json`
 
 **2. Scale.** The same question ("which mismatches are the same bug?") against the graph and against a plain scan of the JSON files, with the same parser. Both give identical answers at every size.
 
@@ -87,6 +106,7 @@ Here the graph does make the agent more reliable, with one precise meaning: **it
 (:Signature)-[:TRACKED_BY]->(:Issue)                 (:PR)-[:CLOSES]->(:Issue)
 (:Commit)-[:REFERENCES]->(:Issue|:PR)                (:Commit)-[:MERGES]->(:PR)
 (:Run)-[:AT_COMMIT]->(:Commit)
+(:Mismatch)-[:HAS_FINGERPRINT]->(:Fingerprint {mask})-[:REFINES]->(:Signature)
 ```
 
 A **Signature** is the root-cause key: `sha256("type|field|mnemonic")[:12]`, so the same kind of divergence on the same field of the same instruction is one bug wherever and whenever it shows. Ninety-two campaign runs that report a `mul` write-back mismatch are 92 `Run` nodes and one `Signature`. That one edge turns a list into a history, and it joins the runs to the issue that tracks the bug and the PR that closed it. The reference ISA (RV32IM) is seeded as `Instruction` nodes, so "never executed" is a missing `EXECUTED` edge, and "never compared" is a `NOT_COMPARED` edge from a report to a `Field`.
@@ -120,14 +140,14 @@ Also `avag show <signature-prefix>`, `avag link <signature> <issue>`, `avag cyph
 ```powershell
 python -m venv .venv; .\.venv\Scripts\Activate.ps1      # Linux/macOS: . .venv/bin/activate
 pip install -e ".[dev]"
-python -m pytest -q                                      # 20 tests
+python -m pytest -q                                      # 28 tests
 
 avag --store store/ava.rl ask clusters                   # the committed store opens as is
 avag --store store/ava.rl ask blindspots
 avag --store store/campaign.rl ask unverified
 ```
 
-Opening a store rewrites a few bytes, so git may show it as modified; `git checkout store/` resets it.
+Opening a store rewrites a few bytes, so git may show it as modified; `git checkout store/` resets it (not while you have uncommitted rebuilt stores).
 
 ## For coding agents (MCP)
 
@@ -151,6 +171,7 @@ avag --store <repo>/store/campaign.rl ingest runs
 avag --store <repo>/store/campaign.rl github <repo>/fixtures/campaign/github
 
 python scripts/score_graph.py --store store/campaign.rl                              # experiment 1
+python scripts/draw_bug.py --store store/campaign.rl --sig 144eab                    # the picture above (needs matplotlib)
 python scripts/campaign.py --ava ..\ai-chip-design-platform --out big --configs 20   # 960 runs
 python scripts/bench_scale.py --runs big/runs                                        # experiment 2
 pip install -e ".[eval]"; python scripts/agent_eval.py prepare; python scripts/agent_eval.py run --repeat 3; python scripts/agent_eval.py report   # experiment 3, needs Claude Code
@@ -172,12 +193,12 @@ I built the graph model, ingest, queries, CLI, MCP server, import and campaign s
 ## Layout
 
 ```
-src/avagraph/    isa.py decoder, model.py report parsing, store.py schema and ingest, queries.py, cli.py, mcp_server.py
-scripts/         import_ibex, export_github, campaign, score_graph, bench_scale, agent_eval, demo.ps1
+src/avagraph/    isa.py decoder, model.py report parsing, store.py schema and ingest, queries.py, brief.py, cli.py, mcp_server.py
+scripts/         import_ibex, export_github, campaign, score_graph, bench_scale, agent_eval, draw_bug, demo.ps1
 fixtures/        ibex/ reports/ github/ campaign/
 store/           ava.rl, campaign.rl
 results/         charts and the raw numbers behind every table above
-docs/DEMO.md     demo script and storyboard
+docs/            DEMO.md (demo script and storyboard), bug_graph.png
 ```
 
 ## License
