@@ -178,3 +178,28 @@ def test_bug_picture_reads_its_labels_from_the_store(tmp_path):
     assert d["sig"]["instr"] == "mulh" and d["masks"] == ["0x80000000"]
     assert d["issue"]["ref"].endswith("#6") and d["issue"]["prs"] == ["ava-campaign/core#106"]
     assert d["closed_night"] == 5 and sorted(n for n, k in d["hits"].items() if k) == [2, 3, 4, 10, 11, 12]
+
+
+def test_sqlite_baseline_holds_the_same_facts_and_answers_the_hard_questions(tmp_path):
+    from avagraph import sqlbase
+    spec = importlib.util.spec_from_file_location("agent_eval", ROOT / "scripts" / "agent_eval.py")
+    ev = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ev)
+    t = json.loads((CAMP / "truth.json").read_text(encoding="utf-8"))
+    hard = {q: e for q, _, e in ev.questions_hard(t)}
+    with tarfile.open(CAMP / "runs.tar.gz") as tf:
+        tf.extractall(tmp_path, filter="data") if hasattr(tarfile, "data_filter") else tf.extractall(tmp_path)
+    db = tmp_path / "c.sqlite"
+    assert sqlbase.build(db, tmp_path / "runs", CAMP / "github") == {"runs": 384, "mismatches": 312}
+    q = lambda sql: sqlbase.query_readonly(str(db), sql)
+    assert {r["n"] for r in q("""SELECT DISTINCT p.number AS n FROM prs p JOIN pr_closes c ON c.pr_number = p.number
+        JOIN issues i ON i.number = c.issue_number JOIN signature_issue si ON si.issue_number = i.number
+        JOIN mismatches m ON m.signature = si.signature JOIN runs r ON r.id = m.run_id
+        WHERE p.merged_at IS NOT NULL AND i.state = 'closed' AND r.night = 12""")} == hard["pr_unverified"]
+    assert {q("""SELECT count(DISTINCT m.run_id) AS n FROM mismatches m
+        WHERE m.signature NOT IN (SELECT signature FROM signature_issue)""")[0]["n"]} == hard["untracked_runs"]
+    assert {q("""SELECT count(DISTINCT m.run_id) AS n FROM issues i JOIN signature_issue si ON si.issue_number = i.number
+        JOIN mismatches m ON m.signature = si.signature JOIN runs r ON r.id = m.run_id
+        WHERE i.state = 'closed' AND r.started_at > i.closed_at""")[0]["n"]} == hard["late_runs"]
+    with __import__("pytest").raises(Exception):
+        q("DELETE FROM runs")

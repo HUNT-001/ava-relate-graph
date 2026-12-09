@@ -40,11 +40,14 @@ from avagraph.model import signature  # noqa: E402
 TRUTH = ROOT / "fixtures" / "campaign" / "truth.json"
 WORK = Path(tempfile.gettempdir()) / "ava-eval"
 OUT = ROOT / "results"
-CONDITIONS = ["files", "cypher", "graph"]
+CONDITIONS = ["files", "cypher", "graph", "sql"]
+DEFAULT_RUN = ["files", "cypher", "graph"]          # sql is the baseline; ask for it with --conditions
+SERVER = {"cypher": "ava-graph", "graph": "ava-graph", "sql": "ava-sql"}
 TOOLS = {
     "files": "Read,Grep,Glob,Write,Bash(python:*),Bash(python3:*)",
     "cypher": "Read,Grep,Glob,Write,Bash(python:*),Bash(python3:*),mcp__ava-graph__cypher",
     "graph": "Read,Grep,Glob,Write,Bash(python:*),Bash(python3:*),mcp__ava-graph",
+    "sql": "Read,Grep,Glob,Write,Bash(python:*),Bash(python3:*),mcp__ava-sql__sql",
 }
 
 PREAMBLE = """You are triaging a RISC-V verification campaign: 12 nights of runs comparing an RTL core with the Spike ISS.
@@ -73,6 +76,8 @@ EXTRA = {
     "cypher": "The same data is loaded in a Relate graph store; the ava-graph MCP server's cypher tool queries it "
               "(labels: Run, Report, Mismatch, Signature, Instruction, Issue, PR, Commit).",
     "graph": "The same data is loaded in a Relate graph store; use the ava-graph MCP server's tools.",
+    "sql": "The same data is loaded in a SQLite database; the ava-sql MCP server's sql tool runs read-only SQL on it "
+           "(tables: runs, mismatches, issues, prs, pr_closes, commits, commit_refs, commit_merges, signature_issue).",
 }
 
 
@@ -245,7 +250,13 @@ def prepare(args) -> None:
                 p.unlink()                  # not needed for these questions; keeps the folders lean
             shutil.copytree(ROOT / "fixtures" / "campaign" / "github", d / "github")
         servers = {}
-        if c != "files":
+        if c == "sql":
+            from avagraph import sqlbase
+            db = d / "campaign.sqlite"
+            sqlbase.build(db, None if qset == "real" else d / "runs", d / "github")
+            servers["ava-sql"] = {"command": sys.executable,
+                                  "args": [str(ROOT / "scripts" / "sql_mcp.py"), "--db", str(db)]}
+        elif c != "files":
             # A launcher that puts the repo's src/ on the path: works whether or not the package is
             # installed, and needs no "env" (on Windows a partial environment can stop Python starting).
             launcher = d / "ava_graph_mcp.py"
@@ -266,7 +277,9 @@ def preflight(cond: str, qset: str = "base") -> None:
                  "params": {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "preflight", "version": "0"}}},
                 {"jsonrpc": "2.0", "id": 2, "method": "tools/list"},
                 {"jsonrpc": "2.0", "id": 3, "method": "tools/call",
-                 "params": {"name": "cypher", "arguments": {"query": "MATCH (r:Run) RETURN count(r) AS n"}}}]
+                 "params": {"name": "sql" if name == "ava-sql" else "cypher",
+                            "arguments": {"query": "SELECT count(*) AS n FROM runs" if name == "ava-sql"
+                                          else "MATCH (r:Run) RETURN count(r) AS n"}}}]
         p = subprocess.run([srv["command"], *srv["args"]], cwd=_work(qset, cond), capture_output=True, text=True,
                            input="".join(json.dumps(m) + "\n" for m in msgs), timeout=60)
         out = [json.loads(x) for x in p.stdout.splitlines() if x.strip()]
@@ -337,7 +350,7 @@ def run(args) -> None:
             out = st["result"] or {"result": p.stdout[-1500:], "is_error": True}
         except subprocess.TimeoutExpired:
             st, out = {"tools": {}, "mcp": {}}, {"result": "", "is_error": True, "timeout": True}
-        graph_ok = c == "files" or st["mcp"].get("ava-graph") == "connected"
+        graph_ok = c == "files" or st["mcp"].get(SERVER[c]) == "connected"
         got = norm(out.get("result", ""))
         u = out.get("usage") or {}
         rec = {"q": qid, "condition": c, "rep": rep, "correct": got == exp,
@@ -348,7 +361,7 @@ def run(args) -> None:
                                + (u.get("cache_creation_input_tokens") or 0),
                "output_tokens": u.get("output_tokens"), "error": bool(out.get("is_error")),
                "valid": graph_ok, "mcp": st["mcp"], "tools": st["tools"],
-               "graph_calls": sum(v for k, v in st["tools"].items() if k.startswith("mcp__ava-graph")),
+               "graph_calls": sum(v for k, v in st["tools"].items() if k.startswith("mcp__ava-")),
                "answer_text": (out.get("result") or "")[-1500:]}
         with open(log, "a", encoding="utf-8") as fh:
             fh.write(json.dumps(rec) + "\n")
@@ -403,8 +416,8 @@ def plot(summary: dict, qset: str = 'base') -> None:
         print("chart skipped: pip install matplotlib (or pip install -e .[eval]) and re-run `report`")
         return
     ink, muted, grid = "#1f1f1f", "#6b6b6b", "#e6e6e6"
-    color = {"files": "#f47230", "cypher": "#00b894", "graph": "#257de0"}
-    label = {"files": "Files only", "cypher": "Graph, raw Cypher", "graph": "Graph, named questions"}
+    color = {"files": "#f47230", "cypher": "#00b894", "graph": "#257de0", "sql": "#8e5bd6"}
+    label = {"files": "Files only", "cypher": "Graph, raw Cypher", "graph": "Graph, named questions", "sql": "SQLite, raw SQL"}
     cs = list(summary)
     panels = [("accuracy", "Answers fully correct", lambda v: f"{v:.0%}"),
               ("median_input_tokens", "Input tokens per question (median)", lambda v: f"{v / 1e3:,.0f}k"),
@@ -436,7 +449,7 @@ def main(argv=None) -> int:
     pp.add_argument("--set", choices=list(QSETS), default="base")
     p = sub.add_parser("run")
     p.add_argument("--repeat", type=int, default=3)
-    p.add_argument("--conditions", default=",".join(CONDITIONS))
+    p.add_argument("--conditions", default=",".join(DEFAULT_RUN), help="any of: " + ", ".join(CONDITIONS))
     p.add_argument("--set", choices=list(QSETS), default="base",
                    help="base: 10 single-hop questions; hard: 6 multi-hop joins across runs, issues and PRs; real: 6 questions on AVA's own GitHub history")
     p.add_argument("--only", help="comma-separated question ids")
