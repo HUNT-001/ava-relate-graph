@@ -199,6 +199,17 @@ python scripts/agent_eval.py prepare --set real; python scripts/agent_eval.py ru
 - **`fixtures/campaign/`**: fault injection on the real Ibex traces. The faults are mine, not RTL bugs, and each run goes through AVA's comparator unchanged. `truth.json` records what was injected; the issue and PR snapshot there is synthetic.
 - **`fixtures/github/`**: AVA's real issue history (287 commits, 76 issues, 124 PRs as of Dec 4). No AVA issue names a signature yet, so `unverified` is empty on the real history and the graph links issues to bugs only when an issue's text contains the exact signature.
 
+## Related work, and what I did not compare
+
+I did not benchmark against any of these. I read their public pages to place this project, and I only state what those pages say.
+
+| Area | What exists | How this differs |
+|---|---|---|
+| Commercial regression triage | [Cadence Verisium AutoTriage](https://community.cadence.com/cadence_blogs_8/b/fv/posts/automate-regression-failure-triage-with-the-cadence-verisium) (its blog says grouping failures by description cannot tell whether they come from the same bug); [Synopsys Verdi RDA](https://synopsys.com/blogs/chip-design/ml-regression-failure-analysis.html) (ML binning of regression failures, [clustering by simulation-log similarity](https://dvcon-proceedings.org/wp-content/uploads/Paper-2.2-Tutorial-Debug-Automation-with-AI.pdf)); [Siemens Questa Regression Navigator](https://eda.sw.siemens.com/en-US/ic/questa-one/verification-iq/regression-navigator) (rule-based failure triage plus ML) | They work on full-design simulation logs inside closed suites. This works on AVA's RTL-vs-ISS comparator reports, is open, runs from one committed file, and links bugs to issues, PRs and commits so an agent can ask across them. I have not used these tools and make no claim about how they perform. |
+| Crash deduplication in fuzzing | Signatures from stack hashes. A [ClusterFuzz issue](https://github-redirect.dependabot.com/google/oss-fuzz/issues/8389) describes its heuristic of the top three stack frames, and says it can group two different bugs together. | The same idea, applied to RTL-vs-ISS mismatches: a signature from type, field and instruction. It over-merges in the same way (my two `mul` faults), which the fingerprint addresses. |
+| Agent memory graphs | [Graphiti / Zep](https://github.com/getzep/graphiti): temporal context graphs for agents, built autonomously from unstructured and structured data, with an MCP server. | Graphiti extracts a graph from text. Here the graph comes from a deterministic ingest of structured reports, so there is no LLM in the loop that builds it. I did not compare retrieval quality. |
+| Embedded graph databases | Kuzu was [abandoned by its sponsor in October 2025](https://www.theregister.com/2025/10/14/kuzudb_abandoned/); [RyuGraph](https://github.com/predictable-labs/ryugraph) continues it as a fork. | Relate is the embedded option chosen here. Beyond Relate, the only store I compared against is SQLite (experiment 6). |
+
 ## What I built, and what I used
 
 I built the graph model, ingest, queries, CLI, MCP server, import and campaign scripts, scorer, benchmark and eval harness in this repo. I used AVA (my own project, read only) for the reports and the comparator, `relate-db` for the store, Claude Code as the agent under test, and `matplotlib` for the charts.
