@@ -7,3 +7,4 @@ build/
 dist/
 fixtures/campaign/runs/
 .claude/settings.local.json
+ava_verification.log

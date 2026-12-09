@@ -136,3 +136,24 @@ def test_issue_naming_a_signature_is_tracked_and_flagged_if_closed_but_seen(conn
     assert store.ingest_github(conn, tmp_path)["signature_links"] == 1
     [row] = queries.run(conn, "unverified")
     assert (row["issue"], row["signature"], row["closed_by"]) == ("o/r#1", sig, ["o/r#2"])
+
+
+def test_same_step_same_type_mismatches_are_all_kept(tmp_path):
+    import json
+    d = tmp_path / "run1"; d.mkdir()
+    mm = [{"mismatch_type": "REGMISMATCH", "differing_field": "rd", "step": 5,
+           "rtl_entry": {"pc": "0x10", "insn": "0x02005033"}} for _ in range(2)]
+    (d / "bug_report.json").write_text(json.dumps({"status": "fail", "mismatches": mm}))
+    from avagraph import model
+    rep = model.load_report(d / "bug_report.json", "run1")
+    assert len({m.id for m in rep.mismatches}) == 2
+
+
+def test_brief_is_markdown_and_matches_the_named_questions(conn):
+    from avagraph import brief
+    text = brief.build(conn)
+    assert text.startswith("# Verification brief")
+    for title in ("New in the latest run", "Closed, but still failing", "Recurring, with no issue"):
+        assert f"## {title} (" in text
+    n = len(queries.run(conn, "untracked"))
+    assert f"## Recurring, with no issue ({n})" in text

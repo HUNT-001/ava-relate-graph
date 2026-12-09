@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import shutil
 import tarfile
 from pathlib import Path
 
@@ -29,9 +30,8 @@ def test_campaign_rebuilds_from_tarball_and_matches_truth(tmp_path):
         exp, got = sc.expected(t), sc.got(conn)
     finally:
         conn.close()
-    for q in ("regressions", "fixed", "untracked", "unverified"):
+    for q in ("regressions", "fixed", "untracked", "unverified", "returned"):
         assert got[q] == exp[q], q
-    assert exp["returned"] < got["returned"]          # flaky bugs also look like returns: known limit
     c = sc.clustering(t)
     assert c["merged"] == ["F01", "F10"] and c["pair_recall"] == 1.0
 
@@ -79,3 +79,86 @@ def test_agent_eval_reads_tool_calls_and_mcp_status_from_stream():
     st = ev.parse_stream("\n".join(json.dumps(x) for x in lines) + "\nnot json\n")
     assert st["mcp"] == {"ava-graph": "failed"}
     assert st["tools"] == {"mcp__ava-graph__ask": 1} and st["result"]["num_turns"] == 2
+
+
+def test_committed_stores_open_and_are_portable(tmp_path):
+    from avagraph import queries
+    for name, runs in (("ava.rl", 7), ("campaign.rl", 384)):
+        copy = tmp_path / name                      # opening a store rewrites bytes, so use a copy
+        copy.write_bytes((ROOT / "store" / name).read_bytes())
+        conn = store.connect(str(copy))
+        try:
+            assert list(conn.execute("MATCH (r:Run) RETURN count(r) AS n"))[0]["n"] == runs
+            abs_paths = list(conn.execute("MATCH (p:Report) WHERE p.path STARTS WITH '/' OR p.path CONTAINS ':' RETURN count(p) AS n"))[0]["n"]
+            assert abs_paths == 0, "store holds absolute paths"
+            top = queries.run(conn, "clusters")[0]
+            assert top["instr"] == "mul" and top["runs"] == (3 if name == "ava.rl" else 92)
+        finally:
+            conn.close()
+
+
+def test_hard_questions_are_answerable_from_the_graph_and_dates_are_real(tmp_path):
+    import datetime
+    spec = importlib.util.spec_from_file_location("agent_eval", ROOT / "scripts" / "agent_eval.py")
+    ev = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ev)
+    t = json.loads((CAMP / "truth.json").read_text(encoding="utf-8"))
+    hard = {q: exp for q, _, exp in ev.questions_hard(t)}
+    assert len(hard) == 6 and all(hard.values())
+    from avagraph import store
+    db = tmp_path / "c.rl"
+    shutil.copy(ROOT / "store" / "campaign.rl", db)
+    c = store.connect(str(db))
+    rows = lambda q: list(c.execute(q))
+    dates = {r["d"] for r in rows("MATCH (r:Run) RETURN DISTINCT r.sort_key AS d")}
+    for d in dates:
+        datetime.date.fromisoformat(d[:10])          # every night has a real calendar date
+    prs = {r["n"] for r in rows(
+        """MATCH (r:Run {night: 12})-[:HAS_REPORT]->(:Report)-[:FOUND]->(:Mismatch)-[:INSTANCE_OF]->(:Signature)
+                 -[:TRACKED_BY]->(:Issue {state: 'closed'})<-[:CLOSES]-(p:PR) WHERE p.merged_at IS NOT NULL
+           RETURN DISTINCT p.number AS n""")}
+    assert prs == hard["pr_unverified"]
+    n = rows("""MATCH (r:Run)-[:HAS_REPORT]->(:Report)-[:FOUND]->(:Mismatch)-[:INSTANCE_OF]->(s:Signature)
+                WHERE NOT (s)-[:TRACKED_BY]->(:Issue) RETURN count(DISTINCT r) AS n""")[0]["n"]
+    assert {n} == hard["untracked_runs"]
+    late = rows("""MATCH (i:Issue {state: 'closed'})<-[:TRACKED_BY]-(:Signature)<-[:INSTANCE_OF]-(:Mismatch)
+                         <-[:FOUND]-(:Report)<-[:HAS_REPORT]-(r:Run)
+                   WHERE r.sort_key > i.closed_at RETURN count(DISTINCT r) AS n""")[0]["n"]
+    assert {late} == hard["late_runs"]
+
+
+def test_real_history_questions_match_the_graph(tmp_path):
+    spec = importlib.util.spec_from_file_location("agent_eval", ROOT / "scripts" / "agent_eval.py")
+    ev = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ev)
+    exp = {q: e for q, _, e in ev.questions_real()}
+    assert len(exp) == 6 and all(exp.values())
+    c = store.connect(str(tmp_path / "r.rl"))
+    store.ingest_github(c, ev.GH_REAL)
+    rows = lambda q: list(c.execute(q))
+    assert {r["n"] for r in rows("""MATCH (i:Issue {state: 'closed'})<-[:REFERENCES]-(c:Commit)
+                                    WITH i, count(DISTINCT c) AS k WHERE k >= 5 RETURN i.number AS n""")} == exp["r_busy_closed"]
+    assert {r["n"] for r in rows("""MATCH (i:Issue {state: 'open'})<-[:REFERENCES]-(:Commit)-[:MERGES]->(:PR)
+                                    RETURN DISTINCT i.number AS n""")} == exp["r_open_merged"]
+    assert {r["n"] for r in rows("""MATCH (i:Issue)<-[:CLOSES]-(p:PR) WITH i, count(DISTINCT p) AS k
+                                    WHERE k > 1 RETURN i.number AS n""")} == exp["r_two_closers"]
+    assert {rows("""MATCH (i:Issue {state: 'closed'}) WHERE NOT (:PR)-[:CLOSES]->(i)
+                    RETURN count(i) AS n""")[0]["n"]} == exp["r_closed_orphans"]
+
+
+def test_fingerprint_splits_the_merged_faults_and_is_scored_from_the_graph(tmp_path):
+    from avagraph import queries
+    sc = _scorer()
+    t = json.loads((CAMP / "truth.json").read_text(encoding="utf-8"))
+    db = tmp_path / "c.rl"
+    shutil.copy(ROOT / "store" / "campaign.rl", db)
+    c = store.connect(str(db))
+    try:
+        gc = sc.graph_clustering(c, t)
+        v = queries.run(c, "variants")
+    finally:
+        c.close()
+    assert gc["mismatches"] == 312
+    assert gc["by_signature"] == {"pair_precision": 0.868, "pair_recall": 1.0}
+    assert gc["by_signature_and_fingerprint"] == {"pair_precision": 1.0, "pair_recall": 1.0}
+    assert len(v) == 1 and v[0]["instr"] == "mul" and sorted(v[0]["masks"]) == ["0x1", "0xffff0000"]

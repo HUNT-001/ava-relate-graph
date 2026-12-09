@@ -14,6 +14,7 @@ import contextlib
 import hashlib
 import io
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -41,9 +42,16 @@ def main(argv=None) -> int:
         print(f"import_ibex: {fx} not found; is --ava an AVA checkout?", file=sys.stderr)
         return 2
     sys.path[:0] = [str(val), str(ava)]
-    # AVA prints tool-availability notes on import
-    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-        import compare as C
+    # AVA prints tool-availability notes and opens ava_verification.log in the working directory
+    # on import, so import it from a scratch directory.
+    here = os.getcwd()
+    with tempfile.TemporaryDirectory() as scratch:
+        os.chdir(scratch)
+        try:
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                import compare as C
+        finally:
+            os.chdir(here)
     try:
         commit = subprocess.run(["git", "-C", str(ava), "rev-parse", "HEAD"],
                                 capture_output=True, text=True).stdout.strip() or None

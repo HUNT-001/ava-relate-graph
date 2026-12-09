@@ -38,6 +38,7 @@ SCHEMA = [
     "CREATE CONSTRAINT report_path IF NOT EXISTS FOR (n:Report) REQUIRE n.path IS UNIQUE",
     "CREATE CONSTRAINT mismatch_id IF NOT EXISTS FOR (n:Mismatch) REQUIRE n.id IS UNIQUE",
     "CREATE CONSTRAINT signature_id IF NOT EXISTS FOR (n:Signature) REQUIRE n.id IS UNIQUE",
+    "CREATE CONSTRAINT fingerprint_id IF NOT EXISTS FOR (n:Fingerprint) REQUIRE n.id IS UNIQUE",
     "CREATE CONSTRAINT instr_m IF NOT EXISTS FOR (n:Instruction) REQUIRE n.mnemonic IS UNIQUE",
     "CREATE CONSTRAINT pc_addr IF NOT EXISTS FOR (n:PC) REQUIRE n.addr IS UNIQUE",
     "CREATE CONSTRAINT log_sha IF NOT EXISTS FOR (n:Log) REQUIRE n.sha256 IS UNIQUE",
@@ -106,6 +107,12 @@ def write_report(conn, rep: ReportRec) -> int:
              "step": m.step, "field": m.field, "rv": m.rtl_value, "iv": m.iss_value,
              "desc": m.description, "repro": m.repro_cmd, "run": m.run_id,
              "sig": m.signature, "mn": m.mnemonic})
+        if m.fingerprint:
+            conn.execute(
+                """MATCH (x:Mismatch {id: $id}) MATCH (s:Signature {id: $sig})
+                   MERGE (f:Fingerprint {id: $fp}) SET f.mask = $mask
+                   MERGE (f)-[:REFINES]->(s) MERGE (x)-[:HAS_FINGERPRINT]->(f)""",
+                {"id": m.id, "sig": m.signature, "fp": m.fingerprint, "mask": m.mask})
         if m.pc:
             conn.execute(
                 """MATCH (x:Mismatch {id: $id}) MERGE (pc:PC {addr: $pc})
@@ -171,12 +178,24 @@ def _manifest(run_dir: Path) -> dict:
 
 
 def link_issue(conn, sig: str, ref: str, title: str = "", url: str = "") -> bool:
-    rows = list(conn.execute(
-        """MATCH (s:Signature) WHERE s.id STARTS WITH $sig
+    """Track the signature `sig` (full id or a unique prefix of at least 4 hex
+    characters) with issue `ref`. Raises ValueError if the prefix is too short
+    or matches more than one signature; returns False if it matches none."""
+    sig = (sig or "").strip().lower()
+    if len(sig) < 4:
+        raise ValueError("signature prefix must be at least 4 characters")
+    ids = [r["id"] for r in conn.execute(
+        "MATCH (s:Signature) WHERE s.id STARTS WITH $sig RETURN s.id AS id", {"sig": sig})]
+    if len(ids) > 1:
+        raise ValueError(f"{sig!r} matches {len(ids)} signatures; give more characters")
+    if not ids:
+        return False
+    conn.execute(
+        """MATCH (s:Signature {id: $id})
            MERGE (i:Issue {ref: $ref}) SET i.title = $title, i.url = $url
-           MERGE (s)-[:TRACKED_BY]->(i) RETURN count(s) AS n""",
-        {"sig": sig, "ref": ref, "title": title, "url": url}))
-    return bool(rows and rows[0]["n"])
+           MERGE (s)-[:TRACKED_BY]->(i)""",
+        {"id": ids[0], "ref": ref, "title": title, "url": url})
+    return True
 
 
 def _rel(p: Path, base: Path) -> str:

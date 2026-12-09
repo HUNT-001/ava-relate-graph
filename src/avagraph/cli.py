@@ -6,6 +6,7 @@
   avag github fixtures/github      load issues, PRs and the commits that name them
   avag link <signature> <ref>      tie a bug signature to an issue (e.g. HUNT-001/ai-chip-design-platform#191)
   avag cypher "MATCH (n) RETURN count(n) AS n"
+  avag brief                       one page of markdown: what changed, what is broken, what is untracked
 """
 from __future__ import annotations
 
@@ -14,7 +15,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import queries, store
+from . import brief, queries, store
 
 
 def _print(rows, as_json: bool) -> None:
@@ -69,6 +70,9 @@ def main(argv=None) -> int:
     p = sub.add_parser("cypher", help="run raw Cypher")
     p.add_argument("query")
 
+    p = sub.add_parser("brief", help="a one-page markdown summary")
+    p.add_argument("--out", type=Path, help="write to a file instead of printing")
+
     sub.add_parser("questions", help="list the named questions")
 
     a = ap.parse_args(argv)
@@ -107,6 +111,13 @@ def main(argv=None) -> int:
                 print(f"avag: no signature starts with {a.signature}", file=sys.stderr)
                 return 1
             print(f"linked {a.signature} -> {a.ref}")
+        elif a.cmd == "brief":
+            text = brief.build(conn)
+            if a.out:
+                a.out.write_text(text, encoding="utf-8")
+                print(f"wrote {a.out}")
+            else:
+                print(text, end="")
         elif a.cmd == "cypher":
             _print(list(conn.execute(a.query)), a.json)
     finally:

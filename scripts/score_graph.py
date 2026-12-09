@@ -73,6 +73,27 @@ def clustering(t: dict) -> dict:
                                                   for f in faults if f["reported_as"][2] != f["injected_on"])}
 
 
+def graph_clustering(conn, t: dict) -> dict:
+    """The same pairwise score, but read back from the graph: each Mismatch node is matched to the fault that
+    caused it (by run and step), and clustered by its Signature, then by Signature plus Fingerprint."""
+    fault = {(r["run"], m["step"]): m["fault"] for r in t["runs"] for m in r["reported"]}
+    rows = list(conn.execute(
+        """MATCH (x:Mismatch)-[:INSTANCE_OF]->(s:Signature)
+           OPTIONAL MATCH (x)-[:HAS_FINGERPRINT]->(f:Fingerprint)
+           RETURN x.run_id AS run, x.step AS step, s.id AS sig, f.id AS fp"""))
+    items = [(fault[(r["run"], r["step"])], r["sig"], f"{r['sig']}/{r['fp']}") for r in rows]
+
+    def score(idx):
+        tp = fp = fn = 0
+        for a, b in itertools.combinations(items, 2):
+            same_f, same_k = a[0] == b[0], a[idx] == b[idx]
+            tp += same_f and same_k
+            fp += same_k and not same_f
+            fn += same_f and not same_k
+        return {"pair_precision": round(tp / (tp + fp), 3), "pair_recall": round(tp / (tp + fn), 3)}
+    return {"mismatches": len(items), "by_signature": score(1), "by_signature_and_fingerprint": score(2)}
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--store", default="store/campaign.rl")
@@ -86,7 +107,12 @@ def main(argv=None) -> int:
     finally:
         conn.close()
     exp = expected(t)
-    res = {"questions": {q: pr(exp[q], g[q]) for q in exp}, "clustering": clustering(t)}
+    conn = store.connect(a.store)
+    try:
+        gc = graph_clustering(conn, t)
+    finally:
+        conn.close()
+    res = {"questions": {q: pr(exp[q], g[q]) for q in exp}, "clustering": clustering(t), "clustering_in_graph": gc}
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
     print(f"{'question':12} {'expected':>8} {'answered':>8} {'correct':>7} {'precision':>9} {'recall':>6}")
@@ -95,6 +121,9 @@ def main(argv=None) -> int:
     c = res["clustering"]
     print(f"\nsignature clustering over {c['mismatches']} mismatches from {c['faults']} faults: "
           f"pair precision {c['pair_precision']}, recall {c['pair_recall']}; merged {c['merged']}")
+    gc = res["clustering_in_graph"]
+    print(f"read back from the graph ({gc['mismatches']} mismatches): signature {gc['by_signature']}; "
+          f"signature + fingerprint {gc['by_signature_and_fingerprint']}")
     for x in c["blamed_on_wrong_instruction"]:
         print(f"  {x}")
     return 0

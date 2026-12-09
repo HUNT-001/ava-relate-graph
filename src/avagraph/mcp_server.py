@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import relate
 import re
 import sys
 from pathlib import Path
@@ -20,15 +21,14 @@ PROTOCOL = "2025-06-18"
 SCHEMA = (
     "Nodes: Run{id,night,sort_key,source} Report{path,status,total_steps} "
     "Mismatch{id,type,field,step,rtl_value,iss_value,run_id} Signature{id,type,field,mnemonic} "
-    "Instruction{mnemonic,isa} PC{addr} Log{sha256} Field{name} "
+    "Fingerprint{id,mask} Instruction{mnemonic,isa} PC{addr} Log{sha256} Field{name} "
     "Issue{ref,number,title,state,closed_at} PR{ref,number,title,state,merged_at} Commit{sha,date,subject}. "
     "Edges: (Run)-[:HAS_REPORT]->(Report)-[:FOUND]->(Mismatch)-[:INSTANCE_OF]->(Signature)-[:ON]->(Instruction); "
-    "(Mismatch)-[:AT]->(PC); (Run)-[:EXECUTED{count}]->(Instruction); (Signature)-[:TRACKED_BY]->(Issue); "
+    "(Mismatch)-[:HAS_FINGERPRINT]->(Fingerprint)-[:REFINES]->(Signature); (Mismatch)-[:AT]->(PC); (Run)-[:EXECUTED{count}]->(Instruction); (Signature)-[:TRACKED_BY]->(Issue); "
     "(PR)-[:CLOSES]->(Issue); (Commit)-[:REFERENCES]->(Issue|PR); (Commit)-[:MERGES]->(PR); "
     "(Run)-[:AT_COMMIT]->(Commit); (Report)-[:NOT_COMPARED{side}]->(Field). "
     "A Signature id is the 12-hex bug id; Run.night is 1-12 for campaign runs."
 )
-WRITE = re.compile(r"\b(CREATE|MERGE|DELETE|DETACH|SET|REMOVE|DROP|LOAD|CALL)\b", re.I)
 
 
 def tools() -> list:
@@ -58,8 +58,15 @@ def tools() -> list:
 
 
 def call(store_path: str, name: str, args: dict):
-    if name == "cypher" and WRITE.search(args.get("query", "")):
-        raise ValueError("cypher is read-only here; use link_issue to write")
+    if name == "cypher":
+        # the engine itself refuses writes on a read-only connection
+        ro = relate.connect(store_path, read_only=True)
+        try:
+            return {"rows": list(ro.execute(args["query"]))}
+        except relate.OperationalError as e:
+            raise ValueError(f"cypher is read-only here; use link_issue to write ({e})")
+        finally:
+            ro.close()
     conn = store.connect(store_path)
     try:
         if name == "ask":
@@ -69,8 +76,6 @@ def call(store_path: str, name: str, args: dict):
             return {"question": queries.QUERIES[q][0], "rows": queries.run(conn, q)}
         if name == "show_signature":
             return {"rows": queries.run(conn, "detail", {"sig": args["signature"]})}
-        if name == "cypher":
-            return {"rows": list(conn.execute(args["query"]))}
         if name == "link_issue":
             ok = store.link_issue(conn, args["signature"], args["ref"], args.get("title", ""))
             if not ok:

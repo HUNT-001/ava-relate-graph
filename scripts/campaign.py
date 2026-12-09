@@ -58,6 +58,12 @@ ISSUES = [(1, "F01", "open", None), (2, "F03", "closed", 8), (3, "F04", "closed"
           (4, "F05", "closed", 8), (5, "F07", "open", None), (6, "F02", "closed", 5)]
 
 
+
+def _day(n: int) -> str:
+    """Calendar date of night/day n (night 1 = 2026-11-20); rolls over month ends."""
+    import datetime
+    return (datetime.date(2026, 11, 19) + datetime.timedelta(days=n)).isoformat()
+
 def active(f, night: int) -> bool:
     return any(a <= night <= b for a, b in f[7])
 
@@ -118,7 +124,7 @@ def one_run(job):
     run_id = f"n{night:02d}-{prog}-c{cfg}"
     (run_dir / "run_manifest.json").write_text(json.dumps({
         "run_id": run_id, "source": "fault-campaign", "night": night,
-        "started_at": f"2026-11-{19 + night:02d}T02:00:00Z", "program": prog, "config": cfg,
+        "started_at": f"{_day(night)}T02:00:00Z", "program": prog, "config": cfg,
     }, indent=1) + "\n")
     rep = json.loads((run_dir / "bug_report.json").read_text())
     by_seq = {x["seq"]: x["fault"] for x in fired}
@@ -172,17 +178,17 @@ def main(argv=None) -> int:
         items.append({"number": n, "kind": "issue", "state": st, "url": f"https://example.invalid/{REPO}/issues/{n}",
                       "title": f"{f['reported_as'][0]} on {f['reported_as'][2]} ({f['signature']})",
                       "created_at": "2026-11-20T09:00:00Z",
-                      "closed_at": f"2026-11-{19 + cn:02d}T18:00:00Z" if cn else None,
+                      "closed_at": f"{_day(cn)}T18:00:00Z" if cn else None,
                       "closes": [], "hex12": [f["signature"]]})
         if st == "closed":
             pr = 100 + n
             items.append({"number": pr, "kind": "pr", "state": "closed", "url": f"https://example.invalid/{REPO}/pull/{pr}",
                           "title": f"Fix {f['injected_on']} ({fid})", "created_at": "2026-11-20T10:00:00Z",
-                          "closed_at": f"2026-11-{19 + cn:02d}T18:00:00Z", "merged_at": f"2026-11-{19 + cn:02d}T18:00:00Z",
+                          "closed_at": f"{_day(cn)}T18:00:00Z", "merged_at": f"{_day(cn)}T18:00:00Z",
                           "closes": [n], "hex12": []})
-            commits.append({"sha": f"{n:040x}", "date": f"2026-11-{19 + cn:02d}T17:00:00+00:00",
+            commits.append({"sha": f"{n:040x}", "date": f"{_day(cn)}T17:00:00+00:00",
                             "subject": f"Fix {f['injected_on']} (#{n})", "refs": [n], "merges_pr": None})
-            commits.append({"sha": f"{pr:040x}", "date": f"2026-11-{19 + cn:02d}T18:00:00+00:00",
+            commits.append({"sha": f"{pr:040x}", "date": f"{_day(cn)}T18:00:00+00:00",
                             "subject": f"Merge pull request #{pr}", "refs": [pr], "merges_pr": pr})
     gh = out / "github"
     gh.mkdir(exist_ok=True)

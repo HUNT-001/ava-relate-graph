@@ -15,6 +15,16 @@ QUERIES = {
                   collect(DISTINCT r.id) AS run_ids, collect(DISTINCT i.ref) AS issues
            ORDER BY runs DESC, hits DESC, signature""",
     ),
+    "variants": (
+        "Which bug signatures hide more than one corruption pattern (possibly two different faults)?",
+        """MATCH (s:Signature)<-[:REFINES]-(f:Fingerprint)<-[:HAS_FINGERPRINT]-(x:Mismatch)
+           WITH s, f, count(x) AS hits
+           WITH s, count(f) AS patterns, collect(f.mask) AS masks, collect(hits) AS hits_per_mask, sum(hits) AS hits
+           WHERE patterns > 1
+           RETURN s.id AS signature, s.type AS type, s.field AS field, s.mnemonic AS instr,
+                  patterns, masks, hits_per_mask
+           ORDER BY patterns DESC, signature""",
+    ),
     "untracked": (
         "Which recurring bugs have no issue yet?",
         """MATCH (s:Signature)<-[:INSTANCE_OF]-(x:Mismatch)
@@ -47,7 +57,22 @@ QUERIES = {
            ORDER BY issue""",
     ),
     "returned": (
-        "Which bugs went away for at least one run date and then came back?",
+        "Which bugs came back after their issue was closed: absent for at least one run date after the close, then seen again?",
+        """MATCH (r:Run) WHERE r.source IS NULL OR r.source <> 'ibex-vs-spike'
+           WITH collect(DISTINCT r.sort_key) AS dates
+           MATCH (i:Issue {state: 'closed'})<-[:TRACKED_BY]-(s:Signature)
+           OPTIONAL MATCH (s)<-[:INSTANCE_OF]-(:Mismatch)<-[:FOUND]-(:Report)<-[:HAS_REPORT]-(r:Run)
+           WHERE r.sort_key > i.closed_at AND (r.source IS NULL OR r.source <> 'ibex-vs-spike')
+           WITH i, s, dates, collect(DISTINCT r.sort_key) AS seen
+           WITH i, s, seen, [d IN dates WHERE d > i.closed_at AND NOT d IN seen] AS absent
+           WHERE size(absent) > 0 AND size(seen) > 0
+             AND any(d IN seen WHERE d > reduce(m = absent[0], x IN absent | CASE WHEN x < m THEN x ELSE m END))
+           RETURN s.id AS signature, s.type AS type, s.mnemonic AS instr, i.ref AS issue,
+                  size(absent) AS dates_missing, size(seen) AS dates_seen_after
+           ORDER BY issue""",
+    ),
+    "intermittent": (
+        "Which bugs vanished for at least one run date and then came back, fixed or not?",
         """MATCH (r:Run) WHERE r.source IS NULL OR r.source <> 'ibex-vs-spike'
            WITH collect(DISTINCT r.sort_key) AS dates
            MATCH (s:Signature)<-[:INSTANCE_OF]-(:Mismatch)<-[:FOUND]-(:Report)<-[:HAS_REPORT]-(r:Run)
@@ -81,16 +106,20 @@ QUERIES = {
     ),
     "regressions": (
         "Which bugs appeared in the latest run but in no earlier run?",
-        """MATCH (r:Run) WITH max(r.sort_key) AS latest
+        """MATCH (r:Run) WHERE r.source IS NULL OR r.source <> 'ibex-vs-spike'
+           WITH max(r.sort_key) AS latest
            MATCH (s:Signature)<-[:INSTANCE_OF]-(:Mismatch)<-[:FOUND]-(:Report)<-[:HAS_REPORT]-(r:Run)
+           WHERE r.source IS NULL OR r.source <> 'ibex-vs-spike'
            WITH s, latest, collect(DISTINCT r.sort_key) AS runs, collect(DISTINCT r.id) AS ids
            WHERE runs = [latest]
            RETURN s.id AS signature, s.type AS type, s.mnemonic AS instr""",
     ),
     "fixed": (
         "Which bugs were seen before but are gone from the latest run?",
-        """MATCH (r:Run) WITH max(r.sort_key) AS latest
+        """MATCH (r:Run) WHERE r.source IS NULL OR r.source <> 'ibex-vs-spike'
+           WITH max(r.sort_key) AS latest
            MATCH (s:Signature)<-[:INSTANCE_OF]-(:Mismatch)<-[:FOUND]-(:Report)<-[:HAS_REPORT]-(r:Run)
+           WHERE r.source IS NULL OR r.source <> 'ibex-vs-spike'
            WITH s, latest, collect(DISTINCT r.sort_key) AS runs, collect(DISTINCT r.id) AS ids
            WHERE NOT latest IN runs
            RETURN s.id AS signature, s.type AS type, s.mnemonic AS instr, ids AS seen_in""",
@@ -100,8 +129,9 @@ QUERIES = {
 DETAIL = """MATCH (s:Signature) WHERE s.id STARTS WITH $sig
             MATCH (s)<-[:INSTANCE_OF]-(x:Mismatch)<-[:FOUND]-(p:Report)<-[:HAS_REPORT]-(r:Run)
             OPTIONAL MATCH (x)-[:AT]->(pc:PC)
+            OPTIONAL MATCH (x)-[:HAS_FINGERPRINT]->(fp:Fingerprint)
             RETURN r.id AS run, x.step AS step, pc.addr AS pc, x.rtl_value AS rtl,
-                   x.iss_value AS iss, x.description AS description, x.repro_cmd AS repro,
+                   x.iss_value AS iss, fp.mask AS mask, x.description AS description, x.repro_cmd AS repro,
                    p.path AS report
             ORDER BY run, step"""
 

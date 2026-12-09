@@ -51,3 +51,20 @@ def test_stdio_session_end_to_end(tmp_path, monkeypatch):
     assert [o["id"] for o in out] == [1, 2, 3]
     assert out[0]["result"]["serverInfo"]["name"] == "ava-relate-graph"
     assert len(json.loads(out[2]["result"]["content"][0]["text"])["rows"]) == 3
+
+
+def test_cypher_is_engine_read_only_and_allows_harmless_words(tmp_path, monkeypatch):
+    db = _store(tmp_path, monkeypatch)
+    r = _call(db, "cypher", {"query": "MATCH (s:Signature) WHERE s.mnemonic CONTAINS 'set' OR true RETURN count(s) AS set"})
+    assert not r["isError"]
+    assert _call(db, "cypher", {"query": "CREATE (:X)"})["isError"]
+    n = _call(db, "cypher", {"query": "MATCH (x:X) RETURN count(x) AS n"})
+    assert json.loads(n["content"][0]["text"])["rows"][0]["n"] == 0
+
+
+def test_link_issue_rejects_empty_and_ambiguous_prefixes(tmp_path, monkeypatch):
+    db = _store(tmp_path, monkeypatch)
+    assert _call(db, "link_issue", {"signature": "", "ref": "o/r#1"})["isError"]
+    assert _call(db, "link_issue", {"signature": "a", "ref": "o/r#1"})["isError"]
+    n = _call(db, "cypher", {"query": "MATCH (:Signature)-[t:TRACKED_BY]->(:Issue {ref:'o/r#1'}) RETURN count(t) AS n"})
+    assert json.loads(n["content"][0]["text"])["rows"][0]["n"] == 0
