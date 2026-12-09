@@ -11,6 +11,24 @@
 
 None of that is answerable from one report. All of it is a short query once runs, reports, bugs, instructions, issues, PRs and commits are nodes in one graph. This project builds that graph in [Relate](https://relatedb.ai/) (the hackathon theme, "Context, Connected") and gives it to people through a CLI and to coding agents through an MCP server.
 
+## In plain words
+
+A computer chip is designed in code long before anyone builds it, and a mistake found after manufacturing costs millions. So the design is tested first. For a RISC-V processor the test is easy to describe: run the same program on the design and on a trusted reference simulator, one instruction at a time, and stop at the first step where their answers differ. Picture two calculators given the same key presses, and a referee who writes down the first button where they disagree. [AVA](https://github.com/HUNT-001/ai-chip-design-platform) is that referee, and each run leaves a bug report.
+
+Run it every night and the reports pile up. Finding a mismatch stops being the hard part; remembering what it means is. Have we seen this before? Does it have a ticket? Did yesterday's fix work, or did it break something else? **This repo is the memory.** Every run, bug, instruction, ticket, fix and commit is a node in one Relate graph, so those questions are one short query, for a person at a terminal or for a coding agent.
+
+![12 nights of nightly runs as a 3D grid: one row per bug, one column per night, height is how many mismatches. Grey bars have an issue, orange bars have none, red bars are still failing after their issue was closed.](docs/graph_3d.gif)
+
+The same campaign as the graph holds it: one row per bug, one column per night. The orange rows are bugs nobody has filed an issue for; the red bars are bugs that came back after someone closed their ticket. `python scripts/draw_3d.py` redraws it from the store.
+
+## Why it is worth a look
+
+- **It answers what it should.** On 11 faults I injected into real Ibex traces, five of its questions (new, fixed, untracked, closed-but-failing, came back) match my injection record with precision and recall 1.00. [Details](#what-i-measured)
+- **It runs anywhere in a minute.** No server, no API key, no network. The graph is one committed file, there are 29 tests, and CI builds the store and posts a morning brief on every push.
+- **It is built for agents.** An MCP server gives Claude Code the graph: read-only Cypher, plus one writer that links a bug to an issue and refuses ambiguous input. On six multi-hop questions the agent got 17 of 18 right with the graph and 8 of 18 from the raw files.
+- **It tells you where it is weak.** A plain SQLite baseline got 18 of 18, so on fixed-depth joins the graph is not better than SQL; the README says so, along with the other limits I hit.
+- **It is honest about the data.** Real Ibex runs came out clean, so the bugs are injected faults, labelled as such. The link to issues, PRs and commits comes from AVA's real GitHub history.
+
 ![One bug as the graph holds it: its instruction, corruption pattern, issue, the PR that closed it, and the nights it was reported](docs/bug_graph.png)
 
 One bug as the graph holds it: its instruction, its corruption pattern, the issue that tracks it, the PR that closed that issue, and the nights it was reported. The dashed line is the night the issue was closed; the bug came back on night 10. `python scripts/draw_bug.py --sig 144eab` redraws it from the store.
@@ -152,7 +170,7 @@ Also `avag show <signature-prefix>`, `avag link <signature> <issue>`, `avag cyph
 ```powershell
 python -m venv .venv; .\.venv\Scripts\Activate.ps1      # Linux/macOS: . .venv/bin/activate
 pip install -e ".[dev]"
-python -m pytest -q                                      # 28 tests
+python -m pytest -q                                      # 29 tests
 
 avag --store store/ava.rl ask clusters                   # the committed store opens as is
 avag --store store/ava.rl ask blindspots
@@ -183,7 +201,8 @@ avag --store <repo>/store/campaign.rl ingest runs
 avag --store <repo>/store/campaign.rl github <repo>/fixtures/campaign/github
 
 python scripts/score_graph.py --store store/campaign.rl                              # experiment 1
-python scripts/draw_bug.py --store store/campaign.rl --sig 144eab                    # the picture above (needs matplotlib)
+python scripts/draw_bug.py --store store/campaign.rl --sig 144eab                    # the one-bug picture (needs matplotlib)
+python scripts/draw_3d.py                                                              # the rotating 3D grid, docs/graph_3d.gif
 python scripts/campaign.py --ava ..\ai-chip-design-platform --out big --configs 20   # 960 runs
 python scripts/bench_scale.py --runs big/runs                                        # experiment 2
 pip install -e ".[eval]"; python scripts/agent_eval.py prepare; python scripts/agent_eval.py run --repeat 3; python scripts/agent_eval.py report   # experiment 3, needs Claude Code
@@ -218,11 +237,11 @@ I built the graph model, ingest, queries, CLI, MCP server, import and campaign s
 
 ```
 src/avagraph/    isa.py decoder, model.py report parsing, store.py schema and ingest, queries.py, brief.py, cli.py, mcp_server.py
-scripts/         import_ibex, export_github, campaign, score_graph, bench_scale, agent_eval, draw_bug, demo.ps1
+scripts/         import_ibex, export_github, campaign, score_graph, bench_scale, agent_eval, draw_bug, draw_3d, demo.ps1
 fixtures/        ibex/ reports/ github/ campaign/
 store/           ava.rl, campaign.rl
 results/         charts and the raw numbers behind every table above
-docs/            DEMO.md (demo script and storyboard), bug_graph.png
+docs/            DEMO.md (demo script and storyboard), bug_graph.png, graph_3d.gif
 ```
 
 ## License
