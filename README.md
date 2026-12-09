@@ -28,7 +28,7 @@ avag --store store/campaign.rl ask unverified            # closed issues whose b
 
 ## What I measured
 
-Five experiments, all reproducible from this repo. The agent results are mixed, and I report them as they came out.
+Six experiments, all reproducible from this repo. The agent results are mixed, and I report them as they came out.
 
 **1. The graph's answers match what I injected.** I injected 11 known faults into real Ibex traces over 12 simulated nights (384 runs, every run compared by AVA's own comparator). Expected answers come from my injection record, never from the graph.
 
@@ -72,7 +72,7 @@ What it does not show: **the named questions did not beat raw Cypher.** Once the
 | Graph, raw Cypher | 15/18 (83%) | 5 | 21 s | 210k | $1.69 |
 | Graph, named questions | 17/18 (94%) | 5.5 | 22 s | 226k | $1.52 |
 
-Here the graph does make the agent more reliable, with one precise meaning: **it finishes inside the turn budget.** All 14 wrong results were runs that ran out of turns without giving an answer; no setup returned a wrong answer. Files-only against the named-question setup is 8/18 against 17/18 (Fisher exact p = 0.003); against raw Cypher it is p = 0.04. The cap is my choice, and the first experiment, with 30 turns and single-hop questions, had no failures in any setup, so the claim is about budgeted agents and joins, not about correctness in general. One question, `late_runs`, defeated every setup at least once.
+Here a queryable store makes the agent more reliable, with one precise meaning: **it finishes inside the turn budget.** (Experiment 6 shows that this is true of SQLite too.) All 14 wrong results were runs that ran out of turns without giving an answer; no setup returned a wrong answer. Files-only against the named-question setup is 8/18 against 17/18 (Fisher exact p = 0.003); against raw Cypher it is p = 0.04. The cap is my choice, and the first experiment, with 30 turns and single-hop questions, had no failures in any setup, so the claim is about budgeted agents and joins, not about correctness in general. One question, `late_runs`, defeated every setup at least once.
 
 **5. Does it still help on data I did not generate?** Six questions about AVA's own GitHub history (76 issues, 124 PRs, 287 commits). The links come from GitHub itself, and the answers are plain Python over the raw snapshot, so nothing here depends on my fault injector. Same setups, 3 repeats, 8-turn cap, 54 runs.
 
@@ -84,6 +84,17 @@ Here the graph does make the agent more reliable, with one precise meaning: **it
 
 **No setup is better here**: none of the differences is significant (p ≥ 0.4). Two files of 200 items and 287 commits are small enough to read with a script, and the agents in the graph setups did not call the graph tools in 10 of 18 runs. Three of the 13 misses were format errors: the agent listed the matching items when the question asked for a count (correct sets, wrong answer line). I kept the strict scoring. The graph's advantage in experiments 3 and 4 comes from joining many runs, issues and PRs, and it disappears when the data is small. Both findings are in the results folder.
 
+**6. Is it the graph, or just having a database?** The same hard questions, the same 8-turn cap, with the same facts loaded into SQLite (one table per node kind, join tables for relationships, indexes) and one read-only SQL tool in place of Cypher. 18 more runs.
+
+| Setup (hard questions, 18 runs each) | Correct | Turns (median) | Input tokens (median) | Reported cost |
+|---|---|---|---|---|
+| Files only | 8/18 (44%) | 9 | 328k | $2.23 |
+| Graph, raw Cypher | 15/18 (83%) | 5 | 210k | $1.69 |
+| Graph, named questions | 17/18 (94%) | 5.5 | 226k | $1.52 |
+| **SQLite, raw SQL** | **18/18 (100%)** | **4.5** | **161k** | **$1.40** |
+
+**SQLite did as well as the graph, and slightly better.** SQLite against files-only is p = 0.0003; SQLite against the named-question graph is p = 1.0, so the two are not distinguishable at this sample size. What helps the agent on these questions is a structured store with a query tool and a schema it can read, not the graph model. These questions are fixed-depth joins, which SQL handles well, and I designed both schemas after writing the questions, so neither store was tested blind. I have not found a question where the graph wins. The case where I would expect it to is variable-length traversal (everything connected to a bug through any number of shared runs, issues and commits), and I have not tested it. What the graph gives here is a model whose edges read like the domain (`TRACKED_BY`, `CLOSES`, `REFINES`), one file with no server, and the same fit for the agent as a database. `results/agent_eval_hard.json`
+
 ## How I use Relate, and why
 
 | | |
@@ -93,6 +104,7 @@ Here the graph does make the agent more reliable, with one precise meaning: **it
 | **Where the data lives** | `store/*.rl`, rebuilt from the committed inputs in `fixtures/` (see Reproduce). Report paths in the stores are relative, never absolute, and a test checks that. |
 | **Query language** | Cypher, through the `relate-db` 1.5 Python client |
 | **Writes** | Every write is a `MERGE` on a natural key under uniqueness constraints, so re-ingesting changes nothing |
+| **Why a graph and not SQL** | On the fixed-depth joins I measured, SQLite did as well (experiment 6). I chose Relate because the domain is a web of links (run, report, bug, instruction, issue, PR, commit), the edges name those links, and Relate is embedded in one file like SQLite. I have not shown the graph winning on any question. |
 | **Relate features used** | Uniqueness constraints on every node key; parameterised Cypher throughout; `UNWIND` for bulk coverage writes; `OPTIONAL MATCH`, list comprehensions and `reduce` for the time-based questions (`returned`, `unverified`); `read_only=True` for the agent's Cypher tool, so the engine itself refuses writes and leaves the file's bytes unchanged. |
 | **Limits I hit** | A store allows one open at a time, even read-only while a writer holds it, so the MCP server opens it per call and CLI use during a call can fail with `storage locked`. Opening a store for writing rewrites its bytes, which makes git show it modified; the eval works on copies and `git checkout store/` restores it. |
 | **Not used** | Vector search, and Relate's own agent skill and MCP endpoint (listed on relatedb.ai). I wrote a small MCP server instead so the agent gets named domain questions and a schema-aware Cypher tool, and I have not compared it with Relate's. |
@@ -176,6 +188,7 @@ python scripts/campaign.py --ava ..\ai-chip-design-platform --out big --configs 
 python scripts/bench_scale.py --runs big/runs                                        # experiment 2
 pip install -e ".[eval]"; python scripts/agent_eval.py prepare; python scripts/agent_eval.py run --repeat 3; python scripts/agent_eval.py report   # experiment 3, needs Claude Code
 python scripts/agent_eval.py run --set hard --repeat 3 --max-turns 8; python scripts/agent_eval.py report --set hard   # experiment 4: six multi-hop questions
+python scripts/agent_eval.py prepare --set hard; python scripts/agent_eval.py run --set hard --conditions sql --repeat 3 --max-turns 8; python scripts/agent_eval.py report --set hard   # experiment 6: the same questions against SQLite
 python scripts/agent_eval.py prepare --set real; python scripts/agent_eval.py run --set real --repeat 3 --max-turns 8; python scripts/agent_eval.py report --set real   # experiment 5: AVA's own GitHub history
 ```
 

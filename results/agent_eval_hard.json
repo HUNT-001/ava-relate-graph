@@ -53,6 +53,24 @@
    "clean_programs": "3/3"
   }
  },
+ "sql": {
+  "runs": 18,
+  "accuracy": 1.0,
+  "median_turns": 4.5,
+  "median_seconds": 19.5,
+  "median_input_tokens": 161133.5,
+  "total_cost_usd": 1.4,
+  "errors": 0,
+  "median_graph_calls": 2.5,
+  "by_question": {
+   "pr_unverified": "3/3",
+   "cooccur": "3/3",
+   "after_close": "3/3",
+   "late_runs": "3/3",
+   "untracked_runs": "3/3",
+   "clean_programs": "3/3"
+  }
+ },
  "_models": [
   "claude-sonnet-5"
  ]
