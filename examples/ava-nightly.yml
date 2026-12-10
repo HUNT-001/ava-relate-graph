@@ -1,0 +1,53 @@
+# Drop this into AVA's repo as .github/workflows/verification-graph.yml.
+# It runs after your nightly regression, keeps one Relate graph between nights, posts the morning brief, and fails
+# the job when a closed issue's bug is still failing or a bug came back after its issue was closed.
+#
+# Assumes the nightly job uploads its run folders (sim_runs/<run>/bug_report.json) as an artifact named "sim_runs",
+# and that an issue links to a bug by quoting its 12-hex signature in the title or body (the graph joins on that).
+name: verification-graph
+on:
+  workflow_run:
+    workflows: ["nightly"]          # the name of your existing nightly workflow
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read                     # to download the artifact from the nightly run
+  issues: read
+  pull-requests: read
+
+jobs:
+  graph:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4                       # AVA itself: git history for the commit references
+        with: { fetch-depth: 0 }
+      - uses: actions/checkout@v4
+        with: { repository: HUNT-001/ava-relate-graph, path: avag }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install ./avag
+      - uses: actions/download-artifact@v4
+        with:
+          name: sim_runs
+          path: sim_runs
+          run-id: ${{ github.event.workflow_run.id || github.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Restore last night's graph
+        uses: actions/cache@v4
+        with:
+          path: .avag/graph.rl
+          key: avag-graph-${{ github.run_id }}
+          restore-keys: avag-graph-
+      - name: Ingest tonight, then the issue and PR history
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          mkdir -p .avag
+          avag --store .avag/graph.rl ingest sim_runs
+          python avag/scripts/export_github.py --ava . --out .avag/github
+          avag --store .avag/graph.rl github .avag/github
+      - name: Morning brief
+        run: avag --store .avag/graph.rl brief >> "$GITHUB_STEP_SUMMARY"
+      - name: Fail on a bug that came back or is still failing after its issue closed
+        run: avag --store .avag/graph.rl check --fail-on returned,unverified

@@ -24,7 +24,7 @@ The same campaign as the graph holds it: one row per bug, one column per night. 
 ## Why it is worth a look
 
 - **It answers what it should.** On 11 faults I injected into real Ibex traces, five of its questions (new, fixed, untracked, closed-but-failing, came back) match my injection record with precision and recall 1.00. [Details](#what-i-measured)
-- **It runs anywhere in a minute.** No server, no API key, no network. The graph is one committed file, there are 36 tests, and CI builds the store and posts a morning brief on every push.
+- **It runs anywhere in a minute.** No server, no API key, no network. The graph is one committed file, there are 38 tests, and CI builds the store and posts a morning brief on every push.
 - **It scopes a fix.** The graph also holds Ibex's module tree. `avag blast mulh` says which of the 10 bugs sit under the same parent block as the `mulh` bug and need a re-check, and which 4 do not. [Details](#blast-radius-what-else-a-fix-can-touch)
 - **It is built for agents.** An MCP server gives Claude Code the graph: read-only Cypher, plus one writer that links a bug to an issue and refuses ambiguous input. Within an 8-turn budget, on six multi-hop questions the agent finished 17 of 18 with the graph and 8 of 18 from the raw files; the misses ran out of turns, none were wrong answers.
 - **It says what is and is not proven.** A SQLite copy of the same facts scored 18 of 18 too, so the gain comes from giving the agent connected, queryable context, not from the graph model alone. The README reports that, along with the other limits I hit.
@@ -57,7 +57,7 @@ avag --store store/campaign.rl ask unverified            # closed issues whose b
 | **Why a graph and not SQL** | On the fixed-depth joins I measured, SQLite did as well (experiment 6). I chose Relate because the domain is a web of links (run, report, bug, instruction, issue, PR, commit), the edges name those links, and Relate is embedded in one file like SQLite. I have not shown the graph winning on any question. The module tree behind `avag blast` is the variable-depth case; SQLite answers it too, with recursive CTEs, and a test checks that both return the same rows; an agent did equally well with either (experiment 7). |
 | **Relate features used** | Uniqueness constraints on every node key; parameterised Cypher throughout; `UNWIND` for bulk coverage writes; `OPTIONAL MATCH`, list comprehensions and `reduce` for the time-based questions (`returned`, `unverified`); `read_only=True` for the agent's Cypher tool, so the engine itself refuses writes and leaves the file's bytes unchanged. |
 | **Limits I hit** | A store allows one open at a time, even read-only while a writer holds it, so the MCP server opens it per call and CLI use during a call can fail with `storage locked`. Opening a store for writing rewrites its bytes, which makes git show it modified; the eval works on copies and `git checkout store/` restores it. |
-| **Not used** | Vector search, and Relate's own agent skill and MCP endpoint (listed on relatedb.ai). I wrote a small MCP server instead so the agent gets named domain questions and a schema-aware Cypher tool, and I have not compared it with Relate's. |
+| **Not used** | Vector search, and Relate's own agent skill and MCP endpoint (listed on relatedb.ai). Per Relate's docs, its MCP endpoint (`relate serve --mcp stdio --database X --read-only`) exposes `read_cypher` and `get_schema` (plus `write_cypher` when writable), and its skill is a CLI/Cypher cheat sheet. I wrote a small MCP server instead so the agent also gets named domain questions (`blast_radius`, the brief). I have not yet measured the two against each other; `scripts/agent_eval.py` has a `relate` setup for that (`--conditions relate`, needs the `relate` CLI on PATH), and its harness was only plumbing-tested against a stand-in server. |
 
 ## What the graph models
 
@@ -106,6 +106,10 @@ RETURN s.id, c.name, a.name, length(p1) + length(p2) AS hops
 
 Two limits. This is structural, from the instantiation tree, not signal-level data flow, so it over-approximates. And SQLite returns the same rows: `sqlbase.blast_sql` does it with two recursive CTEs and a test compares both on five cases. The graph version is shorter to write; experiment 7 has an agent answer six such questions with each store.
 
+## In AVA's nightly
+
+`avag check --fail-on returned,unverified` exits 1 when a bug came back after its issue was closed, or a closed issue's bug still fails, and prints which. `examples/ava-nightly.yml` is a workflow for AVA's repo that downloads the nightly run folders, keeps one graph between nights in the Actions cache, loads the issue and PR history, posts the brief to the job summary, and then runs that check, so a re-opened bug turns the night red. An issue is linked to a bug when it quotes the bug's 12-hex signature. I do not modify AVA, so I have not run this workflow inside it: the file parses, and every command in it is exercised by this repo's tests and CI.
+
 ## Questions
 
 `avag questions` lists them; `avag ask <name>` runs one.
@@ -131,7 +135,7 @@ Also `avag show <signature-prefix>`, `avag link <signature> <issue>`, `avag cyph
 ```powershell
 python -m venv .venv; .\.venv\Scripts\Activate.ps1      # Linux/macOS: . .venv/bin/activate
 pip install -e ".[dev]"
-python -m pytest -q                                      # 36 tests
+python -m pytest -q                                      # 38 tests
 
 avag --store store/ava.rl ask clusters                   # the committed store opens as is
 avag --store store/ava.rl ask blindspots
@@ -282,6 +286,7 @@ I built the graph model, ingest, queries, CLI, MCP server, import and campaign s
 ```
 src/avagraph/    isa.py decoder, model.py report parsing, store.py schema and ingest, queries.py, rtl.py (module tree, blast radius), brief.py, cli.py, mcp_server.py
 scripts/         import_ibex, export_github, campaign, score_graph, bench_scale, agent_eval, export_rtl, draw_bug, draw_3d, demo.ps1
+examples/        ava-nightly.yml (a workflow to paste into AVA's repo)
 fixtures/        ibex/ reports/ github/ campaign/ rtl/
 store/           ava.rl, campaign.rl
 results/         charts and the raw numbers behind every table above

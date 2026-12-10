@@ -153,7 +153,7 @@ SC.blast={dur:18,kick:[5,'Blast radius: what a fix can touch'],draw(t){
 }};
 
 // 7 AGENT
-SC.agent={dur:13,kick:[6,'Through MCP, for coding agents'],draw(t){
+SC.agent={dur:12.2,kick:[6,'Through MCP, for coding agents'],draw(t){
  win(190,124,1540,782,'coding agent  ·  MCP server: ava-relate-graph',t);
  ['ask','show_signature','cypher','link_issue'].forEach((s,i)=>{const x=1000+[0,100,270,420][i]+0;});
  let bx=1180;[['ask',C.cyan],['show_signature',C.cyan],['cypher',C.cyan],['link_issue',C.amber]].forEach(([s,c],i)=>{});

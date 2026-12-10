@@ -13,6 +13,7 @@ from playwright.sync_api import sync_playwright
 
 HERE = Path(__file__).resolve().parent
 ORDER = ["title", "ava", "graph", "grid", "brief", "blast", "agent", "results", "close"]
+# "agent" is spliced from a real screen recording (video/agent-session.mp4): see docs/DEMO.md
 
 
 def build_page():

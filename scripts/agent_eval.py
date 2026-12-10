@@ -40,14 +40,15 @@ from avagraph.model import signature  # noqa: E402
 TRUTH = ROOT / "fixtures" / "campaign" / "truth.json"
 WORK = Path(tempfile.gettempdir()) / "ava-eval"
 OUT = ROOT / "results"
-CONDITIONS = ["files", "cypher", "graph", "sql"]
+CONDITIONS = ["files", "cypher", "graph", "sql", "relate"]
 DEFAULT_RUN = ["files", "cypher", "graph"]          # sql is the baseline; ask for it with --conditions
-SERVER = {"cypher": "ava-graph", "graph": "ava-graph", "sql": "ava-sql"}
+SERVER = {"cypher": "ava-graph", "graph": "ava-graph", "sql": "ava-sql", "relate": "relate"}
 TOOLS = {
     "files": "Read,Grep,Glob,Write,Bash(python:*),Bash(python3:*)",
     "cypher": "Read,Grep,Glob,Write,Bash(python:*),Bash(python3:*),mcp__ava-graph__cypher",
     "graph": "Read,Grep,Glob,Write,Bash(python:*),Bash(python3:*),mcp__ava-graph",
     "sql": "Read,Grep,Glob,Write,Bash(python:*),Bash(python3:*),mcp__ava-sql__sql",
+    "relate": "Read,Grep,Glob,Write,Bash(python:*),Bash(python3:*),mcp__relate",
 }
 
 PREAMBLE = """You are triaging a RISC-V verification campaign: 12 nights of runs comparing an RTL core with the Spike ISS.
@@ -76,6 +77,8 @@ EXTRA = {
     "cypher": "The same data is loaded in a Relate graph store; the ava-graph MCP server's cypher tool queries it "
               "(labels: Run, Report, Mismatch, Signature, Instruction, Issue, PR, Commit).",
     "graph": "The same data is loaded in a Relate graph store; use the ava-graph MCP server's tools.",
+    "relate": "The same data is loaded in a Relate graph store, served by Relate's own MCP endpoint (tools read_cypher and "
+              "get_schema). Labels: Run, Report, Mismatch, Signature, Instruction, Issue, PR, Commit.",
     "sql": "The same data is loaded in a SQLite database; the ava-sql MCP server's sql tool runs read-only SQL on it "
            "(tables: runs, mismatches, issues, prs, pr_closes, commits, commit_refs, commit_merges, signature_issue).",
 }
@@ -280,6 +283,7 @@ def check_python() -> None:
                          f"  .\\.venv\\Scripts\\Activate.ps1   then re-run this command")
 
 EXTRA_BLAST = {
+    "relate": EXTRA["relate"].replace("Commit.", "Commit, Module (with INSTANTIATES parent to child, and IMPLEMENTED_IN from Instruction)."),
     "files": "  rtl/ibex_hierarchy.json        the Ibex RTL module tree: \"modules\" and \"instantiates\" ([parent, child] pairs)\n"
              "  rtl/instruction_module.json    mnemonic -> the Ibex module that executes that instruction",
     "cypher": EXTRA["cypher"].replace("Commit)", "Commit, Module) with (Module)-[:INSTANTIATES]->(Module) parent to child "
@@ -304,6 +308,9 @@ def prepare(args) -> None:
         _store.ingest_github(conn, GH_REAL)
         conn.close()
     for c in CONDITIONS:
+        if c == "relate" and not shutil.which("relate"):
+            print("prepare: skipping 'relate' (Relate's CLI is not on PATH; see https://relatedb.ai agent quickstart)")
+            continue
         d = _work(qset, c)
         if d.exists():
             shutil.rmtree(d)
@@ -332,6 +339,16 @@ def prepare(args) -> None:
                            ROOT / "fixtures" / "rtl" if qset == "blast" else None)
             servers["ava-sql"] = {"command": sys.executable,
                                   "args": [str(ROOT / "scripts" / "sql_mcp.py"), "--db", str(db)]}
+        elif c == "relate":
+            exe = shutil.which("relate")
+            shutil.copy(real_store or ROOT / "store" / "campaign.rl", d / "campaign.rl")
+            if qset == "blast":
+                from avagraph import rtl as _rtl, store as _st
+                _c = _st.connect(str(d / "campaign.rl"))
+                _rtl.ingest_rtl(_c, ROOT / "fixtures" / "rtl")
+                _c.close()
+            servers["relate"] = {"command": exe, "args": ["serve", "--mcp", "stdio", "--database", str(d / "campaign.rl"),
+                                                          "--read-only"]}
         elif c != "files":
             # A launcher that puts the repo's src/ on the path: works whether or not the package is
             # installed, and needs no "env" (on Windows a partial environment can stop Python starting).
@@ -347,13 +364,16 @@ def prepare(args) -> None:
             servers["ava-graph"] = {"command": sys.executable,
                                     "args": [str(launcher), "--store", str(d / "campaign.rl")]}
         (d / "mcp.json").write_text(json.dumps({"mcpServers": servers}, indent=1))
-    print(f"prepared {', '.join(CONDITIONS)} ({qset}) under {WORK}")
+    print(f"prepared {len([c for c in CONDITIONS if _work(qset, c).exists()])} setups ({qset}) under {WORK}")
 
 
 def preflight(cond: str, qset: str = "base") -> None:
     """Start the MCP server exactly as mcp.json says and check it answers, before any agent runs."""
     cfg = json.loads((_work(qset, cond) / "mcp.json").read_text())["mcpServers"]
     for name, srv in cfg.items():
+        if name == "relate":
+            _preflight_relate(cond, qset, srv)
+            continue
         msgs = [{"jsonrpc": "2.0", "id": 1, "method": "initialize",
                  "params": {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "preflight", "version": "0"}}},
                 {"jsonrpc": "2.0", "id": 2, "method": "tools/list"},
@@ -369,6 +389,30 @@ def preflight(cond: str, qset: str = "base") -> None:
                              f"command: {srv['command']} {' '.join(srv['args'])}\nstderr: {p.stderr[-1500:]}")
         n = json.loads(out[2]["result"]["content"][0]["text"])["rows"][0]["n"]
         print(f"preflight: {cond}/{name} ok, {len(out[1]['result']['tools'])} tools, {n} runs in the store")
+
+
+def _preflight_relate(cond: str, qset: str, srv: dict) -> None:
+    """Relate's own MCP endpoint: list its tools, then run one read query through read_cypher."""
+    init = {"jsonrpc": "2.0", "id": 1, "method": "initialize",
+            "params": {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "preflight", "version": "0"}}}
+
+    def talk(msgs):
+        p = subprocess.run([srv["command"], *srv["args"]], cwd=_work(qset, cond), capture_output=True, text=True,
+                           input="".join(json.dumps(m) + "\n" for m in msgs), timeout=60)
+        return [json.loads(x) for x in p.stdout.splitlines() if x.strip()], p.stderr[-1500:]
+
+    out, err = talk([init, {"jsonrpc": "2.0", "id": 2, "method": "tools/list"}])
+    tools = {t["name"]: t for t in (out[1]["result"]["tools"] if len(out) == 2 else [])}
+    if "read_cypher" not in tools:
+        raise SystemExit(f"preflight: Relate's MCP server for '{cond}' did not list read_cypher.\nstderr: {err}")
+    props = tools["read_cypher"].get("inputSchema", {}).get("properties", {})
+    arg = next((k for k, v in props.items() if v.get("type") == "string"), "query")
+    out, err = talk([init, {"jsonrpc": "2.0", "id": 3, "method": "tools/call",
+                            "params": {"name": "read_cypher", "arguments": {arg: "MATCH (r:Run) RETURN count(r) AS n"}}}])
+    text = json.dumps(out[-1]) if out else ""
+    if len(out) < 2 or out[-1].get("result", {}).get("isError") or "384" not in text:
+        raise SystemExit(f"preflight: read_cypher for '{cond}' did not return 384 runs.\nreply: {text[:600]}\nstderr: {err}")
+    print(f"preflight: {cond}/relate ok, tools {sorted(tools)}, 384 runs in the store")
 
 
 def parse_stream(text: str) -> dict:
@@ -443,7 +487,7 @@ def run(args) -> None:
                                + (u.get("cache_creation_input_tokens") or 0),
                "output_tokens": u.get("output_tokens"), "error": bool(out.get("is_error")),
                "valid": graph_ok, "mcp": st["mcp"], "tools": st["tools"],
-               "graph_calls": sum(v for k, v in st["tools"].items() if k.startswith("mcp__ava-")),
+               "graph_calls": sum(v for k, v in st["tools"].items() if k.startswith(("mcp__ava-", "mcp__relate"))),
                "answer_text": (out.get("result") or "")[-1500:]}
         with open(log, "a", encoding="utf-8") as fh:
             fh.write(json.dumps(rec) + "\n")

@@ -5,6 +5,7 @@
   avag show <signature-prefix>     every occurrence of one bug, with repro commands
   avag github fixtures/github      load issues, PRs and the commits that name them
   avag rtl fixtures/rtl            load the Ibex module hierarchy
+  avag check [--fail-on returned,unverified]   exit 1 if those questions have rows (for CI)
   avag blast <module|signature|mnemonic>   what a change there can touch, and the bugs to re-check
   avag link <signature> <ref>      tie a bug signature to an issue (e.g. HUNT-001/ai-chip-design-platform#191)
   avag cypher "MATCH (n) RETURN count(n) AS n"
@@ -60,6 +61,10 @@ def main(argv=None) -> int:
     p = sub.add_parser("rtl", help="load the module hierarchy (scripts/export_rtl.py)")
     p.add_argument("path", type=Path)
 
+    p = sub.add_parser("check", help="exit 1 if any of the named questions has rows (for a nightly job)")
+    p.add_argument("--fail-on", default="returned,unverified",
+                   help="comma-separated named questions (default %(default)s)")
+
     p = sub.add_parser("blast", help="blast radius of a change: modules above it, bugs to re-check")
     p.add_argument("target", help="a module name, a signature prefix or an instruction mnemonic")
     p.add_argument("--up", type=int, default=rtl.DEFAULT_UP, help="levels above the module to include (default %(default)s)")
@@ -91,6 +96,12 @@ def main(argv=None) -> int:
             print(f"{k:12} {q}")
         return 0
 
+    if a.cmd == "check":
+        names = [n.strip() for n in a.fail_on.split(",") if n.strip()]
+        unknown = [n for n in names if n not in queries.QUERIES]
+        if unknown or not names:
+            print(f"avag: unknown question {', '.join(unknown) or '(none given)'}; see `avag questions`", file=sys.stderr)
+            return 2
     conn = store.connect(a.store)
     try:
         if a.cmd == "ingest":
@@ -119,6 +130,15 @@ def main(argv=None) -> int:
             print(json.dumps(stats) if a.json else
                   "loaded {modules} modules, {instantiations} instantiations, "
                   "{instruction_links} instruction links".format(**stats))
+        elif a.cmd == "check":
+            found = 0
+            for n in names:
+                rows = queries.run(conn, n)
+                found += len(rows)
+                print(f"{n}: {len(rows)}" + ("" if rows else "  ok"))
+                for r in rows:
+                    print("  " + "  ".join(f"{k}={_fmt(v)}" for k, v in r.items() if k in ("signature", "instr", "issue", "title")))
+            return 1 if found else 0
         elif a.cmd == "blast":
             try:
                 r = rtl.blast(conn, a.target, a.up, a.repro)

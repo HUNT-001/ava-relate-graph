@@ -8,3 +8,5 @@ dist/
 fixtures/campaign/runs/
 .claude/settings.local.json
 ava_verification.log
+
+video/vo/

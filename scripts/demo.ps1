@@ -17,6 +17,9 @@ Step $camp "One page: what changed, what is broken, what nobody tracks" @("brief
 Step $camp "A bug that came back after its issue was closed" @("ask", "returned")
 Step $camp "Every occurrence, with the repro command" @("show", "144eab")
 Step $camp "One signature, two corruption patterns" @("ask", "variants")
+# scene 5: blast radius, what a fix in the multiplier block can touch
+Step $camp "Which bugs to re-check after a mulh fix" @("blast", "mulh")
+Step $camp "Fail a nightly on a bug that came back" @("check")
 # scene 4: the real Ibex vs Spike runs and AVA's own issue history
 Step $db "Real Ibex vs Spike: what was never compared" @("ask", "blindspots")
 Step $db "AVA's issue history in the same graph" @("ask", "issues")
