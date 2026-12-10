@@ -25,7 +25,7 @@ The same campaign as the graph holds it: one row per bug, one column per night. 
 
 - **It answers what it should.** On 11 faults I injected into real Ibex traces, five of its questions (new, fixed, untracked, closed-but-failing, came back) match my injection record with precision and recall 1.00. [Details](#what-i-measured)
 - **It runs anywhere in a minute.** No server, no API key, no network. The graph is one committed file, there are 29 tests, and CI builds the store and posts a morning brief on every push.
-- **It is built for agents.** An MCP server gives Claude Code the graph: read-only Cypher, plus one writer that links a bug to an issue and refuses ambiguous input. On six multi-hop questions the agent got 17 of 18 right with the graph and 8 of 18 from the raw files.
+- **It is built for agents.** An MCP server gives Claude Code the graph: read-only Cypher, plus one writer that links a bug to an issue and refuses ambiguous input. Within an 8-turn budget, on six multi-hop questions the agent finished 17 of 18 with the graph and 8 of 18 from the raw files; the misses ran out of turns, none were wrong answers.
 - **It says what is and is not proven.** A SQLite copy of the same facts scored 18 of 18 too, so the gain comes from giving the agent connected, queryable context, not from the graph model alone. The README reports that, along with the other limits I hit.
 - **It is honest about the data.** Real Ibex runs came out clean, so the bugs are injected faults, labelled as such. The link to issues, PRs and commits comes from AVA's real GitHub history.
 
@@ -241,6 +241,7 @@ scripts/         import_ibex, export_github, campaign, score_graph, bench_scale,
 fixtures/        ibex/ reports/ github/ campaign/
 store/           ava.rl, campaign.rl
 results/         charts and the raw numbers behind every table above
+video/           the demo video's source (canvas scenes, render.py; the mp4 is not committed)
 docs/            DEMO.md (demo script and storyboard), bug_graph.png, graph_3d.gif
 ```
 

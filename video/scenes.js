@@ -118,22 +118,22 @@ SC.agent={dur:13,kick:[6,'Through MCP, for coding agents'],draw(t){
 }};
 
 // 8 RESULTS
-SC.results={dur:15,kick:[7,'What I measured'],draw(t){
+SC.results={dur:21,kick:[7,'What I measured'],draw(t){
  const pa=seg(t,.3,.9)-seg(t,3.9,4.4);
  if(pa>0){g.save();g.globalAlpha*=pa;T('Does the graph give the right answer?',110,196,{size:54,w:800});
   T('1.00',110,470,{size:200,w:800,col:grad(110,640,C.cyan,C.blue)});T('precision',116,534,{size:40,w:700,col:C.mute});
   T('1.00',770,470,{size:200,w:800,col:grad(770,1300,C.green,C.cyan)});T('recall',776,534,{size:40,w:700,col:C.mute});
   T('on five questions, against 11 faults I injected into real Ibex traces:',110,650,{size:32,w:500,col:C.ink});let cx0=110;['new','fixed','untracked','closed but failing','came back'].forEach((q,i)=>{g.save();g.globalAlpha*=eo(seg(t,1.4+i*.2,1.8+i*.2));const w=chip(cx0,692,q,C.cyan,{size:26});g.restore();cx0+=w+16;});g.restore();}
- const pb=seg(t,4.3,4.9)-seg(t,11.2,11.7);
- if(pb>0){g.save();g.globalAlpha*=pb;T('Connected context vs raw files: correct answers out of 18',110,196,{size:54,w:800});T('6 hard multi-hop questions × 3 repeats, Claude Code, 8-turn cap',110,246,{size:28,w:500,col:C.mute});
-  const B=[['Files only',8,C.tracked],['Raw Cypher',15,C.blue],['Graph, named questions',17,C.cyan],['SQLite copy, same facts',18,C.violet]];
-  B.forEach(([l,v,c],i)=>{const y=340+i*140;const e=eo(seg(t,5+i*.35,6.4+i*.35));T(l,110,y+56,{size:34,w:700});const x0=620,mx=1100;g.fillStyle='rgba(255,255,255,.06)';rr(x0,y+12,mx,64,32);g.fill();g.save();g.shadowColor=c;g.shadowBlur=22;rr(x0,y+12,Math.max(64,mx*v/18*e),64,32);g.fillStyle=c;g.fill();g.restore();T(Math.round(v*e)+' / 18',x0+mx+36,y+60,{size:42,w:800,col:c});});
-  g.restore();}
- const pc=seg(t,11.5,12.1);
- if(pc>0){g.save();g.globalAlpha*=pc;T('What an agent has to read to answer “same bug?”',110,196,{size:54,w:800});T('384 runs',110,246,{size:28,w:500,col:C.mute});
-  const e=eo(seg(t,12.2,13.4));g.fillStyle='rgba(255,255,255,.06)';rr(110,340,1700,90,45);g.fill();g.save();g.shadowColor=C.tracked;g.shadowBlur=20;rr(110,340,Math.max(90,1700*e),90,45);g.fillStyle=C.tracked;g.fill();g.restore();T('2.7 MB of JSON reports',140,398,{size:38,w:700,col:'#0A1126',a:e});
-  const e2=eo(seg(t,13.0,13.9));g.save();g.shadowColor=C.cyan;g.shadowBlur=26;g.fillStyle=C.cyan;g.fillRect(110,520,Math.max(0,5*e2),90);g.restore();T('6.7 KB from the graph',140,578,{size:38,w:700,col:C.cyan,a:e2});T('bars drawn to scale',110,700,{size:26,w:500,col:C.dim,a:e2});g.restore();}
- caps(t,[[5.2,11.0,'Connected context is what helps: a SQLite copy of the same facts scores as well.'],[12.4,14.9,'The same answer, with about 400 times less to read.']]);
+ const bars=(p,t0,title,sub,B,n)=>{if(p<=0)return;g.save();g.globalAlpha*=p;T(title,110,196,{size:54,w:800});T(sub,110,246,{size:28,w:500,col:C.mute});
+  B.forEach(([l,v,c],i)=>{const y=340+i*140;const e=eo(seg(t,t0+.7+i*.35,t0+2.1+i*.35));T(l,110,y+56,{size:34,w:700});const x0=620,mx=1100;g.fillStyle='rgba(255,255,255,.06)';rr(x0,y+12,mx,64,32);g.fill();g.save();g.shadowColor=c;g.shadowBlur=22;rr(x0,y+12,Math.max(64,mx*v/18*e),64,32);g.fillStyle=c;g.fill();g.restore();T(Math.round(v*e)+' / 18',x0+mx+36,y+60,{size:42,w:800,col:c});});
+  g.restore();};
+ bars(seg(t,4.3,4.9)-seg(t,10.4,10.9),4.3,'Hard multi-hop questions: correct answers out of 18','Injected faults, 6 questions × 3 repeats, Claude Code, 8-turn budget',[['Files only',8,C.tracked],['Raw Cypher',15,C.blue],['Graph, named questions',17,C.cyan],['SQLite copy, same facts',18,C.violet]]);
+ bars(seg(t,10.9,11.5)-seg(t,16.2,16.7),10.9,'AVA\u2019s real GitHub history: correct out of 18','No injected data, 6 questions × 3 repeats, 8-turn budget',[['Files only',14,C.tracked],['Raw Cypher',12,C.blue],['Graph, named questions',15,C.cyan]]);
+ const pc=seg(t,16.9,17.5);
+ if(pc>0){g.save();g.globalAlpha*=pc;T('What an agent has to read to answer \u201csame bug?\u201d',110,196,{size:54,w:800});T('384 runs',110,246,{size:28,w:500,col:C.mute});
+  const e=eo(seg(t,17.6,18.6));g.fillStyle='rgba(255,255,255,.06)';rr(110,340,1700,90,45);g.fill();g.save();g.shadowColor=C.tracked;g.shadowBlur=20;rr(110,340,Math.max(90,1700*e),90,45);g.fillStyle=C.tracked;g.fill();g.restore();T('2.7 MB of JSON reports',140,398,{size:38,w:700,col:'#0A1126',a:e});
+  const e2=eo(seg(t,18.4,19.1));g.save();g.shadowColor=C.cyan;g.shadowBlur=26;g.fillStyle=C.cyan;g.fillRect(110,520,Math.max(0,5*e2),90);g.restore();T('6.7 KB from the graph',140,578,{size:38,w:700,col:C.cyan,a:e2});T('bars drawn to scale',110,700,{size:26,w:500,col:C.dim,a:e2});g.restore();}
+ caps(t,[[5.0,10.3,'Misses were runs that hit the 8-turn budget, not wrong answers. A SQLite copy scores as well.'],[11.6,16.1,'On real history the differences are not significant. I report it anyway.'],[17.7,20.4,'The same answer, with about 400 times less to read.']]);
 }};
 
 // 9 CLOSE
