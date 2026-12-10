@@ -197,7 +197,67 @@ def questions_real(t=None) -> list:
     ]
 
 
-QSETS = {"base": questions, "hard": questions_hard, "real": questions_real}
+def questions_blast(t: dict) -> list:
+    """Questions about the Ibex module tree joined to the bug data. Answers come from the hierarchy file and plain
+    Python (a walk over parent/child pairs), never from the graph code."""
+    from avagraph.rtl import IMPLEMENTED_IN
+    doc = json.loads((ROOT / "fixtures" / "rtl" / "ibex_hierarchy.json").read_text(encoding="utf-8"))
+    kids: dict = {}
+    for p_, c_ in doc["instantiates"]:
+        kids.setdefault(p_, set()).add(c_)
+    parents: dict = {}
+    for p_, c_ in doc["instantiates"]:
+        parents.setdefault(c_, set()).add(p_)
+
+    def below(m):                              # m and everything it instantiates, at any depth
+        seen, todo = {m}, [m]
+        while todo:
+            for c_ in kids.get(todo.pop(), ()):
+                if c_ not in seen:
+                    seen.add(c_)
+                    todo.append(c_)
+        return seen
+
+    def above(m):                              # module -> steps up to each module that instantiates it
+        dist, todo = {m: 0}, [m]
+        while todo:
+            x = todo.pop(0)
+            for p_ in parents.get(x, ()):
+                if p_ not in dist:
+                    dist[p_] = dist[x] + 1
+                    todo.append(p_)
+        return dist
+
+    mod_of = {m: mod for mod, names in IMPLEMENTED_IN.items() for m in names.split()}
+    sig, last = facts(t), t["nights"]
+    issues = {int(i["ref"].split("#")[1]): i for i in t["issues"]}
+    tracked = {i["signature"] for i in t["issues"]}
+    in_mods = lambda mods: {s for s, e in sig.items() if mod_of.get(e["mn"]) in mods}
+    mulh, sb = signature("REGMISMATCH", "rd_val", "mulh"), next(s for s, e in sig.items() if e["mn"] == "sb")
+    a1, a2 = above(mod_of["mulh"]), above(mod_of[sig[sb]["mn"]])
+    steps = min(a1[x] + a2[x] for x in a1.keys() & a2.keys())
+    parent = next(iter(parents["ibex_multdiv_fast"]))
+    return [
+        ("blast_block", "A change goes into ibex_ex_block. Which bugs are located in ibex_ex_block or in any module it "
+                        "instantiates, directly or through other modules?", in_mods(below("ibex_ex_block"))),
+        ("who_contains", "Which modules instantiate ibex_alu, directly or through other modules?",
+         {m.lower() for m in above("ibex_alu") if m != "ibex_alu"}),
+        ("neighbours", "A fix lands in ibex_multdiv_fast. Which bugs are located in the modules that share its parent "
+                       "module, leaving out bugs in ibex_multdiv_fast itself?",
+         in_mods(below(parent) - below("ibex_multdiv_fast"))),
+        ("untracked_below", "Which bugs with no issue are located in ibex_core or in any module below it?",
+         {s for s in in_mods(below("ibex_core")) if s not in tracked}),
+        ("closed_below", "Which closed issues track a bug that is located under ibex_ex_block and still appears in night "
+                         f"{last}?",
+         {n for n, i in issues.items() if i["state"] == "closed" and last in sig[i["signature"]]["nights"]
+          and i["signature"] in in_mods(below("ibex_ex_block"))}),
+        ("tree_distance", f"In the module tree, how many steps up and back down connect the module where bug {mulh} "
+                          f"is located to the module where bug {sb} is located, through their nearest common parent?",
+         {steps}),
+    ]
+
+
+QSETS = {"base": questions, "hard": questions_hard, "real": questions_real, "blast": questions_blast}
 
 
 def norm(text: str) -> set:
@@ -218,6 +278,16 @@ def check_python() -> None:
     if p.returncode:
         raise SystemExit(f"{sys.executable} cannot import relate (relate-db). Activate the project venv first:\n"
                          f"  .\\.venv\\Scripts\\Activate.ps1   then re-run this command")
+
+EXTRA_BLAST = {
+    "files": "  rtl/ibex_hierarchy.json        the Ibex RTL module tree: \"modules\" and \"instantiates\" ([parent, child] pairs)\n"
+             "  rtl/instruction_module.json    mnemonic -> the Ibex module that executes that instruction",
+    "cypher": EXTRA["cypher"].replace("Commit)", "Commit, Module) with (Module)-[:INSTANTIATES]->(Module) parent to child "
+              "and (Instruction)-[:IMPLEMENTED_IN]->(Module)"),
+    "graph": EXTRA["graph"] + " It also holds the Ibex module tree and which module executes each instruction.",
+    "sql": EXTRA["sql"].replace("signature_issue)", "signature_issue, modules, instantiates(parent, child), "
+                                "implemented_in(mnemonic, module))"),
+}
 
 
 def prepare(args) -> None:
@@ -249,11 +319,17 @@ def prepare(args) -> None:
             for p in (d / "runs").rglob("rtl.jsonl"):
                 p.unlink()                  # not needed for these questions; keeps the folders lean
             shutil.copytree(ROOT / "fixtures" / "campaign" / "github", d / "github")
+        if qset == "blast":
+            from avagraph.rtl import instruction_modules
+            shutil.copytree(ROOT / "fixtures" / "rtl", d / "rtl")
+            (d / "rtl" / "instruction_module.json").write_text(
+                json.dumps({r["m"]: r["module"] for r in instruction_modules()}, indent=1))
         servers = {}
         if c == "sql":
             from avagraph import sqlbase
             db = d / "campaign.sqlite"
-            sqlbase.build(db, None if qset == "real" else d / "runs", d / "github")
+            sqlbase.build(db, None if qset == "real" else d / "runs", d / "github",
+                           ROOT / "fixtures" / "rtl" if qset == "blast" else None)
             servers["ava-sql"] = {"command": sys.executable,
                                   "args": [str(ROOT / "scripts" / "sql_mcp.py"), "--db", str(db)]}
         elif c != "files":
@@ -263,6 +339,11 @@ def prepare(args) -> None:
             launcher.write_text(f"import sys\nsys.path.insert(0, {str(ROOT / 'src')!r})\n"
                                 "from avagraph.mcp_server import main\nsys.exit(main())\n")
             shutil.copy(real_store or ROOT / "store" / "campaign.rl", d / "campaign.rl")   # opening a store rewrites it; keep the committed one untouched
+            if qset == "blast":
+                from avagraph import rtl as _rtl, store as _st
+                _c = _st.connect(str(d / "campaign.rl"))
+                _rtl.ingest_rtl(_c, ROOT / "fixtures" / "rtl")
+                _c.close()
             servers["ava-graph"] = {"command": sys.executable,
                                     "args": [str(launcher), "--store", str(d / "campaign.rl")]}
         (d / "mcp.json").write_text(json.dumps({"mcpServers": servers}, indent=1))
@@ -310,7 +391,7 @@ def parse_stream(text: str) -> dict:
 
 
 def _work(qset: str, cond: str) -> Path:
-    return WORK / ("real" if qset == "real" else "") / cond
+    return WORK / (qset if qset in ("real", "blast") else "") / cond
 
 
 def _name(stem: str, qset: str, ext: str) -> str:
@@ -338,7 +419,8 @@ def run(args) -> None:
             preflight(c, args.set)
     for n, ((qid, text, exp), c, rep) in enumerate(todo, 1):
         d = _work(args.set, c)
-        prompt = (PREAMBLE_REAL if args.set == "real" else PREAMBLE).format(extra=EXTRA[c], q=text)
+        prompt = (PREAMBLE_REAL if args.set == "real" else PREAMBLE).format(
+            extra=(EXTRA_BLAST if args.set == "blast" else EXTRA)[c], q=text)
         cmd = [args.claude, "-p", prompt, "--output-format", "stream-json", "--verbose", "--max-turns", str(args.max_turns),
                "--allowedTools", TOOLS[c], "--mcp-config", str(d / "mcp.json"), "--strict-mcp-config"]
         if args.model:

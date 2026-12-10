@@ -14,6 +14,8 @@ Graph model
   (:Commit {sha})-[:REFERENCES]->(:Issue|:PR {ref})        from `avag github` (#NNN in messages)
   (:Commit)-[:MERGES]->(:PR)-[:CLOSES]->(:Issue)
   (:Run)-[:AT_COMMIT]->(:Commit)                           the AVA commit a real run was recorded at
+  (:Module)-[:INSTANTIATES]->(:Module)                     Ibex RTL hierarchy, added with `avag rtl` (see rtl.py)
+  (:Instruction)-[:IMPLEMENTED_IN]->(:Module)              which block executes it (an annotation, see rtl.py)
 
 Run.source and Run.night come from run_manifest.json ("ibex-vs-spike", "synthetic", ...).
 
@@ -45,6 +47,7 @@ SCHEMA = [
     "CREATE CONSTRAINT field_name IF NOT EXISTS FOR (n:Field) REQUIRE n.name IS UNIQUE",
     "CREATE CONSTRAINT pr_ref IF NOT EXISTS FOR (n:PR) REQUIRE n.ref IS UNIQUE",
     "CREATE CONSTRAINT commit_sha IF NOT EXISTS FOR (n:Commit) REQUIRE n.sha IS UNIQUE",
+    "CREATE CONSTRAINT module_name IF NOT EXISTS FOR (n:Module) REQUIRE n.name IS UNIQUE",
     "CREATE CONSTRAINT issue_ref IF NOT EXISTS FOR (n:Issue) REQUIRE n.ref IS UNIQUE",
 ]
 

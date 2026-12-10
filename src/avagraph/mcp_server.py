@@ -15,18 +15,19 @@ import re
 import sys
 from pathlib import Path
 
-from . import __version__, queries, store
+from . import __version__, queries, rtl, store
 
 PROTOCOL = "2025-06-18"
 SCHEMA = (
     "Nodes: Run{id,night,sort_key,source} Report{path,status,total_steps} "
     "Mismatch{id,type,field,step,rtl_value,iss_value,run_id} Signature{id,type,field,mnemonic} "
     "Fingerprint{id,mask} Instruction{mnemonic,isa} PC{addr} Log{sha256} Field{name} "
-    "Issue{ref,number,title,state,closed_at} PR{ref,number,title,state,merged_at} Commit{sha,date,subject}. "
+    "Module{name,file} Issue{ref,number,title,state,closed_at} PR{ref,number,title,state,merged_at} Commit{sha,date,subject}. "
     "Edges: (Run)-[:HAS_REPORT]->(Report)-[:FOUND]->(Mismatch)-[:INSTANCE_OF]->(Signature)-[:ON]->(Instruction); "
     "(Mismatch)-[:HAS_FINGERPRINT]->(Fingerprint)-[:REFINES]->(Signature); (Mismatch)-[:AT]->(PC); (Run)-[:EXECUTED{count}]->(Instruction); (Signature)-[:TRACKED_BY]->(Issue); "
     "(PR)-[:CLOSES]->(Issue); (Commit)-[:REFERENCES]->(Issue|PR); (Commit)-[:MERGES]->(PR); "
-    "(Run)-[:AT_COMMIT]->(Commit); (Report)-[:NOT_COMPARED{side}]->(Field). "
+    "(Run)-[:AT_COMMIT]->(Commit); (Report)-[:NOT_COMPARED{side}]->(Field); "
+    "(Module)-[:INSTANTIATES]->(Module) (parent to child, up to 4 levels deep); (Instruction)-[:IMPLEMENTED_IN]->(Module). "
     "A Signature id is the 12-hex bug id; Run.night is 1-12 for campaign runs."
 )
 
@@ -49,6 +50,14 @@ def tools() -> list:
                         "per-run breakdowns, joins). Schema: " + SCHEMA,
          "inputSchema": {"type": "object", "required": ["query"],
                          "properties": {"query": {"type": "string"}}}},
+        {"name": "blast_radius",
+         "description": "Which bugs to re-check after a change. Give a module (ibex_multdiv_fast), a bug signature "
+                        "prefix or an instruction mnemonic. Returns the modules above it and the bugs located under "
+                        "its parent blocks, nearest first, with their issue status. `up` = levels above to include "
+                        "(default 1). Structural, from the instantiation tree; not signal-level data flow.",
+         "inputSchema": {"type": "object", "required": ["target"],
+                         "properties": {"target": {"type": "string"}, "up": {"type": "integer", "minimum": 0,
+                                                                              "maximum": 8}}}},
         {"name": "link_issue",
          "description": "Record that a bug signature is tracked by an issue (owner/repo#N).",
          "inputSchema": {"type": "object", "required": ["signature", "ref"],
@@ -76,6 +85,8 @@ def call(store_path: str, name: str, args: dict):
             return {"question": queries.QUERIES[q][0], "rows": queries.run(conn, q)}
         if name == "show_signature":
             return {"rows": queries.run(conn, "detail", {"sig": args["signature"]})}
+        if name == "blast_radius":
+            return rtl.blast(conn, args["target"], int(args.get("up", rtl.DEFAULT_UP)))
         if name == "link_issue":
             ok = store.link_issue(conn, args["signature"], args["ref"], args.get("title", ""))
             if not ok:

@@ -1,0 +1,264 @@
+{
+ "repo": "lowRISC/ibex",
+ "commit": "3be5223a8d2700b443bdbb37f9f7a11b4ec65646",
+ "modules": [
+  {
+   "name": "ibex_alu",
+   "file": "ibex_alu.sv"
+  },
+  {
+   "name": "ibex_branch_predict",
+   "file": "ibex_branch_predict.sv"
+  },
+  {
+   "name": "ibex_cheriot_ex",
+   "file": "ibex_cheriot_ex.sv"
+  },
+  {
+   "name": "ibex_compressed_decoder",
+   "file": "ibex_compressed_decoder.sv"
+  },
+  {
+   "name": "ibex_controller",
+   "file": "ibex_controller.sv"
+  },
+  {
+   "name": "ibex_core",
+   "file": "ibex_core.sv"
+  },
+  {
+   "name": "ibex_counter",
+   "file": "ibex_counter.sv"
+  },
+  {
+   "name": "ibex_cs_registers",
+   "file": "ibex_cs_registers.sv"
+  },
+  {
+   "name": "ibex_csr",
+   "file": "ibex_csr.sv"
+  },
+  {
+   "name": "ibex_decoder",
+   "file": "ibex_decoder.sv"
+  },
+  {
+   "name": "ibex_dummy_instr",
+   "file": "ibex_dummy_instr.sv"
+  },
+  {
+   "name": "ibex_ex_block",
+   "file": "ibex_ex_block.sv"
+  },
+  {
+   "name": "ibex_fetch_fifo",
+   "file": "ibex_fetch_fifo.sv"
+  },
+  {
+   "name": "ibex_icache",
+   "file": "ibex_icache.sv"
+  },
+  {
+   "name": "ibex_id_stage",
+   "file": "ibex_id_stage.sv"
+  },
+  {
+   "name": "ibex_if_stage",
+   "file": "ibex_if_stage.sv"
+  },
+  {
+   "name": "ibex_load_store_unit",
+   "file": "ibex_load_store_unit.sv"
+  },
+  {
+   "name": "ibex_lockstep",
+   "file": "ibex_lockstep.sv"
+  },
+  {
+   "name": "ibex_multdiv_fast",
+   "file": "ibex_multdiv_fast.sv"
+  },
+  {
+   "name": "ibex_multdiv_slow",
+   "file": "ibex_multdiv_slow.sv"
+  },
+  {
+   "name": "ibex_pmp",
+   "file": "ibex_pmp.sv"
+  },
+  {
+   "name": "ibex_prefetch_buffer",
+   "file": "ibex_prefetch_buffer.sv"
+  },
+  {
+   "name": "ibex_register_file_ff",
+   "file": "ibex_register_file_ff.sv"
+  },
+  {
+   "name": "ibex_register_file_fpga",
+   "file": "ibex_register_file_fpga.sv"
+  },
+  {
+   "name": "ibex_register_file_latch",
+   "file": "ibex_register_file_latch.sv"
+  },
+  {
+   "name": "ibex_top",
+   "file": "ibex_top.sv"
+  },
+  {
+   "name": "ibex_top_tracing",
+   "file": "ibex_top_tracing.sv"
+  },
+  {
+   "name": "ibex_tracer",
+   "file": "ibex_tracer.sv"
+  },
+  {
+   "name": "ibex_trvk",
+   "file": "ibex_trvk.sv"
+  },
+  {
+   "name": "ibex_wb_stage",
+   "file": "ibex_wb_stage.sv"
+  }
+ ],
+ "instantiates": [
+  [
+   "ibex_core",
+   "ibex_cheriot_ex"
+  ],
+  [
+   "ibex_core",
+   "ibex_cs_registers"
+  ],
+  [
+   "ibex_core",
+   "ibex_ex_block"
+  ],
+  [
+   "ibex_core",
+   "ibex_id_stage"
+  ],
+  [
+   "ibex_core",
+   "ibex_if_stage"
+  ],
+  [
+   "ibex_core",
+   "ibex_load_store_unit"
+  ],
+  [
+   "ibex_core",
+   "ibex_pmp"
+  ],
+  [
+   "ibex_core",
+   "ibex_wb_stage"
+  ],
+  [
+   "ibex_cs_registers",
+   "ibex_counter"
+  ],
+  [
+   "ibex_cs_registers",
+   "ibex_csr"
+  ],
+  [
+   "ibex_ex_block",
+   "ibex_alu"
+  ],
+  [
+   "ibex_ex_block",
+   "ibex_multdiv_fast"
+  ],
+  [
+   "ibex_ex_block",
+   "ibex_multdiv_slow"
+  ],
+  [
+   "ibex_id_stage",
+   "ibex_controller"
+  ],
+  [
+   "ibex_id_stage",
+   "ibex_decoder"
+  ],
+  [
+   "ibex_if_stage",
+   "ibex_branch_predict"
+  ],
+  [
+   "ibex_if_stage",
+   "ibex_compressed_decoder"
+  ],
+  [
+   "ibex_if_stage",
+   "ibex_dummy_instr"
+  ],
+  [
+   "ibex_if_stage",
+   "ibex_icache"
+  ],
+  [
+   "ibex_if_stage",
+   "ibex_prefetch_buffer"
+  ],
+  [
+   "ibex_lockstep",
+   "ibex_core"
+  ],
+  [
+   "ibex_lockstep",
+   "ibex_register_file_ff"
+  ],
+  [
+   "ibex_lockstep",
+   "ibex_register_file_fpga"
+  ],
+  [
+   "ibex_lockstep",
+   "ibex_register_file_latch"
+  ],
+  [
+   "ibex_lockstep",
+   "ibex_trvk"
+  ],
+  [
+   "ibex_prefetch_buffer",
+   "ibex_fetch_fifo"
+  ],
+  [
+   "ibex_top",
+   "ibex_core"
+  ],
+  [
+   "ibex_top",
+   "ibex_lockstep"
+  ],
+  [
+   "ibex_top",
+   "ibex_register_file_ff"
+  ],
+  [
+   "ibex_top",
+   "ibex_register_file_fpga"
+  ],
+  [
+   "ibex_top",
+   "ibex_register_file_latch"
+  ],
+  [
+   "ibex_top",
+   "ibex_trvk"
+  ],
+  [
+   "ibex_top_tracing",
+   "ibex_top"
+  ],
+  [
+   "ibex_top_tracing",
+   "ibex_tracer"
+  ]
+ ]
+}

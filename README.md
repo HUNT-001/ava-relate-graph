@@ -24,7 +24,8 @@ The same campaign as the graph holds it: one row per bug, one column per night. 
 ## Why it is worth a look
 
 - **It answers what it should.** On 11 faults I injected into real Ibex traces, five of its questions (new, fixed, untracked, closed-but-failing, came back) match my injection record with precision and recall 1.00. [Details](#what-i-measured)
-- **It runs anywhere in a minute.** No server, no API key, no network. The graph is one committed file, there are 29 tests, and CI builds the store and posts a morning brief on every push.
+- **It runs anywhere in a minute.** No server, no API key, no network. The graph is one committed file, there are 36 tests, and CI builds the store and posts a morning brief on every push.
+- **It scopes a fix.** The graph also holds Ibex's module tree. `avag blast mulh` says which of the 10 bugs sit under the same parent block as the `mulh` bug and need a re-check, and which 4 do not. [Details](#blast-radius-what-else-a-fix-can-touch)
 - **It is built for agents.** An MCP server gives Claude Code the graph: read-only Cypher, plus one writer that links a bug to an issue and refuses ambiguous input. Within an 8-turn budget, on six multi-hop questions the agent finished 17 of 18 with the graph and 8 of 18 from the raw files; the misses ran out of turns, none were wrong answers.
 - **It says what is and is not proven.** A SQLite copy of the same facts scored 18 of 18 too, so the gain comes from giving the agent connected, queryable context, not from the graph model alone. The README reports that, along with the other limits I hit.
 - **It is honest about the data.** Real Ibex runs came out clean, so the bugs are injected faults, labelled as such. The link to issues, PRs and commits comes from AVA's real GitHub history.
@@ -53,7 +54,7 @@ avag --store store/campaign.rl ask unverified            # closed issues whose b
 | **Where the data lives** | `store/*.rl`, rebuilt from the committed inputs in `fixtures/` (see Reproduce). Report paths in the stores are relative, never absolute, and a test checks that. |
 | **Query language** | Cypher, through the `relate-db` 1.5 Python client |
 | **Writes** | Every write is a `MERGE` on a natural key under uniqueness constraints, so re-ingesting changes nothing |
-| **Why a graph and not SQL** | On the fixed-depth joins I measured, SQLite did as well (experiment 6). I chose Relate because the domain is a web of links (run, report, bug, instruction, issue, PR, commit), the edges name those links, and Relate is embedded in one file like SQLite. I have not shown the graph winning on any question. |
+| **Why a graph and not SQL** | On the fixed-depth joins I measured, SQLite did as well (experiment 6). I chose Relate because the domain is a web of links (run, report, bug, instruction, issue, PR, commit), the edges name those links, and Relate is embedded in one file like SQLite. I have not shown the graph winning on any question. The module tree behind `avag blast` is the variable-depth case; SQLite answers it too, with recursive CTEs, and a test checks that both return the same rows; an agent did equally well with either (experiment 7). |
 | **Relate features used** | Uniqueness constraints on every node key; parameterised Cypher throughout; `UNWIND` for bulk coverage writes; `OPTIONAL MATCH`, list comprehensions and `reduce` for the time-based questions (`returned`, `unverified`); `read_only=True` for the agent's Cypher tool, so the engine itself refuses writes and leaves the file's bytes unchanged. |
 | **Limits I hit** | A store allows one open at a time, even read-only while a writer holds it, so the MCP server opens it per call and CLI use during a call can fail with `storage locked`. Opening a store for writing rewrites its bytes, which makes git show it modified; the eval works on copies and `git checkout store/` restores it. |
 | **Not used** | Vector search, and Relate's own agent skill and MCP endpoint (listed on relatedb.ai). I wrote a small MCP server instead so the agent gets named domain questions and a schema-aware Cypher tool, and I have not compared it with Relate's. |
@@ -67,6 +68,7 @@ avag --store store/campaign.rl ask unverified            # closed issues whose b
 (:Signature)-[:TRACKED_BY]->(:Issue)                 (:PR)-[:CLOSES]->(:Issue)
 (:Commit)-[:REFERENCES]->(:Issue|:PR)                (:Commit)-[:MERGES]->(:PR)
 (:Run)-[:AT_COMMIT]->(:Commit)
+(:Module)-[:INSTANTIATES]->(:Module)               (:Instruction)-[:IMPLEMENTED_IN]->(:Module)
 (:Mismatch)-[:HAS_FINGERPRINT]->(:Fingerprint {mask})-[:REFINES]->(:Signature)
 ```
 
@@ -75,6 +77,34 @@ A **Signature** is the root-cause key: `sha256("type|field|mnemonic")[:12]`, so 
 ## The morning brief
 
 `avag --store store/campaign.rl brief` prints one page of markdown: what is new in the latest run, what disappeared, which closed issues still fail, which bugs came back after a close, which recurring bugs have no issue, and which fields were never compared. Every line is a named question, so each can be asked again on its own. CI writes it to the job summary. `--out brief.md` saves it.
+
+## Blast radius: what else a fix can touch
+
+After a fix, which other bugs should I re-run? The graph holds Ibex's module tree (read from [lowRISC/ibex](https://github.com/lowRISC/ibex) at commit `3be5223`: 30 modules, 34 instantiations, up to four levels, `ibex_top_tracing > ibex_top > ibex_core > ibex_ex_block > ibex_alu`) and links each instruction to the block that executes it. That link is my annotation of Ibex's datapath (the ALU also does branch compares and jump adds), kept in `src/avagraph/rtl.py`, not something the parser extracts.
+
+```
+$ avag --store store/campaign.rl blast mulh
+# a change to bug 144eab (mulh), in ibex_multdiv_fast reaches, going up: ibex_ex_block (1) > ibex_core (2) > ...
+# bugs to re-check (up 1 level): 6
+signature     instr  module             hops  status
+144eab4d956a  mulh   ibex_multdiv_fast  0     returned after its issue closed
+79b5b23b1372  divu   ibex_multdiv_fast  0     tracked
+d31618c58a41  mul    ibex_multdiv_fast  0     tracked
+23fe01bec0d6  addi   ibex_alu           2     no issue
+865851cdf3b3  sra    ibex_alu           2     no issue
+e9baf8d22d71  add    ibex_alu           2     tracked
+```
+
+The set is every bug located under a parent of the changed module (`--up N` goes N levels higher), nearest first. A `mulh` fix lives in the multiplier block; its parent `ibex_ex_block` also holds the ALU, so the ALU's bugs are in scope, and the 4 bugs in the load-store unit and the CSR file are not. `hops` is the number of levels up to the shared parent plus the levels back down, and `status` joins in the issue state. `avag blast ibex_ex_block`, a signature prefix or an instruction all work, and the MCP server exposes it as `blast_radius`.
+
+```cypher
+MATCH p1=(a:Module)-[:INSTANTIATES*0..1]->(m:Module {name: $m})
+MATCH p2=(a)-[:INSTANTIATES*0..8]->(c:Module)
+MATCH (c)<-[:IMPLEMENTED_IN]-(:Instruction)<-[:ON]-(s:Signature)
+RETURN s.id, c.name, a.name, length(p1) + length(p2) AS hops
+```
+
+Two limits. This is structural, from the instantiation tree, not signal-level data flow, so it over-approximates. And SQLite returns the same rows: `sqlbase.blast_sql` does it with two recursive CTEs and a test compares both on five cases. The graph version is shorter to write; experiment 7 has an agent answer six such questions with each store.
 
 ## Questions
 
@@ -101,7 +131,7 @@ Also `avag show <signature-prefix>`, `avag link <signature> <issue>`, `avag cyph
 ```powershell
 python -m venv .venv; .\.venv\Scripts\Activate.ps1      # Linux/macOS: . .venv/bin/activate
 pip install -e ".[dev]"
-python -m pytest -q                                      # 29 tests
+python -m pytest -q                                      # 36 tests
 
 avag --store store/ava.rl ask clusters                   # the committed store opens as is
 avag --store store/ava.rl ask blindspots
@@ -112,7 +142,7 @@ Opening a store rewrites a few bytes, so git may show it as modified; `git check
 
 ## For coding agents (MCP)
 
-`.mcp.json` registers the stdio server (`python -m avagraph.mcp_server`), so Claude Code in this folder picks it up after you approve it. It exposes `ask` (the named questions), `show_signature`, `cypher` (opened with Relate's `read_only=True`, so it cannot write, and it carries the schema in its description) and `link_issue`, the only tool that writes. Any MCP client can run `avag-mcp --store store/ava.rl`.
+`.mcp.json` registers the stdio server (`python -m avagraph.mcp_server`), so Claude Code in this folder picks it up after you approve it. It exposes `ask` (the named questions), `show_signature`, `cypher` (opened with Relate's `read_only=True`, so it cannot write, and it carries the schema in its description) `blast_radius` (the modules above a change and the bugs to re-check) and `link_issue`, the only tool that writes. Any MCP client can run `avag-mcp --store store/ava.rl`.
 
 ## What I measured
 
@@ -181,7 +211,17 @@ Here a queryable store makes the agent more reliable, with one precise meaning: 
 | Graph, named questions | 17/18 (94%) | 5.5 | 226k | $1.52 |
 | **SQLite, raw SQL** | **18/18 (100%)** | **4.5** | **161k** | **$1.40** |
 
-**SQLite did as well as the graph here.** SQLite against files-only is p = 0.0003; SQLite against the named-question graph is p = 1.0, so the two are not distinguishable at this sample size. What helps the agent on these questions is a structured store with a query tool and a schema it can read, not the graph model. These questions are fixed-depth joins, which SQL handles well, and I designed both schemas after writing the questions, so neither store was tested blind. I have not found a question where the graph wins. The case where I would expect it to is variable-length traversal (everything connected to a bug through any number of shared runs, issues and commits), and I have not tested it. What the graph gives here is a model whose edges read like the domain (`TRACKED_BY`, `CLOSES`, `REFINES`), one file with no server, and the same fit for the agent as a database. `results/agent_eval_hard.json`
+**SQLite did as well as the graph here.** SQLite against files-only is p = 0.0003; SQLite against the named-question graph is p = 1.0, so the two are not distinguishable at this sample size. What helps the agent on these questions is a structured store with a query tool and a schema it can read, not the graph model. These questions are fixed-depth joins, which SQL handles well, and I designed both schemas after writing the questions, so neither store was tested blind. I have not found a question where the graph wins. The case where I would expect it to is variable-depth traversal, which experiment 7 tests on the module tree. What the graph gives here is a model whose edges read like the domain (`TRACKED_BY`, `CLOSES`, `REFINES`), one file with no server, and the same fit for the agent as a database. `results/agent_eval_hard.json`
+
+**7. A variable-depth question: the module tree.** Six questions that join the Ibex module tree to the bug data, for example which bugs sit under `ibex_ex_block` at any depth, which modules instantiate `ibex_alu` directly or indirectly (four levels), and how many tree steps separate two bugs. Expected answers come from the hierarchy file and plain Python, and a test checks them against the graph. Same cap and model, 3 repeats, 54 runs; the files setup gets the hierarchy as JSON.
+
+| Setup | Correct | Turns (median) | Time (median) | Input tokens (median) | Reported cost, 18 runs |
+|---|---|---|---|---|---|
+| Files only | 12/18 (67%) | 9 | 33 s | 327k | $2.22 |
+| Graph, named questions | 18/18 (100%) | 4 | 17 s | 163k | $1.16 |
+| SQLite, raw SQL | 18/18 (100%) | 4 | 17 s | 160k | $1.16 |
+
+**The graph and SQLite tied again.** Files only against the graph is 12/18 against 18/18 (Fisher exact p = 0.019); the graph against SQLite is p = 1.0. All 6 files-only misses ran out of turns without an answer, and no setup gave a wrong answer. The agent wrote its own recursive CTEs for SQLite without trouble, so on this tree I found no question where the graph model beats SQLite. What I can say is narrower: a queryable store with the hierarchy and the bugs in one place halves the turns and the cost against raw files, and the graph says it in fewer lines of query. The tree is small (30 modules, four levels), the instruction-to-block map is my annotation, and the model and repeats are few.
 
 ## Reproduce
 
@@ -191,10 +231,12 @@ Needs a checkout of AVA next to this repo (read only, I never modify it). Record
 python scripts/import_ibex.py --ava ..\ai-chip-design-platform --out fixtures/ibex   # real Ibex vs Spike: convert, cut, compare
 python scripts/export_github.py --ava ..\ai-chip-design-platform --out fixtures/github   # issues, PRs, #NNN references
 python scripts/campaign.py --ava ..\ai-chip-design-platform                          # 384 runs + truth.json (truth.json is deterministic)
+git clone --depth 1 https://github.com/lowRISC/ibex <scratch>\ibex; python scripts/export_rtl.py <scratch>\ibex   # fixtures/rtl/ibex_hierarchy.json
 
 avag --store store/ava.rl ingest fixtures/reports
 avag --store store/ava.rl ingest fixtures/ibex
 avag --store store/ava.rl github fixtures/github
+avag --store store/ava.rl rtl fixtures/rtl                                          # module tree; same for store/campaign.rl
 
 tar -xzf fixtures/campaign/runs.tar.gz -C <scratch>                                 # then, from <scratch>:
 avag --store <repo>/store/campaign.rl ingest runs
@@ -208,6 +250,7 @@ python scripts/bench_scale.py --runs big/runs                                   
 pip install -e ".[eval]"; python scripts/agent_eval.py prepare; python scripts/agent_eval.py run --repeat 3; python scripts/agent_eval.py report   # experiment 3, needs Claude Code
 python scripts/agent_eval.py run --set hard --repeat 3 --max-turns 8; python scripts/agent_eval.py report --set hard   # experiment 4: six multi-hop questions
 python scripts/agent_eval.py prepare --set hard; python scripts/agent_eval.py run --set hard --conditions sql --repeat 3 --max-turns 8; python scripts/agent_eval.py report --set hard   # experiment 6: the same questions against SQLite
+python scripts/agent_eval.py prepare --set blast; python scripts/agent_eval.py run --set blast --conditions files,graph,sql --repeat 3 --max-turns 8; python scripts/agent_eval.py report --set blast   # experiment 7: the module tree
 python scripts/agent_eval.py prepare --set real; python scripts/agent_eval.py run --set real --repeat 3 --max-turns 8; python scripts/agent_eval.py report --set real   # experiment 5: AVA's own GitHub history
 ```
 
@@ -216,6 +259,7 @@ python scripts/agent_eval.py prepare --set real; python scripts/agent_eval.py ru
 - **`fixtures/ibex/`**: four real Ibex vs Spike runs from AVA's `validation/ibex` (arith_branch, csr, loadstore, muldiv), converted and compared with AVA's own tools. **They contain no mismatches.** What they give the graph is coverage and `blindspots`: Ibex's tracer reports no CSRs, privilege mode or traps, so no real run has ever compared those.
 - **`fixtures/reports/`**: three small synthetic runs built from AVA's sample logs, which supply the bug clusters in the CLI examples.
 - **`fixtures/campaign/`**: fault injection on the real Ibex traces. The faults are mine, not RTL bugs, and each run goes through AVA's comparator unchanged. `truth.json` records what was injected; the issue and PR snapshot there is synthetic.
+- **`fixtures/rtl/`**: the module names and instantiation pairs of Ibex's RTL (`scripts/export_rtl.py` parses a checkout of lowRISC/ibex; only names are committed, no RTL text). Instances inside `generate` blocks count even when a parameter turns them off.
 - **`fixtures/github/`**: AVA's real issue history (287 commits, 76 issues, 124 PRs as of Dec 4). No AVA issue names a signature yet, so `unverified` is empty on the real history and the graph links issues to bugs only when an issue's text contains the exact signature.
 
 ## Related work, and what I did not compare
@@ -231,14 +275,14 @@ I did not benchmark against any of these. I read their public pages to place thi
 
 ## What I built, and what I used
 
-I built the graph model, ingest, queries, CLI, MCP server, import and campaign scripts, scorer, benchmark and eval harness in this repo. I used AVA (my own project, read only) for the reports and the comparator, `relate-db` for the store, Claude Code as the agent under test, and `matplotlib` for the charts.
+I built the graph model, ingest, queries, CLI, MCP server, import and campaign scripts, scorer, benchmark and eval harness in this repo. I used AVA (my own project, read only) for the reports and the comparator, `relate-db` for the store, Claude Code as the agent under test, and `matplotlib` for the charts. The module tree comes from the lowRISC/ibex RTL (Apache-2.0), read once; the instruction-to-block map is my own annotation.
 
 ## Layout
 
 ```
-src/avagraph/    isa.py decoder, model.py report parsing, store.py schema and ingest, queries.py, brief.py, cli.py, mcp_server.py
-scripts/         import_ibex, export_github, campaign, score_graph, bench_scale, agent_eval, draw_bug, draw_3d, demo.ps1
-fixtures/        ibex/ reports/ github/ campaign/
+src/avagraph/    isa.py decoder, model.py report parsing, store.py schema and ingest, queries.py, rtl.py (module tree, blast radius), brief.py, cli.py, mcp_server.py
+scripts/         import_ibex, export_github, campaign, score_graph, bench_scale, agent_eval, export_rtl, draw_bug, draw_3d, demo.ps1
+fixtures/        ibex/ reports/ github/ campaign/ rtl/
 store/           ava.rl, campaign.rl
 results/         charts and the raw numbers behind every table above
 video/           the demo video's source (canvas scenes, render.py; the mp4 is not committed)

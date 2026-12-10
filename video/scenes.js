@@ -8,7 +8,7 @@ function check(x,y,col,a){g.save();g.globalAlpha*=a;g.strokeStyle=col;g.lineWidt
 const grad=(x0,x1,c0,c1)=>{const q=g.createLinearGradient(x0,0,x1,0);q.addColorStop(0,c0);q.addColorStop(1,c1);return q;};
 
 // 1 TITLE
-SC.title={dur:5,draw(t){
+SC.title={dur:4.4,draw(t){
  drawGrid3D({yaw:-.66+t*.04,pitch:.56,dist:30,f:2150,cx:1500,cy:600,alpha:.7*eo(seg(t,0,1.2)),labels:false,prog:(i,j)=>eo(seg(t,.2+.05*j+.025*i,1.5+.05*j))});
  const v=g.createLinearGradient(0,0,1300,0);v.addColorStop(0,'rgba(6,10,22,.96)');v.addColorStop(.75,'rgba(6,10,22,.8)');v.addColorStop(1,'rgba(6,10,22,0)');g.fillStyle=v;g.fillRect(0,0,1300,H);
  g.save();up(t,.3);T('ava-relate-graph',106,470,{size:124,w:800,col:grad(106,1000,C.cyan,C.blue),ls:-2});g.restore();
@@ -54,7 +54,7 @@ SC.pile={dur:8,kick:[2,'Then it runs every night'],draw(t){
 }};
 
 // 4 GRAPH
-SC.graph={dur:15,kick:[3,'What the graph holds'],draw(t){
+SC.graph={dur:15,kick:[2,'What the graph holds'],draw(t){
  const NW=220,NH=92;
  g.save();up(t,.3);T('One bug, everything connected.',110,196,{size:60,w:800});g.restore();
  const N={run:{x:190,y:380,t:.4,c:C.blue,a:'Run',b:'n12-muldiv-c6'},rep:{x:580,y:380,t:1.2,c:C.blue,a:'Report',b:'bug_report.json'},mis:{x:970,y:380,t:2.0,c:C.blue,a:'Mismatch',b:'rd_val differs'},sig:{x:1360,y:380,t:2.8,c:C.cyan,a:'Signature',b:'144eab4d956a'},ins:{x:1750,y:380,t:3.6,c:C.tracked,a:'Instruction',b:'mulh'},fp:{x:970,y:610,t:4.4,c:C.violet,a:'Fingerprint',b:'0x80000000'},iss:{x:1360,y:820,t:6.2,c:C.green,a:'Issue',b:'core#6 · closed'},pr:{x:1750,y:820,t:7.2,c:C.green,a:'PR',b:'core#106 · merged'},com:{x:970,y:820,t:7.8,c:C.green,a:'Commit',b:'1 commit'}};
@@ -74,7 +74,7 @@ SC.graph={dur:15,kick:[3,'What the graph holds'],draw(t){
 }};
 
 // 5 GRID
-SC.grid={dur:17,kick:[4,'The whole campaign'],draw(t){
+SC.grid={dur:17,kick:[3,'The whole campaign'],draw(t){
  const wB=seg(t,6.4,7.2)-seg(t,10.6,11.3),wC=seg(t,11.0,11.8)-seg(t,14.6,15.3);
  const ra=i=>{const r=GR[i];const d1=wB*(r.tracked?1:0),d2=wC*(r.reopened?0:1);return 1-.8*Math.max(d1,d2);};
  const hi=i=>{const r=GR[i];if(wB>.5&&!r.tracked)return C.amber;if(wC>.5&&r.reopened)return C.red;return C.ink;};
@@ -91,13 +91,65 @@ SC.grid={dur:17,kick:[4,'The whole campaign'],draw(t){
 }};
 
 // 6 BRIEF
-SC.brief={dur:10,kick:[5,'The morning brief'],draw(t){
+SC.brief={dur:10,kick:[4,'The morning brief'],draw(t){
  win(190,150,1540,770,'avag brief   (output condensed)',t);
  const L=[['# Verification brief',C.cyan,800],['384 runs, 312 mismatches, 10 distinct bugs; latest run 2026-12-01',C.mute,500],['',0,0],['## New in the latest run (1)',C.blue,700],['   sra    REGMISMATCH   865851cdf3b3',C.ink,500],['## Closed, but still failing (2)',C.red,700],['   core#4   sb    2 runs   closed by core#104',C.ink,500],['   core#6   mulh  4 runs   closed by core#106',C.ink,500],['## Came back after its issue was closed (1)',C.red,700],['   core#6   mulh  absent for 4 nights',C.ink,500],['## Recurring, with no issue (4)',C.amber,700],['   csrrs 22 hits    addi 8    sh 7    sra 5',C.ink,500],['## Never compared (3)',C.mute,700],['   csrs     privilege     trap',C.ink,500]];
  const cmd='avag --store store/campaign.rl brief';const ct=typed(cmd,t,.6,26);T('$',240,254,{size:27,font:MONO,col:C.green,w:700});T(ct,274,254,{size:27,font:MONO,col:C.ink});if(t<2&&Math.floor(t*2.5)%2==0){g.fillStyle=C.ink;g.fillRect(274+tw(ct,27,500,MONO)+3,232,14,28);}
  L.forEach(([s,c,w],i)=>{const t0=2.0+i*.36;const a=eo(seg(t,t0,t0+.25));T(s,240,312+i*40,{size:27,font:MONO,col:c,w:w==800?700:w,a});
   if(s.startsWith('## ')&&a>0){g.save();g.globalAlpha*=a;g.fillStyle=c;rr(212,312+i*40-22,6,28,3);g.fill();g.restore();}});
  caps(t,[[3.2,9.6,'One page every morning: what changed, what is broken, what nobody has filed.']]);
+}};
+
+// 6 BLAST RADIUS
+SC.blast={dur:18,kick:[5,'Blast radius: what a fix can touch'],draw(t){
+ const BW=280,BH=56;
+ const N={tr:[700,236,'ibex_top_tracing',0],top:[700,322,'ibex_top',1],core:[700,408,'ibex_core',2],ex:[380,530,'ibex_ex_block',3],lsu:[850,530,'ibex_load_store_unit',3],cs:[1140,530,'ibex_cs_registers',3],alu:[215,650,'ibex_alu',4],md:[545,650,'ibex_multdiv_fast',4]};
+ const E=[['tr','top'],['top','core'],['core','ex'],['core','lsu'],['core','cs'],['ex','alu'],['ex','md']];
+ const BUG={md:[['mulh','r'],['mul','t'],['divu','t']],alu:[['addi','a'],['sra','a'],['add','t']],lsu:[['sb','r'],['sh','a'],['lw','t']],cs:[['csrrs','a']]};
+ const SCOPE={ex:1,alu:1,md:1},BCOL={r:C.red,a:C.amber,t:C.tracked};
+ const sc=eo(seg(t,8.0,9.0)),far=1-eo(seg(t,13.6,14.4));
+ const lv=l=>eo(seg(t,1.0+l*.4,1.6+l*.4));
+ const dim=k=>SCOPE[k]?1:1-.74*sc;
+ g.save();g.globalAlpha*=Math.max(.08,far);
+ if(t<14.6){
+ g.save();up(t,.2);T('What else does a fix touch?',110,170,{size:46,w:800});g.restore();
+ // edges
+ E.forEach(([a,b])=>{const A=N[a],B=N[b];const al=lv(B[3])*Math.min(dim(a),dim(b)+.0);const hot=sc>0&&SCOPE[b]&&(a==='core'||SCOPE[a]);
+  g.save();g.globalAlpha*=Math.max(al,0);g.lineWidth=hot?4:2.5;g.strokeStyle=hot?C.cyan:'rgba(255,255,255,.26)';if(hot){g.shadowColor=C.cyan;g.shadowBlur=14;}
+  const y0=A[1]+BH/2,y1=B[1]-BH/2,ym=(y0+y1)/2;g.beginPath();g.moveTo(A[0],y0);g.lineTo(A[0],ym);g.lineTo(B[0],ym);g.lineTo(B[0],y1);g.stroke();g.restore();});
+ // nodes
+ Object.keys(N).forEach(k=>{const [x,y,name,l]=N[k];const a=lv(l)*dim(k);if(a<=0)return;const inS=SCOPE[k]&&sc>0;
+  g.save();g.globalAlpha*=a;g.translate(0,(1-lv(l))*14);panel(x-BW/2,y-BH/2,BW,BH,{fill:inS?'#12305A':C.card2,stroke:inS?C.cyan:'rgba(255,255,255,.16)',r:16,glow:inS?C.cyan:null});
+  T(name,x,y+8,{size:21,w:600,font:MONO,al:'center',col:C.ink});g.restore();});
+ // bug chips
+ Object.keys(BUG).forEach(k=>{const [x,y]=N[k];BUG[k].forEach(([m,s],i)=>{const t0=3.0+(k==='md'?0:k==='alu'?.3:k==='lsu'?.6:.9)+i*.12;const a=eo(seg(t,t0,t0+.4))*dim(k);if(a<=0)return;
+  const cy=y+BH/2+(k==='lsu'||k==='cs'?22:22)+i*52;g.save();g.globalAlpha*=a;rr(x-70,cy,140,42,21);g.fillStyle='rgba(255,255,255,.06)';g.fill();g.lineWidth=2.5;g.strokeStyle=BCOL[s];g.stroke();
+  T(m,x,cy+29,{size:22,w:700,font:MONO,al:'center',col:C.ink});g.restore();});});
+ // fix pulse on the multiplier block
+ const pu=seg(t,4.6,5.8);if(pu>0&&pu<1){const [x,y]=N.md;g.save();g.globalAlpha*=1-pu;g.strokeStyle=C.cyan;g.lineWidth=4;rr(x-BW/2-pu*34,y-BH/2-pu*22,BW+pu*68,BH+pu*44,16+pu*20);g.stroke();g.restore();}
+ if(t>4.4&&t<6.3){const a=eo(seg(t,4.4,4.9))*(1-seg(t,7.6,8.1));T('fix lands here',N.md[0],N.md[1]-BH/2-14,{size:22,w:700,col:C.cyan,al:'center',a:a*(1-seg(t,5.9,6.2))});}
+ // reach up one level
+ const rp=seg(t,6.0,7.4);if(rp>0&&sc<1){const A=[N.md[0],N.md[1]-BH/2],B=[N.ex[0],N.ex[1]+BH/2],ym=(A[1]+B[1])/2;
+  const p1=glowLine(A,[A[0],ym],C.cyan,Math.min(1,rp*3));if(rp>.33)glowLine([A[0],ym],[B[0],ym],C.cyan,Math.min(1,(rp-.33)*3));if(rp>.66)glowLine([B[0],ym],B,C.cyan,Math.min(1,(rp-.66)*3));
+  if(rp>.95)arrowHead([B[0],B[1]+20],B,C.cyan,14);T('its parent block',B[0]-14,B[1]+24,{size:22,w:700,col:C.cyan,al:'right',a:eo(seg(t,6.6,7.1))});}
+ // scope outline
+ if(sc>0){g.save();g.globalAlpha*=sc;g.setLineDash([14,10]);g.lineWidth=3;g.strokeStyle=C.cyan;rr(45,478,670,420,26);g.stroke();g.setLineDash([]);T('RE-CHECK THESE',70,466,{size:20,w:700,col:C.cyan,ls:3});g.restore();}
+ // result card
+ if(t>8.8){const a=eo(seg(t,8.8,9.5));g.save();g.globalAlpha*=a;panel(1310,200,500,660,{fill:'#0A1126',r:24,stroke:'rgba(255,255,255,.14)'});
+  T('avag blast mulh',1344,262,{size:27,font:MONO,col:C.ink});T('$',1344,262,{size:27,font:MONO,col:C.green,w:700,a:0});
+  const n=Math.round(6*eo(seg(t,9.6,10.8)));T(String(n),1344,420,{size:150,w:800,col:grad(1344,1500,C.cyan,C.blue)});T('/ 10 bugs',1448,420,{size:48,w:700,col:C.mute});T('to re-check, not all of them',1344,470,{size:30,w:500,col:C.ink});
+  const L=[['same block','mulh  mul  divu',C.red,11.0],['same parent, 2 hops','addi  sra  add',C.amber,11.7],['outside, skip','sb  sh  lw  csrrs',C.dim,12.4]];
+  L.forEach(([h,b,c,t0],i)=>{const e=eo(seg(t,t0,t0+.4));const y=560+i*92;g.save();g.globalAlpha*=e;g.fillStyle=c;rr(1344,y-30,6,70,3);g.fill();T(h,1370,y-4,{size:22,w:700,col:C.mute,ls:1});T(b,1370,y+32,{size:30,font:MONO,w:600,col:i==2?C.dim:C.ink});g.restore();});
+  g.restore();}
+ }
+ g.restore();
+ if(t>14.0){const a=eo(seg(t,14.2,14.9));g.save();g.globalAlpha*=a;panel(190,170,1540,640,{fill:'#0A1126',r:24,stroke:'rgba(255,255,255,.14)'});
+  T('The same question, as a path query',240,246,{size:44,w:800});
+  const Q=['MATCH p1=(a:Module)-[:INSTANTIATES*0..1]->(m:Module {name: $m})','MATCH p2=(a)-[:INSTANTIATES*0..8]->(c:Module)','MATCH (c)<-[:IMPLEMENTED_IN]-(:Instruction)<-[:ON]-(s:Signature)','RETURN s.id, c.name, a.name, length(p1) + length(p2) AS hops'];
+  Q.forEach((l,i)=>{const e=eo(seg(t,14.8+i*.35,15.2+i*.35));T(l,240,340+i*56,{size:27,font:MONO,col:i==3?C.cyan:C.ink,a:e});});
+  const e2=eo(seg(t,15.9,16.5));T('SQLite returns the same rows with two recursive CTEs; a test compares both.',240,630,{size:32,w:600,col:C.ink,a:e2});const e3=eo(seg(t,16.4,17.0));T('An agent on 6 tree questions: files 12/18, graph 18/18, SQLite 18/18.',240,690,{size:32,w:600,col:C.cyan,a:e3});
+  T('A structural estimate from the module tree, not signal-level data flow.',240,758,{size:30,w:500,col:C.mute,a:e3});g.restore();}
+ caps(t,[[1.2,4.4,'Ibex’s module tree is in the graph: 30 modules, four levels deep.'],[4.8,8.4,'A fix in ibex_multdiv_fast changes what its parent block sees.'],[9.4,13.4,'6 of 10 bugs to re-check. The load-store and CSR bugs sit outside that block.'],[15.0,17.6,'Where the tree is deep, the question is one path query.']]);
 }};
 
 // 7 AGENT
@@ -141,7 +193,7 @@ SC.close={dur:8,draw(t){
  drawGrid3D({yaw:-.62+t*.03,pitch:.55,dist:30,f:2200,cx:1450,cy:600,alpha:.5*eo(seg(t,0,1)),labels:false});const vv=g.createLinearGradient(0,0,1300,0);vv.addColorStop(0,'rgba(6,10,22,.95)');vv.addColorStop(.75,'rgba(6,10,22,.78)');vv.addColorStop(1,'rgba(6,10,22,0)');g.fillStyle=vv;g.fillRect(0,0,1300,H);
  const pl=seg(t,.2,.7)-seg(t,3.8,4.3);
  if(pl>0){g.save();g.globalAlpha*=pl;T('What I would not over-trust',110,200,{size:60,w:800});
-  [['The bugs are injected faults.','Real Ibex runs came out clean.',C.amber],['One model, a few repeats.','Real-history differences were not significant.',C.amber],['Not better than SQLite','on fixed-depth joins.',C.amber]].forEach(([a,b,c],i)=>{const y=330+i*190;const e=eo(seg(t,.7+i*.4,1.2+i*.4));g.save();g.globalAlpha*=e;g.translate(0,(1-e)*16);g.fillStyle=c;rr(110,y-46,8,118,4);g.fill();T(a,150,y,{size:46,w:800});T(b,150,y+58,{size:34,w:500,col:C.mute});g.restore();});g.restore();}
+  [['The bugs are injected faults.','Real Ibex runs came out clean.',C.amber],['One model, a few repeats.','Real-history differences were not significant.',C.amber],['Not better than SQLite','on joins or on the module tree.',C.amber]].forEach(([a,b,c],i)=>{const y=330+i*190;const e=eo(seg(t,.7+i*.4,1.2+i*.4));g.save();g.globalAlpha*=e;g.translate(0,(1-e)*16);g.fillStyle=c;rr(110,y-46,8,118,4);g.fill();T(a,150,y,{size:46,w:800});T(b,150,y+58,{size:34,w:500,col:C.mute});g.restore();});g.restore();}
  const pe=seg(t,4.4,5.2);
  if(pe>0){g.save();g.globalAlpha*=pe;
   T('ava-relate-graph',106,430,{size:112,w:800,col:grad(106,980,C.cyan,C.blue),ls:-2});T('github.com/HUNT-001/ava-relate-graph',110,520,{size:46,w:600});

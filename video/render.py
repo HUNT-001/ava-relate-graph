@@ -12,7 +12,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 HERE = Path(__file__).resolve().parent
-ORDER = ["title", "ava", "pile", "graph", "grid", "brief", "agent", "results", "close"]
+ORDER = ["title", "ava", "graph", "grid", "brief", "blast", "agent", "results", "close"]
 
 
 def build_page():

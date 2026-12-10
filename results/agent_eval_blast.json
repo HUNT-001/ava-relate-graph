@@ -1,0 +1,59 @@
+{
+ "files": {
+  "runs": 18,
+  "accuracy": 0.667,
+  "median_turns": 9.0,
+  "median_seconds": 32.8,
+  "median_input_tokens": 327085.0,
+  "total_cost_usd": 2.22,
+  "errors": 6,
+  "median_graph_calls": 0.0,
+  "by_question": {
+   "blast_block": "1/3",
+   "who_contains": "3/3",
+   "neighbours": "2/3",
+   "untracked_below": "2/3",
+   "closed_below": "1/3",
+   "tree_distance": "3/3"
+  }
+ },
+ "graph": {
+  "runs": 18,
+  "accuracy": 1.0,
+  "median_turns": 4.0,
+  "median_seconds": 16.950000000000003,
+  "median_input_tokens": 163283.0,
+  "total_cost_usd": 1.16,
+  "errors": 0,
+  "median_graph_calls": 2.0,
+  "by_question": {
+   "blast_block": "3/3",
+   "who_contains": "3/3",
+   "neighbours": "3/3",
+   "untracked_below": "3/3",
+   "closed_below": "3/3",
+   "tree_distance": "3/3"
+  }
+ },
+ "sql": {
+  "runs": 18,
+  "accuracy": 1.0,
+  "median_turns": 4.0,
+  "median_seconds": 17.0,
+  "median_input_tokens": 160264.5,
+  "total_cost_usd": 1.16,
+  "errors": 0,
+  "median_graph_calls": 2.0,
+  "by_question": {
+   "blast_block": "3/3",
+   "who_contains": "3/3",
+   "neighbours": "3/3",
+   "untracked_below": "3/3",
+   "closed_below": "3/3",
+   "tree_distance": "3/3"
+  }
+ },
+ "_models": [
+  "claude-sonnet-5"
+ ]
+}

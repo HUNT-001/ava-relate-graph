@@ -12,3 +12,4 @@ jobs:
       - run: pytest -q
       - run: avag --store /tmp/ci.rl ingest fixtures/reports && avag --store /tmp/ci.rl ask clusters
       - run: avag --store /tmp/ci.rl brief >> "$GITHUB_STEP_SUMMARY"
+      - run: avag --store /tmp/ci.rl rtl fixtures/rtl && avag --store /tmp/ci.rl blast mul

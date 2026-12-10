@@ -4,6 +4,8 @@
   avag ask clusters                see `avag questions`
   avag show <signature-prefix>     every occurrence of one bug, with repro commands
   avag github fixtures/github      load issues, PRs and the commits that name them
+  avag rtl fixtures/rtl            load the Ibex module hierarchy
+  avag blast <module|signature|mnemonic>   what a change there can touch, and the bugs to re-check
   avag link <signature> <ref>      tie a bug signature to an issue (e.g. HUNT-001/ai-chip-design-platform#191)
   avag cypher "MATCH (n) RETURN count(n) AS n"
   avag brief                       one page of markdown: what changed, what is broken, what is untracked
@@ -15,7 +17,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import brief, queries, store
+from . import brief, queries, rtl, store
 
 
 def _print(rows, as_json: bool) -> None:
@@ -54,6 +56,14 @@ def main(argv=None) -> int:
 
     p = sub.add_parser("github", help="load an issue/PR snapshot (scripts/export_github.py)")
     p.add_argument("path", type=Path)
+
+    p = sub.add_parser("rtl", help="load the module hierarchy (scripts/export_rtl.py)")
+    p.add_argument("path", type=Path)
+
+    p = sub.add_parser("blast", help="blast radius of a change: modules above it, bugs to re-check")
+    p.add_argument("target", help="a module name, a signature prefix or an instruction mnemonic")
+    p.add_argument("--up", type=int, default=rtl.DEFAULT_UP, help="levels above the module to include (default %(default)s)")
+    p.add_argument("--repro", action="store_true", help="include the command that reproduces each bug")
 
     p = sub.add_parser("ask", help="run a named question")
     p.add_argument("name", choices=sorted(queries.QUERIES))
@@ -101,6 +111,31 @@ def main(argv=None) -> int:
             print(json.dumps(stats) if a.json else
                   "loaded {issues} issues, {prs} PRs, {commits} commits, {closes} closes, "
                   "{signature_links} signature links".format(**stats))
+        elif a.cmd == "rtl":
+            if not (a.path / "ibex_hierarchy.json").exists():
+                print(f"avag: {a.path} has no ibex_hierarchy.json", file=sys.stderr)
+                return 2
+            stats = rtl.ingest_rtl(conn, a.path)
+            print(json.dumps(stats) if a.json else
+                  "loaded {modules} modules, {instantiations} instantiations, "
+                  "{instruction_links} instruction links".format(**stats))
+        elif a.cmd == "blast":
+            try:
+                r = rtl.blast(conn, a.target, a.up, a.repro)
+            except ValueError as e:
+                print(f"avag: {e}", file=sys.stderr)
+                return 1
+            if a.json:
+                print(json.dumps(r, indent=2, default=str))
+            else:
+                what = (f"bug {r['signature'][:6]} ({r['instr']}), in " if r["signature"] else
+                        f"{r['instr']}, in " if r["instr"] else "")
+                print(f"# a change to {what}{r['module']} reaches, going up: " +
+                      (" > ".join(f"{m['module']} ({m['hops']})" for m in r["modules_above"]) or "nothing"),
+                      file=sys.stderr)
+                print(f"# bugs to re-check (up {r['up']} level{'s' * (r['up'] != 1)}): "
+                      f"{len(r['recheck'])}", file=sys.stderr)
+                _print(r["recheck"], False)
         elif a.cmd == "ask":
             print(f"# {queries.QUERIES[a.name][0]}", file=sys.stderr)
             _print(queries.run(conn, a.name), a.json)

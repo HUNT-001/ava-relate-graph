@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Optional
 
 from .model import discover, load_report
+from .rtl import MAX_DEPTH, _nearest, instruction_modules
 from .store import _manifest
 
 SCHEMA_TEXT = (
@@ -21,6 +22,8 @@ SCHEMA_TEXT = (
     "pr_closes(pr_number, issue_number); commits(sha, date, subject); commit_refs(sha, number) "
     "(issue or PR numbers a commit message mentions); commit_merges(sha, pr_number); "
     "signature_issue(signature, issue_number) (the bug an issue tracks). "
+    "modules(name, file); instantiates(parent, child) (module A instantiates module B); "
+    "implemented_in(mnemonic, module) (which block executes an instruction). "
     "A signature is the 12-hex bug id. runs.night is 1-12 for campaign runs; started_at is ISO text."
 )
 
@@ -35,13 +38,18 @@ CREATE TABLE commits(sha TEXT PRIMARY KEY, date TEXT, subject TEXT);
 CREATE TABLE commit_refs(sha TEXT, number INTEGER);
 CREATE TABLE commit_merges(sha TEXT, pr_number INTEGER);
 CREATE TABLE signature_issue(signature TEXT, issue_number INTEGER);
+CREATE TABLE modules(name TEXT PRIMARY KEY, file TEXT);
+CREATE TABLE instantiates(parent TEXT, child TEXT);
+CREATE TABLE implemented_in(mnemonic TEXT, module TEXT);
+CREATE INDEX inst_p ON instantiates(parent); CREATE INDEX inst_c ON instantiates(child);
 CREATE INDEX mm_sig ON mismatches(signature); CREATE INDEX mm_run ON mismatches(run_id);
 CREATE INDEX cr_num ON commit_refs(number); CREATE INDEX pc_issue ON pr_closes(issue_number);
 CREATE INDEX si_issue ON signature_issue(issue_number);
 """
 
 
-def build(db: Path, runs_root: Optional[Path] = None, github_root: Optional[Path] = None) -> dict:
+def build(db: Path, runs_root: Optional[Path] = None, github_root: Optional[Path] = None,
+          rtl_root: Optional[Path] = None) -> dict:
     db = Path(db)
     if db.exists():
         db.unlink()
@@ -87,6 +95,13 @@ def build(db: Path, runs_root: Optional[Path] = None, github_root: Optional[Path
                     con.execute("INSERT INTO commit_refs VALUES (?,?)", (c["sha"], n))
             if c.get("merges_pr") in kind:
                 con.execute("INSERT INTO commit_merges VALUES (?,?)", (c["sha"], c["merges_pr"]))
+    if rtl_root:
+        doc = json.loads((Path(rtl_root) / "ibex_hierarchy.json").read_text(encoding="utf-8"))
+        known = {m["name"] for m in doc["modules"]}
+        con.executemany("INSERT INTO modules VALUES (?,?)", [(m["name"], m["file"]) for m in doc["modules"]])
+        con.executemany("INSERT INTO instantiates VALUES (?,?)", doc["instantiates"])
+        con.executemany("INSERT INTO implemented_in VALUES (?,?)",
+                        [(r["m"], r["module"]) for r in instruction_modules() if r["module"] in known])
     con.commit()
     con.close()
     return {"runs": n_runs, "mismatches": n_mm}
@@ -99,5 +114,29 @@ def query_readonly(db: str, sql: str, limit: int = 200) -> list:
         cur = con.execute(sql)
         cols = [c[0] for c in cur.description or []]
         return [dict(zip(cols, r)) for r in cur.fetchmany(limit)]
+    finally:
+        con.close()
+
+
+BLAST_SQL = """
+WITH RECURSIVE
+  above(a, n) AS (SELECT :m, 0 UNION SELECT i.parent, above.n + 1 FROM instantiates i JOIN above ON i.child = above.a
+                  WHERE above.n < :up),
+  below(a, c, n) AS (SELECT a, a, 0 FROM above UNION SELECT below.a, i.child, below.n + 1 FROM instantiates i
+                     JOIN below ON i.parent = below.c WHERE below.n < :depth)
+SELECT DISTINCT mm.signature AS signature, below.c AS module, below.a AS via, above.n + below.n AS hops
+FROM above JOIN below ON below.a = above.a
+JOIN implemented_in ii ON ii.module = below.c
+JOIN (SELECT DISTINCT signature, mnemonic FROM mismatches) mm ON mm.mnemonic = ii.mnemonic
+"""
+
+
+def blast_sql(db: str, module: str, up: int = 1) -> list:
+    """The graph's blast-radius question, written for SQLite with recursive CTEs: bugs to re-check for a change in `module`."""
+    con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+    try:
+        cur = con.execute(BLAST_SQL, {"m": module, "up": up, "depth": MAX_DEPTH})
+        cols = [c[0] for c in cur.description]
+        return _nearest([dict(zip(cols, r)) for r in cur.fetchall()])
     finally:
         con.close()

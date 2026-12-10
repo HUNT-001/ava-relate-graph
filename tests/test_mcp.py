@@ -26,7 +26,7 @@ def _call(db, name, args):
 def test_tools_answer_questions_and_refuse_writes(tmp_path, monkeypatch):
     db = _store(tmp_path, monkeypatch)
     names = {t["name"] for t in mcp_server.tools()}
-    assert names == {"ask", "show_signature", "cypher", "link_issue"}
+    assert names == {"ask", "show_signature", "cypher", "link_issue", "blast_radius"}
     r = _call(db, "ask", {"question": "clusters"})
     assert not r["isError"] and json.loads(r["content"][0]["text"])["rows"][0]["instr"] == "mul"
     assert _call(db, "cypher", {"query": "MATCH (n) DETACH DELETE n"})["isError"]
