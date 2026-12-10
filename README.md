@@ -26,7 +26,7 @@ The same campaign as the graph holds it: one row per bug, one column per night. 
 - **It answers what it should.** On 11 faults I injected into real Ibex traces, five of its questions (new, fixed, untracked, closed-but-failing, came back) match my injection record with precision and recall 1.00. [Details](#what-i-measured)
 - **It runs anywhere in a minute.** No server, no API key, no network. The graph is one committed file, there are 29 tests, and CI builds the store and posts a morning brief on every push.
 - **It is built for agents.** An MCP server gives Claude Code the graph: read-only Cypher, plus one writer that links a bug to an issue and refuses ambiguous input. On six multi-hop questions the agent got 17 of 18 right with the graph and 8 of 18 from the raw files.
-- **It tells you where it is weak.** A plain SQLite baseline got 18 of 18, so on fixed-depth joins the graph is not better than SQL; the README says so, along with the other limits I hit.
+- **It says what is and is not proven.** A SQLite copy of the same facts scored 18 of 18 too, so the gain comes from giving the agent connected, queryable context, not from the graph model alone. The README reports that, along with the other limits I hit.
 - **It is honest about the data.** Real Ibex runs came out clean, so the bugs are injected faults, labelled as such. The link to issues, PRs and commits comes from AVA's real GitHub history.
 
 ![One bug as the graph holds it: its instruction, corruption pattern, issue, the PR that closed it, and the nights it was reported](docs/bug_graph.png)
@@ -43,75 +43,6 @@ pip install -e ".[dev]"
 avag --store store/campaign.rl brief                     # one page: what changed, what is broken, what is untracked
 avag --store store/campaign.rl ask unverified            # closed issues whose bug still fires
 ```
-
-## What I measured
-
-Six experiments, all reproducible from this repo. The agent results are mixed, and I report them as they came out.
-
-**1. The graph's answers match what I injected.** I injected 11 known faults into real Ibex traces over 12 simulated nights (384 runs, every run compared by AVA's own comparator). Expected answers come from my injection record, never from the graph.
-
-| Question | Precision | Recall |
-|---|---|---|
-| `regressions`, `fixed`, `untracked`, `unverified`, `returned` | 1.00 | 1.00 |
-
-`returned` first scored 0.33: a bug that merely vanished for a night looks like one that came back, so it over-reported. It now asks for evidence of a fix, a bug seen again after its issue was closed, with at least one run date in between, and scores 1.00 (one true return in 11 faults, so read that as "no false positives here", not as proof). The looser question is kept as `intermittent` and still flags a flaky `addi`.
-
-The signature (below) merges two different `mul` faults into one bug (pair precision 0.87, recall 1.00) and blames a wrong branch target on the `add` that follows the `bne`. Those are limits of "type + field + instruction" as a bug identity.
-
-I kept the signature unchanged and added a `Fingerprint` under it: the bits that differ between the RTL and ISS values (`rtl XOR iss`). Read back from the graph, signature plus fingerprint scores pair precision 1.00, recall 1.00, and `variants` lists the signature that hides two patterns (`0x1` and `0xffff0000`). Two cautions: I chose the fingerprint after seeing which pair merged, and it only works for faults that flip a fixed set of bits. A bug whose wrong value depends on its operands would split into many fingerprints, so treat it as a second opinion, not as the bug identity. `results/graph_vs_truth.json`
-
-**2. Scale.** The same question ("which mismatches are the same bug?") against the graph and against a plain scan of the JSON files, with the same parser. Both give identical answers at every size.
-
-| Runs | Ingest | Store | Graph | JSON scan | What a reader takes in (scan / graph) |
-|---|---|---|---|---|---|
-| 48 | 1.8 s | 0.3 MB | 24 ms | 5 ms | 336 KB / 1.6 KB |
-| 384 | 9.7 s | 2.3 MB | 27 ms | 44 ms | 2.7 MB / 6.7 KB |
-| 960 | 21 s | 5.8 MB | 42 ms | 105 ms | 6.9 MB / 15 KB |
-
-Speed is not the story: opening the store costs about 20 ms, so a scan wins below roughly 200 runs. The story is the last column. `results/scale_clusters.png`
-
-**3. Does it help an agent?** The same 10 triage questions about the 384-run campaign, put to Claude Code (`claude -p`, headless) three ways, 3 repeats each, 90 runs in total. Every setup gets the same raw files and a shell; the graph setups also get the MCP server.
-
-| Setup | Correct | Turns (median) | Time (median) | Input tokens (median) | Reported cost, 30 runs |
-|---|---|---|---|---|---|
-| Files only | 30/30 | 9 | 37 s | 333k | $3.73 |
-| Graph, raw Cypher | 30/30 | 3 | 11 s | 119k | $1.67 |
-| Graph, named questions | 30/30 | 3.5 | 13 s | 132k | $2.45 |
-
-What this shows: **accuracy was 100% everywhere, so the graph did not make the agent more correct at this scale.** A capable agent with a shell writes a script over 384 small JSON files and gets the right answer. What the graph changes is the cost of getting there: about a third of the turns and tokens, and about a third of the time. The gain is on questions that aggregate across runs, nights and issues (`regressions` 9 turns to 3 or 4, `fixed` 10 to 3, `came_back` 10 to 3 or 4). On single lookups (`mul_runs`, `csr_hits`) all three setups take 3 turns.
-
-What it does not show: **the named questions did not beat raw Cypher.** Once the Cypher tool's description carried the graph schema, plain Cypher was as good or slightly better. The named-question setup cost more mainly because of one question, `verified`, that has no named question: in 2 of 3 repeats those agents took 23 turns, wandering between Cypher and file tools before answering correctly. Caveats: one agent, 3 repeats, small data, and I tuned the tool descriptions after a 9-run pilot (`results/pilot_v1.jsonl`, kept) that used `regressions`, `unverified` and `mul_runs`, so those three are not a clean test. At 960 runs a files-only agent has 6.9 MB to get through, and I have not run the agent eval there. `results/agent_eval.png`, `results/agent_runs.jsonl`
-
-**4. Does it help when the question needs a join?** Six multi-hop questions, each joining runs, bugs, issues and pull requests (for example, which merged PRs closed an issue whose bug still appears in the last night), with the agent capped at 8 turns. Same setups, 3 repeats, 54 runs, model `claude-sonnet-5`.
-
-| Setup | Correct | Turns (median) | Time (median) | Input tokens (median) | Reported cost, 18 runs |
-|---|---|---|---|---|---|
-| Files only | 8/18 (44%) | 9 | 39 s | 328k | $2.23 |
-| Graph, raw Cypher | 15/18 (83%) | 5 | 21 s | 210k | $1.69 |
-| Graph, named questions | 17/18 (94%) | 5.5 | 22 s | 226k | $1.52 |
-
-Here a queryable store makes the agent more reliable, with one precise meaning: **it finishes inside the turn budget.** (Experiment 6 shows that this is true of SQLite too.) All 14 wrong results were runs that ran out of turns without giving an answer; no setup returned a wrong answer. Files-only against the named-question setup is 8/18 against 17/18 (Fisher exact p = 0.003); against raw Cypher it is p = 0.04. The cap is my choice, and the first experiment, with 30 turns and single-hop questions, had no failures in any setup, so the claim is about budgeted agents and joins, not about correctness in general. One question, `late_runs`, defeated every setup at least once.
-
-**5. Does it still help on data I did not generate?** Six questions about AVA's own GitHub history (76 issues, 124 PRs, 287 commits). The links come from GitHub itself, and the answers are plain Python over the raw snapshot, so nothing here depends on my fault injector. Same setups, 3 repeats, 8-turn cap, 54 runs.
-
-| Setup | Correct | Turns (median) | Reported cost, 18 runs |
-|---|---|---|---|
-| Files only | 14/18 (78%) | 5 | $1.66 |
-| Graph, raw Cypher | 12/18 (67%) | 6 | $1.86 |
-| Graph, named questions | 15/18 (83%) | 4.5 | $1.81 |
-
-**No setup is better here**: none of the differences is significant (p ≥ 0.4). Two files of 200 items and 287 commits are small enough to read with a script, and the agents in the graph setups did not call the graph tools in 10 of 18 runs. Three of the 13 misses were format errors: the agent listed the matching items when the question asked for a count (correct sets, wrong answer line). I kept the strict scoring. The graph's advantage in experiments 3 and 4 comes from joining many runs, issues and PRs, and it disappears when the data is small. Both findings are in the results folder.
-
-**6. Is it the graph, or just having a database?** The same hard questions, the same 8-turn cap, with the same facts loaded into SQLite (one table per node kind, join tables for relationships, indexes) and one read-only SQL tool in place of Cypher. 18 more runs.
-
-| Setup (hard questions, 18 runs each) | Correct | Turns (median) | Input tokens (median) | Reported cost |
-|---|---|---|---|---|
-| Files only | 8/18 (44%) | 9 | 328k | $2.23 |
-| Graph, raw Cypher | 15/18 (83%) | 5 | 210k | $1.69 |
-| Graph, named questions | 17/18 (94%) | 5.5 | 226k | $1.52 |
-| **SQLite, raw SQL** | **18/18 (100%)** | **4.5** | **161k** | **$1.40** |
-
-**SQLite did as well as the graph, and slightly better.** SQLite against files-only is p = 0.0003; SQLite against the named-question graph is p = 1.0, so the two are not distinguishable at this sample size. What helps the agent on these questions is a structured store with a query tool and a schema it can read, not the graph model. These questions are fixed-depth joins, which SQL handles well, and I designed both schemas after writing the questions, so neither store was tested blind. I have not found a question where the graph wins. The case where I would expect it to is variable-length traversal (everything connected to a bug through any number of shared runs, issues and commits), and I have not tested it. What the graph gives here is a model whose edges read like the domain (`TRACKED_BY`, `CLOSES`, `REFINES`), one file with no server, and the same fit for the agent as a database. `results/agent_eval_hard.json`
 
 ## How I use Relate, and why
 
@@ -182,6 +113,75 @@ Opening a store rewrites a few bytes, so git may show it as modified; `git check
 ## For coding agents (MCP)
 
 `.mcp.json` registers the stdio server (`python -m avagraph.mcp_server`), so Claude Code in this folder picks it up after you approve it. It exposes `ask` (the named questions), `show_signature`, `cypher` (opened with Relate's `read_only=True`, so it cannot write, and it carries the schema in its description) and `link_issue`, the only tool that writes. Any MCP client can run `avag-mcp --store store/ava.rl`.
+
+## What I measured
+
+Six experiments, all reproducible from this repo. They test whether connected context helps an agent and where it does not; the results are mixed, and I report them as they came out.
+
+**1. The graph's answers match what I injected.** I injected 11 known faults into real Ibex traces over 12 simulated nights (384 runs, every run compared by AVA's own comparator). Expected answers come from my injection record, never from the graph.
+
+| Question | Precision | Recall |
+|---|---|---|
+| `regressions`, `fixed`, `untracked`, `unverified`, `returned` | 1.00 | 1.00 |
+
+`returned` first scored 0.33: a bug that merely vanished for a night looks like one that came back, so it over-reported. It now asks for evidence of a fix, a bug seen again after its issue was closed, with at least one run date in between, and scores 1.00 (one true return in 11 faults, so read that as "no false positives here", not as proof). The looser question is kept as `intermittent` and still flags a flaky `addi`.
+
+The signature (below) merges two different `mul` faults into one bug (pair precision 0.87, recall 1.00) and blames a wrong branch target on the `add` that follows the `bne`. Those are limits of "type + field + instruction" as a bug identity.
+
+I kept the signature unchanged and added a `Fingerprint` under it: the bits that differ between the RTL and ISS values (`rtl XOR iss`). Read back from the graph, signature plus fingerprint scores pair precision 1.00, recall 1.00, and `variants` lists the signature that hides two patterns (`0x1` and `0xffff0000`). Two cautions: I chose the fingerprint after seeing which pair merged, and it only works for faults that flip a fixed set of bits. A bug whose wrong value depends on its operands would split into many fingerprints, so treat it as a second opinion, not as the bug identity. `results/graph_vs_truth.json`
+
+**2. Scale.** The same question ("which mismatches are the same bug?") against the graph and against a plain scan of the JSON files, with the same parser. Both give identical answers at every size.
+
+| Runs | Ingest | Store | Graph | JSON scan | What a reader takes in (scan / graph) |
+|---|---|---|---|---|---|
+| 48 | 1.8 s | 0.3 MB | 24 ms | 5 ms | 336 KB / 1.6 KB |
+| 384 | 9.7 s | 2.3 MB | 27 ms | 44 ms | 2.7 MB / 6.7 KB |
+| 960 | 21 s | 5.8 MB | 42 ms | 105 ms | 6.9 MB / 15 KB |
+
+Speed is not the story: opening the store costs about 20 ms, so a scan wins below roughly 200 runs. The story is the last column. `results/scale_clusters.png`
+
+**3. Does it help an agent?** The same 10 triage questions about the 384-run campaign, put to Claude Code (`claude -p`, headless) three ways, 3 repeats each, 90 runs in total. Every setup gets the same raw files and a shell; the graph setups also get the MCP server.
+
+| Setup | Correct | Turns (median) | Time (median) | Input tokens (median) | Reported cost, 30 runs |
+|---|---|---|---|---|---|
+| Files only | 30/30 | 9 | 37 s | 333k | $3.73 |
+| Graph, raw Cypher | 30/30 | 3 | 11 s | 119k | $1.67 |
+| Graph, named questions | 30/30 | 3.5 | 13 s | 132k | $2.45 |
+
+What this shows: **accuracy was 100% everywhere, so the graph did not make the agent more correct at this scale.** A capable agent with a shell writes a script over 384 small JSON files and gets the right answer. What the graph changes is the cost of getting there: about a third of the turns and tokens, and about a third of the time. The gain is on questions that aggregate across runs, nights and issues (`regressions` 9 turns to 3 or 4, `fixed` 10 to 3, `came_back` 10 to 3 or 4). On single lookups (`mul_runs`, `csr_hits`) all three setups take 3 turns.
+
+What it does not show: **the named questions did not beat raw Cypher.** Once the Cypher tool's description carried the graph schema, plain Cypher was as good or slightly better. The named-question setup cost more mainly because of one question, `verified`, that has no named question: in 2 of 3 repeats those agents took 23 turns, wandering between Cypher and file tools before answering correctly. Caveats: one agent, 3 repeats, small data, and I tuned the tool descriptions after a 9-run pilot (`results/pilot_v1.jsonl`, kept) that used `regressions`, `unverified` and `mul_runs`, so those three are not a clean test. At 960 runs a files-only agent has 6.9 MB to get through, and I have not run the agent eval there. `results/agent_eval.png`, `results/agent_runs.jsonl`
+
+**4. Does it help when the question needs a join?** Six multi-hop questions, each joining runs, bugs, issues and pull requests (for example, which merged PRs closed an issue whose bug still appears in the last night), with the agent capped at 8 turns. Same setups, 3 repeats, 54 runs, model `claude-sonnet-5`.
+
+| Setup | Correct | Turns (median) | Time (median) | Input tokens (median) | Reported cost, 18 runs |
+|---|---|---|---|---|---|
+| Files only | 8/18 (44%) | 9 | 39 s | 328k | $2.23 |
+| Graph, raw Cypher | 15/18 (83%) | 5 | 21 s | 210k | $1.69 |
+| Graph, named questions | 17/18 (94%) | 5.5 | 22 s | 226k | $1.52 |
+
+Here a queryable store makes the agent more reliable, with one precise meaning: **it finishes inside the turn budget.** (Experiment 6 shows that this is true of SQLite too.) All 14 wrong results were runs that ran out of turns without giving an answer; no setup returned a wrong answer. Files-only against the named-question setup is 8/18 against 17/18 (Fisher exact p = 0.003); against raw Cypher it is p = 0.04. The cap is my choice, and the first experiment, with 30 turns and single-hop questions, had no failures in any setup, so the claim is about budgeted agents and joins, not about correctness in general. One question, `late_runs`, defeated every setup at least once.
+
+**5. Does it still help on data I did not generate?** Six questions about AVA's own GitHub history (76 issues, 124 PRs, 287 commits). The links come from GitHub itself, and the answers are plain Python over the raw snapshot, so nothing here depends on my fault injector. Same setups, 3 repeats, 8-turn cap, 54 runs.
+
+| Setup | Correct | Turns (median) | Reported cost, 18 runs |
+|---|---|---|---|
+| Files only | 14/18 (78%) | 5 | $1.66 |
+| Graph, raw Cypher | 12/18 (67%) | 6 | $1.86 |
+| Graph, named questions | 15/18 (83%) | 4.5 | $1.81 |
+
+**No setup is better here**: none of the differences is significant (p ≥ 0.4). Two files of 200 items and 287 commits are small enough to read with a script, and the agents in the graph setups did not call the graph tools in 10 of 18 runs. Three of the 13 misses were format errors: the agent listed the matching items when the question asked for a count (correct sets, wrong answer line). I kept the strict scoring. The graph's advantage in experiments 3 and 4 comes from joining many runs, issues and PRs, and it disappears when the data is small. Both findings are in the results folder.
+
+**6. Is it the graph, or just having a database?** The same hard questions, the same 8-turn cap, with the same facts loaded into SQLite (one table per node kind, join tables for relationships, indexes) and one read-only SQL tool in place of Cypher. 18 more runs.
+
+| Setup (hard questions, 18 runs each) | Correct | Turns (median) | Input tokens (median) | Reported cost |
+|---|---|---|---|---|
+| Files only | 8/18 (44%) | 9 | 328k | $2.23 |
+| Graph, raw Cypher | 15/18 (83%) | 5 | 210k | $1.69 |
+| Graph, named questions | 17/18 (94%) | 5.5 | 226k | $1.52 |
+| **SQLite, raw SQL** | **18/18 (100%)** | **4.5** | **161k** | **$1.40** |
+
+**SQLite did as well as the graph here.** SQLite against files-only is p = 0.0003; SQLite against the named-question graph is p = 1.0, so the two are not distinguishable at this sample size. What helps the agent on these questions is a structured store with a query tool and a schema it can read, not the graph model. These questions are fixed-depth joins, which SQL handles well, and I designed both schemas after writing the questions, so neither store was tested blind. I have not found a question where the graph wins. The case where I would expect it to is variable-length traversal (everything connected to a bug through any number of shared runs, issues and commits), and I have not tested it. What the graph gives here is a model whose edges read like the domain (`TRACKED_BY`, `CLOSES`, `REFINES`), one file with no server, and the same fit for the agent as a database. `results/agent_eval_hard.json`
 
 ## Reproduce
 
