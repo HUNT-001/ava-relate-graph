@@ -542,8 +542,8 @@ def plot(summary: dict, qset: str = 'base') -> None:
         print("chart skipped: pip install matplotlib (or pip install -e .[eval]) and re-run `report`")
         return
     ink, muted, grid = "#1f1f1f", "#6b6b6b", "#e6e6e6"
-    color = {"files": "#f47230", "cypher": "#00b894", "graph": "#257de0", "sql": "#8e5bd6"}
-    label = {"files": "Files only", "cypher": "Graph, raw Cypher", "graph": "Graph, named questions", "sql": "SQLite, raw SQL"}
+    color = {"files": "#f47230", "cypher": "#00b894", "graph": "#257de0", "sql": "#8e5bd6", "relate": "#d6336c"}
+    label = {"files": "Files only", "cypher": "Graph, raw Cypher", "graph": "Graph, named questions", "sql": "SQLite, raw SQL", "relate": "Relate's own MCP"}
     cs = list(summary)
     panels = [("accuracy", "Answers fully correct", lambda v: f"{v:.0%}"),
               ("median_input_tokens", "Input tokens per question (median)", lambda v: f"{v / 1e3:,.0f}k"),

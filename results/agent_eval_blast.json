@@ -53,6 +53,24 @@
    "tree_distance": "3/3"
   }
  },
+ "relate": {
+  "runs": 18,
+  "accuracy": 1.0,
+  "median_turns": 5.0,
+  "median_seconds": 17.450000000000003,
+  "median_input_tokens": 210087.0,
+  "total_cost_usd": 1.76,
+  "errors": 0,
+  "median_graph_calls": 3.0,
+  "by_question": {
+   "blast_block": "3/3",
+   "who_contains": "3/3",
+   "neighbours": "3/3",
+   "untracked_below": "3/3",
+   "closed_below": "3/3",
+   "tree_distance": "3/3"
+  }
+ },
  "_models": [
   "claude-sonnet-5"
  ]
