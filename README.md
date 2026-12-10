@@ -11,7 +11,11 @@
 
 None of that is answerable from one report. All of it is a short query once runs, reports, bugs, instructions, issues, PRs and commits are nodes in one graph. This project builds that graph in [Relate](https://relatedb.ai/) (the hackathon theme, "Context, Connected") and gives it to people through a CLI and to coding agents through an MCP server.
 
-## In plain words
+## Use case
+
+The problem: verifying a RISC-V core produces thousands of nightly reports, and the questions that matter (same bug as Monday? closed issue still failing? what else does this fix touch?) cross all of them. The relationships that matter: run to report to mismatch, mismatch to a root-cause signature, signature to its instruction, issue, PR and commits, and each RTL module to the modules it instantiates.
+
+In plain words:
 
 A computer chip is designed in code long before anyone builds it, and a mistake found after manufacturing costs millions. So the design is tested first. For a RISC-V processor the test is easy to describe: run the same program on the design and on a trusted reference simulator, one instruction at a time, and stop at the first step where their answers differ. Picture two calculators given the same key presses, and a referee who writes down the first button where they disagree. [AVA](https://github.com/HUNT-001/ai-chip-design-platform) is that referee, and each run leaves a bug report.
 
@@ -45,7 +49,13 @@ avag --store store/campaign.rl brief                     # one page: what change
 avag --store store/campaign.rl ask unverified            # closed issues whose bug still fires
 ```
 
-## How I use Relate, and why
+## How it uses Relate
+
+- **Mode:** single file
+- **Why this mode:** each store is one portable `.rl` file that travels with its data and opens with no server, so judges and CI can inspect it directly; the MCP server opens it per call, and writes are idempotent `MERGE`s
+- **What the graph models:** Run, Report, Mismatch, Signature, Instruction, Fingerprint, Issue, PR, Commit and Module nodes, joined so that one bug links its runs to its issue, its fix and its place in the module tree (see [What the graph models](#what-the-graph-models))
+
+More detail on how and why:
 
 | | |
 |---|---|
@@ -130,7 +140,9 @@ Two limits. This is structural, from the instantiation tree, not signal-level da
 
 Also `avag show <signature-prefix>`, `avag link <signature> <issue>`, `avag cypher "<query>"`.
 
-## Setup
+## Setup and run
+
+Prerequisites: Python 3.10+ and git. No API key and no server.
 
 ```powershell
 python -m venv .venv; .\.venv\Scripts\Activate.ps1      # Linux/macOS: . .venv/bin/activate
@@ -141,6 +153,12 @@ avag --store store/ava.rl ask clusters                   # the committed store o
 avag --store store/ava.rl ask blindspots
 avag --store store/campaign.rl ask unverified
 ```
+
+First result: `avag --store store/campaign.rl brief` prints the one-page morning brief, and `avag --store store/campaign.rl blast mulh` lists the bugs to re-check after a fix.
+
+## Where the data lives
+
+The persistent Relate stores are committed in this repo: `store/campaign.rl` (the 384-run campaign) and `store/ava.rl` (real Ibex vs Spike runs and AVA's GitHub history). They are rebuilt from the inputs in `fixtures/` (see Reproduce).
 
 Opening a store rewrites a few bytes, so git may show it as modified; `git checkout store/` resets it (not while you have uncommitted rebuilt stores).
 
